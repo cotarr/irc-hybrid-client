@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+- Update /docs/ to address changes in tests defined in irc-hybrid-client-dev-tools.
+
 ## [v2.3.1](https://github.com/cotarr/irc-hybrid-client/releases/tag/v2.3.1) 2026-11-06
 
 - Force upgrade npm package minimatch@11.0.4 to clear npm audit warning. This is development dependency in eslint, not in server.
