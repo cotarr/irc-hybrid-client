@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+- Update npm package ws to ws@8.23.1 to clear npm audit warning
+- Run npm audit fix to clear audit warning in dev dependency eslint.
 - Update /docs/ to address changes in tests defined in irc-hybrid-client-dev-tools.
 
 ## [v2.3.1](https://github.com/cotarr/irc-hybrid-client/releases/tag/v2.3.1) 2026-11-06
@@ -36,7 +38,7 @@ Current users of credentials.json:
 
 ### Modified Files
 
-This change primarily involves refactoring only one file: `server/config/index.mjs`. In older versions, the index.mjs script first parsed the properties from the credentials.json file. It then conditionally parsed the environment variables depending on the presence of a credentials.json file. This returned a common configuration object that is available to various modules in the program. All code associated with parsing credentials.json was removed.
+This change primarily involves refactoring only one file: `server/config/index.mjs`. In older versions, the index.mjs script first parsed the properties from the edentials.json file. It then conditionally parsed the environment variables depending on the presence of a credentials.json file. This returned a common configuration object that is available to various modules in the program. All code associated with parsing credentials.json was removed.
 
 The following files had non-code changes such as references to credentials.json filename, or references to property names in comments.
 
