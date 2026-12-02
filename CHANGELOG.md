@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2.3.2](https://github.com/cotarr/irc-hybrid-client/releases/tag/v2.3.2) 2026-12-02
+
 - Update npm package ws to ws@8.23.1 to clear npm audit warning
 - Run npm audit fix to clear audit warning in dev dependency eslint.
 - Update /docs/ to address changes in tests defined in irc-hybrid-client-dev-tools.
