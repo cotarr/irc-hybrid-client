@@ -2,6 +2,57 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2.3.3](https://github.com/cotarr/irc-hybrid-client/releases/tag/v2.3.3) 2026-12-05
+
+Security patches have changed the way the production build image is minimized.
+
+There are no other changes in this commit.
+
+Irc-hybrid-client has two git repositories, the main repository irc-hybrid-client containing the web server and website download files, and a second development repository irc-hybrid-client-dev-tools containing the build tools that are used to concatenate all of the web browser javascript files into one file. Comments and white space are stripped out using Gulp with gulp-uglify-es and terser.
+
+In response to an npm audit warning in irc-hybrid-client-dev-tools, several npm packages were updated using `npm audit` and `npm audit fix`. The production build image was regenerated using `npx gulp dist`. In the main repository irc-hybrid-client `git status` and `git diff` revealed numerous changes in build-prod/js/webclient.js. Running `npm audit fix` had installed npm package terser@5.51.4. The new version of terser contained changes (bug fix) that impacted minified javascript in production build image.
+
+This impacts javascript arrow functions where the input parameter to the arrow function is a javascript variable name wrapped in parenthesis. In previous version, the javascript was parsed and regenerated in a manner where the parenthesis were re-positioned to wrap the entire arrow function instead of wrapping the input parameter. After updating terser@5.51.4, the parenthesis are remove entirely.
+
+In both syntax cases, wrapping parenthesis are optional so the browser should execute the arrow functions the same way in all cases.
+
+Since there are numerous changes, an example may help. Below is one example showing changes in minimized code located about 30 lines from the end of build-prod/js/webclient.js:
+
+- Source file
+  - Arrow function input parameter is wrapped in parenthesis
+  - source-files/js/_afterLoad.js
+
+```js
+window.addEventListener('resize', (event) => {
+  document.getElementById('displayUtils').handleExternalWindowResizeEvent(event);
+  document.dispatchEvent(new CustomEvent('resize-custom-elements'));
+});
+```
+
+- Before change
+  - Entire arrow function wrapped in parenthesis
+  - build-prod/js/webclient.js
+
+```js
+window.addEventListener('resize', (
+  event => {
+    document.getElementById('displayUtils').handleExternalWindowResizeEvent(event);
+    document.dispatchEvent(new CustomEvent('resize-custom-elements'))
+  }
+));
+```
+
+- After change
+  - all optional extraneous parenthesis removed.
+  - build-prod/js/webclient.js
+
+```js
+window.addEventListener('resize', event => {
+  document.getElementById('displayUtils').handleExternalWindowResizeEvent(event);
+  document.dispatchEvent(new CustomEvent('resize-custom-elements'))
+});
+```
+
 ## [v2.3.2](https://github.com/cotarr/irc-hybrid-client/releases/tag/v2.3.2) 2026-12-02
 
 - Update npm package ws to ws@8.23.1 to clear npm audit warning

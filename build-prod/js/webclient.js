@@ -103,23 +103,23 @@ window.globals.webState.dynamic.lastPanelPxWidth=window.globals.webState.dynamic
 }));let localStorageColorTheme=null;localStorageColorTheme=JSON.parse(window.localStorage.getItem('colorTheme'));if(localStorageColorTheme&&localStorageColorTheme.theme==='dark'){
 document.querySelector('body').setAttribute('theme','dark');document.dispatchEvent(new CustomEvent('color-theme-changed',{detail:{theme:'dark'}}))}
 if(localStorageColorTheme&&localStorageColorTheme.theme==='light'){document.querySelector('body').setAttribute('theme','light');document.dispatchEvent(new CustomEvent('color-theme-changed',{detail:{
-theme:'light'}}))}setTimeout((()=>{this._calibrateElementSize();document.dispatchEvent(new CustomEvent('resize-custom-elements'))}),900)}connectedCallback(){
-document.addEventListener('color-theme-changed',(event=>{if(event.detail.theme==='light'){document.querySelector('body').classList.remove('global-body-theme-dark')
+theme:'light'}}))}setTimeout(()=>{this._calibrateElementSize();document.dispatchEvent(new CustomEvent('resize-custom-elements'))},900)}connectedCallback(){
+document.addEventListener('color-theme-changed',event=>{if(event.detail.theme==='light'){document.querySelector('body').classList.remove('global-body-theme-dark')
 ;document.querySelector('body').classList.add('global-body-theme-light')}else{document.querySelector('body').classList.remove('global-body-theme-light')
-;document.querySelector('body').classList.add('global-body-theme-dark')}}))}});window.customElements.define('beep-sounds',class extends HTMLElement{constructor(){super();this.beep1=null
-;this.beep2=null;this.beep3=null;this.beep1InhibitTimer=0;this.beep2InhibitTimer=0;this.beep3InhibitTimer=0}_beepTimerTick=()=>{if(this.beep1InhibitTimer>0){this.beep1InhibitTimer--}
-if(this.beep2InhibitTimer>0){this.beep2InhibitTimer--}if(this.beep3InhibitTimer>0){this.beep3InhibitTimer--}};inhibitBeep=seconds=>{this.beep1InhibitTimer=seconds;this.beep2InhibitTimer=seconds
-;this.beep3InhibitTimer=seconds};audioPromiseErrorStr='Browser policy has blocked Audio.play() '+'because user must interact with page or manually play sound first.';playBeep1Sound=()=>{
-if(!this.beep1){if(window.globals.ircState.customBeepSounds){this.beep1=new Audio('sounds/custom-beep1.mp3')}else{this.beep1=new Audio('sounds/short-beep1.mp3')}}if(this.beep1InhibitTimer===0){
-this.beep1.play().then((()=>{document.getElementById('headerBar').removeAttribute('beepicon')})).catch((error=>{if(error.name==='NotAllowedError'){
-console.info('playBeep1Sound() '+this.audioPromiseErrorStr)}else if(error.name==='NotSupportedError'){console.log('Audio download not available.')}else{console.error(error)}}))
-;this.beep1InhibitTimer=5}};playBeep2Sound=()=>{if(!this.beep2){if(window.globals.ircState.customBeepSounds){this.beep2=new Audio('sounds/custom-beep2.mp3')}else{
-this.beep2=new Audio('sounds/short-beep2.mp3')}}if(this.beep2InhibitTimer===0){this.beep2.play().then((()=>{document.getElementById('headerBar').removeAttribute('beepicon')})).catch((error=>{
-if(error.name==='NotAllowedError'){}else if(error.name==='NotSupportedError'){console.log('Audio download not available.')}else{console.error(error)}}));this.beep2InhibitTimer=5}};playBeep3Sound=()=>{
+;document.querySelector('body').classList.add('global-body-theme-dark')}})}});window.customElements.define('beep-sounds',class extends HTMLElement{constructor(){super();this.beep1=null;this.beep2=null
+;this.beep3=null;this.beep1InhibitTimer=0;this.beep2InhibitTimer=0;this.beep3InhibitTimer=0}_beepTimerTick=()=>{if(this.beep1InhibitTimer>0){this.beep1InhibitTimer--}if(this.beep2InhibitTimer>0){
+this.beep2InhibitTimer--}if(this.beep3InhibitTimer>0){this.beep3InhibitTimer--}};inhibitBeep=seconds=>{this.beep1InhibitTimer=seconds;this.beep2InhibitTimer=seconds;this.beep3InhibitTimer=seconds}
+;audioPromiseErrorStr='Browser policy has blocked Audio.play() '+'because user must interact with page or manually play sound first.';playBeep1Sound=()=>{if(!this.beep1){
+if(window.globals.ircState.customBeepSounds){this.beep1=new Audio('sounds/custom-beep1.mp3')}else{this.beep1=new Audio('sounds/short-beep1.mp3')}}if(this.beep1InhibitTimer===0){
+this.beep1.play().then(()=>{document.getElementById('headerBar').removeAttribute('beepicon')}).catch(error=>{if(error.name==='NotAllowedError'){
+console.info('playBeep1Sound() '+this.audioPromiseErrorStr)}else if(error.name==='NotSupportedError'){console.log('Audio download not available.')}else{console.error(error)}});this.beep1InhibitTimer=5
+}};playBeep2Sound=()=>{if(!this.beep2){if(window.globals.ircState.customBeepSounds){this.beep2=new Audio('sounds/custom-beep2.mp3')}else{this.beep2=new Audio('sounds/short-beep2.mp3')}}
+if(this.beep2InhibitTimer===0){this.beep2.play().then(()=>{document.getElementById('headerBar').removeAttribute('beepicon')}).catch(error=>{
+if(error.name==='NotAllowedError'){}else if(error.name==='NotSupportedError'){console.log('Audio download not available.')}else{console.error(error)}});this.beep2InhibitTimer=5}};playBeep3Sound=()=>{
 if(!this.beep3){if(window.globals.ircState.customBeepSounds){this.beep3=new Audio('sounds/custom-beep3.mp3')}else{this.beep3=new Audio('sounds/short-beep3.mp3')}}if(this.beep3InhibitTimer===0){
-this.beep3.play().then((()=>{document.getElementById('headerBar').removeAttribute('beepicon')})).catch((error=>{if(error.name==='NotAllowedError'){
-console.info('playBeep3Sound() '+this.audioPromiseErrorStr)}else if(error.name==='NotSupportedError'){console.log('Audio download not available.')}else{console.error(error)}}))
-;this.beep3InhibitTimer=5}};_areBeepsConfigured=()=>{let isAnyBeepEnabled=false;let beepEnableChanArray=null;beepEnableChanArray=JSON.parse(window.localStorage.getItem('beepEnableChanArray'))
+this.beep3.play().then(()=>{document.getElementById('headerBar').removeAttribute('beepicon')}).catch(error=>{if(error.name==='NotAllowedError'){
+console.info('playBeep3Sound() '+this.audioPromiseErrorStr)}else if(error.name==='NotSupportedError'){console.log('Audio download not available.')}else{console.error(error)}});this.beep3InhibitTimer=5
+}};_areBeepsConfigured=()=>{let isAnyBeepEnabled=false;let beepEnableChanArray=null;beepEnableChanArray=JSON.parse(window.localStorage.getItem('beepEnableChanArray'))
 ;if(beepEnableChanArray&&Array.isArray(beepEnableChanArray)){if(beepEnableChanArray.length>0){for(let i=0;i<beepEnableChanArray.length;i++){if(beepEnableChanArray[i].beep1){isAnyBeepEnabled=true}
 if(beepEnableChanArray[i].beep2){isAnyBeepEnabled=true}if(beepEnableChanArray[i].beep3){isAnyBeepEnabled=true}}}}let beepEnableObj=null
 ;beepEnableObj=JSON.parse(window.localStorage.getItem('privMsgBeep'));if(beepEnableObj&&typeof beepEnableObj==='object'){if(beepEnableObj.beep){isAnyBeepEnabled=true}}return isAnyBeepEnabled}
@@ -194,13 +194,13 @@ ircMessage='VERSION '+parsedCommand.restOf[0]}break;case'VOICE':{const ro=_parse
 ;case'WHO':if(parsedCommand.params.length===0){_showIrcServerPanel();ircMessage='WHO'}else{_showIrcServerPanel();ircMessage='WHO '+parsedCommand.restOf[0]}break;case'WHOIS':
 if(parsedCommand.params.length<1){return{error:true,message:'Expect: /WHOIS <nickname>',ircMessage:null}}_showIrcServerPanel();ircMessage='WHOIS '+parsedCommand.restOf[0];break;default:}
 if(ircMessage){return{error:false,message:null,ircMessage:ircMessage}}return{error:true,message:'Command "/'+parsedCommand.command+'" unknown command.',ircMessage:null}};connectedCallback(){
-window.addEventListener('keydown',(e=>{if(document.getElementById('navMenu').isMainNavMenuParsingKeystrokes()){return}if(!window.globals.webState.webConnected){return}
+window.addEventListener('keydown',e=>{if(document.getElementById('navMenu').isMainNavMenuParsingKeystrokes()){return}if(!window.globals.webState.webConnected){return}
 if(e.altKey&&!e.ctrlKey&&!e.shiftKey){if(window.globals.ircState.ircConnected){if(e.code==='KeyB'){document.dispatchEvent(new CustomEvent('collapse-all-panels'))
 ;document.dispatchEvent(new CustomEvent('cancel-zoom'))}if(e.code==='KeyC'){document.getElementById('manageChannelsPanel').handleHotKey()}if(e.code==='KeyN'){
 document.getElementById('manageChannelsPanel').handleHotKeyNextChannel()}if(e.code==='KeyP'){document.getElementById('managePmPanels').handleHotKey()}}if(e.code==='Period'){
 document.getElementById('debugPanel').handleHotKey()}if(e.code==='KeyH'){document.getElementById('helpPanel').handleHotKey()}if(e.code==='KeyI'){
 document.getElementById('ircControlsPanel').handleHotKey()}if(e.code==='KeyL'){document.getElementById('serverListPanel').handleHotKey()}if(e.code==='KeyS'){
-document.getElementById('ircServerPanel').handleHotKey()}if(e.code==='KeyX'){document.dispatchEvent(new CustomEvent('hide-all-panels'))}}}))}})
+document.getElementById('ircServerPanel').handleHotKey()}if(e.code==='KeyX'){document.dispatchEvent(new CustomEvent('hide-all-panels'))}}})}})
 ;window.customElements.define('remote-command-parser',class extends HTMLElement{_parseIrcMessage=message=>{const _extractTimeString=(start,end,messageString)=>{let i=start;let timeString=''
 ;while(messageString.charAt(i)!==' '&&i<=end){timeString+=messageString.charAt(i);i++}const outStringHMS=document.getElementById('displayUtils').timestampToHMS(timeString)
 ;const outStringYMD=document.getElementById('displayUtils').timestampToYMD(timeString);return{dataHMS:outStringHMS,dataYMD:outStringYMD,nextIndex:i+1}};const _isColonString=(start,messageString)=>{
@@ -217,8 +217,8 @@ temp=_isColonString(temp.nextIndex,messageString);if(temp.isColonStr){temp=_extr
 temp=_extractMidString(temp.nextIndex,end,messageString);if(temp.data&&temp.data.length>0){params.push(temp.data)}else{done=true}}}}return{timestamp:timestamp,datestamp:datestamp,prefix:prefix,
 nick:extNick,host:extHost,command:command,params:params}};parseBufferMessage=message=>{const errorPanelEl=document.getElementById('errorPanel')
 ;const displayUtilsEl=document.getElementById('displayUtils');const ircServerPanelEl=document.getElementById('ircServerPanel');if(message==='HEARTBEAT'){
-document.getElementById('websocketPanel').onHeartbeatReceived()}else if(message==='UPDATE'){document.getElementById('ircControlsPanel').getIrcState().catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];errorPanelEl.showError(message)}))}else if(message==='CACHERESET'){
+document.getElementById('websocketPanel').onHeartbeatReceived()}else if(message==='UPDATE'){document.getElementById('ircControlsPanel').getIrcState().catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];errorPanelEl.showError(message)})}else if(message==='CACHERESET'){
 document.dispatchEvent(new CustomEvent('erase-before-reload'))}else if(message==='CACHEPULL'){document.dispatchEvent(new CustomEvent('update-from-cache'))}else if(message==='DEBUGPONG'){
 if(window.globals.startTimeMsTest3&&typeof window.globals.startTimeMsTest3==='number'){const pong2=Date.now()-window.globals.startTimeMsTest3
 ;document.getElementById('debugPanel').appendDebugResult('Websocket response: '+pong2.toString()+' ms\n');console.log('Websocket response: '+pong2.toString()+' ms')}
@@ -266,19 +266,19 @@ document.getElementById('noticePanel').displayCtcpNoticeMessage(parsedMessage.ti
 }else if(parsedMessage.command.toUpperCase()==='PRIVMSG'){
 document.getElementById('noticePanel').displayCtcpNoticeMessage(parsedMessage.timestamp+' '+'CTCP 3 Request from '+parsedMessage.nick+': '+ctcpCommand+' '+ctcpRest)}else{
 document.getElementById('noticePanel').displayCtcpNoticeMessage(parsedMessage.timestamp+' '+'CTCP 4 Reply from '+parsedMessage.nick+': '+ctcpCommand+' '+ctcpRest)}}})
-;window.customElements.define('user-info',class extends HTMLElement{getLoginInfo=()=>new Promise(((resolve,reject)=>{const fetchController=new AbortController
+;window.customElements.define('user-info',class extends HTMLElement{getLoginInfo=()=>new Promise((resolve,reject)=>{const fetchController=new AbortController
 ;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const fetchOptions={method:'GET',cache:'no-store',
 redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL='/userinfo';activitySpinnerEl.requestActivitySpinner()
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(!('user'in responseJson)){throw new Error('Token validation failed.')}
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{
+return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}
+}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(!('user'in responseJson)){throw new Error('Token validation failed.')}
 window.globals.webState.loginUser=responseJson;let lastLoginUser=null;try{lastLoginUser=JSON.parse(window.localStorage.getItem('lastLoginUser'))}catch(error){}if(!lastLoginUser){
 window.localStorage.clear()}else if('userid'in lastLoginUser&&lastLoginUser.userid!==responseJson.userid){window.localStorage.clear()}const newLoginTimestamp=Math.floor(Date.now()/1000)
 ;const newLoginUser={timestamp:newLoginTimestamp,userid:responseJson.userid};window.localStorage.setItem('lastLoginUser',JSON.stringify(newLoginUser));resolve(JSON.parse(JSON.stringify(responseJson)))
-})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError('Error retrieving user info: '+message);reject(error)}))}))})
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError('Error retrieving user info: '+message);reject(error)})})})
 ;window.customElements.define('websocket-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('websocketPanelTemplate');const templateContent=template.content
 ;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.firstConnect=true}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50
 ;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this._scrollToTop()};collapsePanel=()=>{
@@ -286,73 +286,73 @@ this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible'
 ;_updateWebsocketStatus=()=>{if(!window.globals.webState.webConnected){document.dispatchEvent(new CustomEvent('web-connect-changed'));this.showPanel()
 ;document.dispatchEvent(new CustomEvent('hide-all-panels',{detail:{except:['websocketPanel']}}))}else if(window.globals.webState.webConnecting){
 document.dispatchEvent(new CustomEvent('web-connect-changed'));this.showPanel();document.dispatchEvent(new CustomEvent('hide-all-panels',{detail:{except:['websocketPanel']}}))}else{
-document.dispatchEvent(new CustomEvent('web-connect-changed'))}};_initWebSocketAuth=()=>new Promise(((resolve,reject)=>{const fetchController=new AbortController
+document.dispatchEvent(new CustomEvent('web-connect-changed'))}};_initWebSocketAuth=()=>new Promise((resolve,reject)=>{const fetchController=new AbortController
 ;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const fetchOptions={method:'POST',redirect:'error',
 signal:fetchController.signal,headers:{'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',Accept:'application/json'},body:JSON.stringify({
 purpose:'websocket-auth'})};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/wsauth';activitySpinnerEl.requestActivitySpinner()
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();resolve(window.globals.ircState)})).catch((err=>{if(fetchTimerId){
-clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();window.globals.webState.webConnected=false;window.globals.webState.webConnecting=false
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{
+return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}
+}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();resolve(window.globals.ircState)}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+activitySpinnerEl.cancelActivitySpinner();window.globals.webState.webConnected=false;window.globals.webState.webConnecting=false
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}));_connectWebSocket=()=>{window.globals.wsocket=new WebSocket(document.getElementById('globVars').webSocketUrl+'/irc/ws');window.globals.webState.websocketCount++
-;window.globals.wsocket.addEventListener('open',(event=>{window.globals.webState.webConnected=true;window.globals.webState.webConnecting=false
+;reject(error)})});_connectWebSocket=()=>{window.globals.wsocket=new WebSocket(document.getElementById('globVars').webSocketUrl+'/irc/ws');window.globals.webState.websocketCount++
+;window.globals.wsocket.addEventListener('open',event=>{window.globals.webState.webConnected=true;window.globals.webState.webConnecting=false
 ;window.globals.webState.times.webConnect=Math.floor(Date.now()/1000);window.globals.webState.count.webConnect++
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Websocket opened successfully\n';this._updateWebsocketStatus();this._resetHeartbeatTimer()
-;document.getElementById('ircControlsPanel').getIrcState().then((()=>{this.shadowRoot.getElementById('reconnectStatusDivId').textContent='Websocket opened successfully\n';this.hidePanel()
-;if(this.firstConnect){this.firstConnect=false;document.getElementById('activitySpinner').cancelActivitySpinner()}document.dispatchEvent(new CustomEvent('update-from-cache'))})).catch((err=>{
+;document.getElementById('ircControlsPanel').getIrcState().then(()=>{this.shadowRoot.getElementById('reconnectStatusDivId').textContent='Websocket opened successfully\n';this.hidePanel()
+;if(this.firstConnect){this.firstConnect=false;document.getElementById('activitySpinner').cancelActivitySpinner()}document.dispatchEvent(new CustomEvent('update-from-cache'))}).catch(err=>{
 console.log(err);let message=err.message||err.toString()||'Error calling getIrcState()';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)
 ;document.getElementById('errorPanel').showError('Error calling getIrcState() after web socket connection.')
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Error calling getIrcState() after web socket connection.\n'
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Closing websocket\n';window.globals.webState.webConnectOn=false;if(window.globals.wsocket){
-window.globals.wsocket.close(3002,'Closed due to getIrcState() error.')}this.showPanel();document.dispatchEvent(new CustomEvent('hide-all-panels',{detail:{except:['websocketPanel']}}))}))}))
-;window.globals.wsocket.addEventListener('close',(event=>{if(window.globals.webState.websocketCount>0){window.globals.webState.websocketCount--
+window.globals.wsocket.close(3002,'Closed due to getIrcState() error.')}this.showPanel();document.dispatchEvent(new CustomEvent('hide-all-panels',{detail:{except:['websocketPanel']}}))})})
+;window.globals.wsocket.addEventListener('close',event=>{if(window.globals.webState.websocketCount>0){window.globals.webState.websocketCount--
 ;console.log('Websocket closed, count: '+window.globals.webState.websocketCount+' code: '+event.code+' '+event.reason);if(window.globals.webState.websocketCount===0){
 if(window.globals.webState.webConnected){if('code'in event&&event.code===3001){
 this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Web page disconnected at user request.\n'+'Auto-reconnect disabled\n'}else{
 this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Web socket connection closed, count: '+window.globals.webState.websocketCount+'\n'+'Code: '+event.code+' '+event.reason+'\n'
 ;if(!window.globals.webState.webConnectOn){this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Automatic web reconnect is disabled. \nPlease reconnect manually.\n'}}}
-window.globals.webState.webConnected=false;window.globals.webState.webConnecting=false;this._updateWebsocketStatus()}}}));window.globals.wsocket.addEventListener('error',(error=>{if(error){
+window.globals.webState.webConnected=false;window.globals.webState.webConnecting=false;this._updateWebsocketStatus()}}});window.globals.wsocket.addEventListener('error',error=>{if(error){
 let errMessage=error.message||error.toString()||'Websocket error event occurred';console.log(errMessage);errMessage=errMessage.split('\n')[0]
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Websocket Error \n'}window.globals.webState.webConnected=false;window.globals.webState.webConnecting=false
-;this._updateWebsocketStatus()}));let previousBufferFragment='';const parseStreamBuffer=inBuffer=>{if(!inBuffer){return}const data=previousBufferFragment.concat(inBuffer);previousBufferFragment=''
+;this._updateWebsocketStatus()});let previousBufferFragment='';const parseStreamBuffer=inBuffer=>{if(!inBuffer){return}const data=previousBufferFragment.concat(inBuffer);previousBufferFragment=''
 ;const len=data.length;if(len===0){return}let index=0;let count=0;for(let i=0;i<len;i++){const charCode=data.charCodeAt(i);if(charCode!==10&&charCode!==13){count+=1}else{if(count>0){
 const message=data.slice(index,index+count);document.getElementById('showRaw').displayRawIrcServerMessage(message);document.getElementById('remoteCommandParser').parseBufferMessage(message)}index=i+1
-;count=0}}if(count>0){previousBufferFragment=data.slice(index,index+count)}};window.globals.wsocket.addEventListener('message',(event=>{parseStreamBuffer(event.data)}))}
-;_testWebServerRunning=()=>new Promise(((resolve,reject)=>{const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
+;count=0}}if(count>0){previousBufferFragment=data.slice(index,index+count)}};window.globals.wsocket.addEventListener('message',event=>{parseStreamBuffer(event.data)})}
+;_testWebServerRunning=()=>new Promise((resolve,reject)=>{const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
 ;const activitySpinnerEl=document.getElementById('activitySpinner');const fetchOptions={method:'GET',redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}}
-;const fetchURL=document.getElementById('globVars').webServerUrl+'/status';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout)
-;fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error')
-;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+;const fetchURL=document.getElementById('globVars').webServerUrl+'/status';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout)
+;fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error')
+;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
 activitySpinnerEl.cancelActivitySpinner();if(Object.hasOwn(responseJson,'status')&&responseJson.status==='ok'){resolve({})}else{const statErr=new Error('Call to /status did not return ok')
-;reject(statErr)}})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+;reject(statErr)}}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Error: No internet or server down\n';reject(error)}))}));_testWebServerLoginCookie=()=>new Promise(((resolve,reject)=>{
+;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Error: No internet or server down\n';reject(error)})});_testWebServerLoginCookie=()=>new Promise((resolve,reject)=>{
 const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner')
 ;const fetchOptions={method:'GET',redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL=document.getElementById('globVars').webServerUrl+'/secure'
-;activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){
-return response.json()}else{console.log(response.status);if(response.status===403){window.location.href='/login'}return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error')
-;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+;activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){
+return response.json()}else{console.log(response.status);if(response.status===403){window.location.href='/login'}return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error')
+;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
 activitySpinnerEl.cancelActivitySpinner();if(Object.hasOwn(responseJson,'secure')&&responseJson.secure==='ok'){resolve({})}else{const statErr=new Error('Call to /secure did not return ok')
-;reject(statErr)}})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+;reject(statErr)}}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}));_reConnectWebSocketAfterDisconnect=()=>{this._testWebServerRunning().then((()=>{
-this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Server found, Checking authorization.\n';return Promise.resolve({})})).then(this._testWebServerLoginCookie).then((()=>{
-this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Login authorization confirmed, opening web socket.\n';return Promise.resolve({})})).then(this._initWebSocketAuth).then((()=>{
-this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Authorizing websocket....\n';setTimeout((()=>{this._connectWebSocket()}),100)})).catch((err=>{
+;reject(error)})});_reConnectWebSocketAfterDisconnect=()=>{this._testWebServerRunning().then(()=>{
+this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Server found, Checking authorization.\n';return Promise.resolve({})}).then(this._testWebServerLoginCookie).then(()=>{
+this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Login authorization confirmed, opening web socket.\n';return Promise.resolve({})}).then(this._initWebSocketAuth).then(()=>{
+this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Authorizing websocket....\n';setTimeout(()=>{this._connectWebSocket()},100)}).catch(err=>{
 let errMessage=err.message||err.toString()||'Websocket Authorization Error';console.log(errMessage);errMessage=errMessage.split('\n')[0]
 ;document.getElementById('errorPanel').showError('Error connecting web socket: '+errMessage);this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Error: authorizing websocket.\n'
-;window.globals.webState.webConnected=false;window.globals.webState.webConnecting=false;this._updateWebsocketStatus()}))};firstWebSocketConnectOnPageLoad=()=>{
+;window.globals.webState.webConnected=false;window.globals.webState.webConnecting=false;this._updateWebsocketStatus()})};firstWebSocketConnectOnPageLoad=()=>{
 const persistedWebsocketState=JSON.parse(window.localStorage.getItem('persistedWebsocketState'));if(persistedWebsocketState&&persistedWebsocketState.persist){
 this.shadowRoot.getElementById('persistCheckBoxId').checked=true}if(persistedWebsocketState&&persistedWebsocketState.disabled){window.globals.webState.webConnectOn=false
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent='Auto-reconnect disabled';this.showPanel();document.getElementById('activitySpinner').cancelActivitySpinner()}else{
-window.globals.webState.webConnectOn=true;window.globals.webState.webConnecting=true;this._initWebSocketAuth().then((()=>{
-this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Authorizing websocket....\n';setTimeout((()=>{this._connectWebSocket()}),100)})).catch((err=>{this.showPanel()
+window.globals.webState.webConnectOn=true;window.globals.webState.webConnecting=true;this._initWebSocketAuth().then(()=>{
+this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Authorizing websocket....\n';setTimeout(()=>{this._connectWebSocket()},100)}).catch(err=>{this.showPanel()
 ;let errMessage=err.message||err.toString()||'Unknown error';console.log(errMessage);errMessage=errMessage.split('\n')[0]
-;document.getElementById('errorPanel').showError('Error connecting web socket '+errMessage)}))}};_connectHandler=()=>{if(!window.globals.webState.webConnected&&!window.globals.webState.webConnecting){
+;document.getElementById('errorPanel').showError('Error connecting web socket '+errMessage)})}};_connectHandler=()=>{if(!window.globals.webState.webConnected&&!window.globals.webState.webConnecting){
 window.globals.webState.webConnectOn=true;window.globals.webState.webConnecting=true;this._updateWebsocketStatus()
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Reconnect to web server initiated (Manual)\n';this._reConnectWebSocketAfterDisconnect()
 ;const persist=this.shadowRoot.getElementById('persistCheckBoxId').checked;if(persist){const persistedWebsocketStateObj={persist:true,disabled:false}
@@ -361,7 +361,7 @@ this.shadowRoot.getElementById('reconnectStatusDivId').textContent='Placing web 
 ;if(window.globals.wsocket){window.globals.wsocket.close(3001,'Disconnect on request')}const persist=this.shadowRoot.getElementById('persistCheckBoxId').checked;if(persist){
 const persistedWebsocketStateObj={persist:true,disabled:true};window.localStorage.setItem('persistedWebsocketState',JSON.stringify(persistedWebsocketStateObj))}}};webConnectNavBarMenuHandler=action=>{
 if(action==='connect'){this._connectHandler()}else if(action==='disconnect'){this._disconnectHandler()}};_webStatusIconTouchDebounce=false;webConnectHeaderBarIconHandler=()=>{
-if(this._webStatusIconTouchDebounce){return}this._webStatusIconTouchDebounce=true;setTimeout((()=>{this._webStatusIconTouchDebounce=false}),1000)
+if(this._webStatusIconTouchDebounce){return}this._webStatusIconTouchDebounce=true;setTimeout(()=>{this._webStatusIconTouchDebounce=false},1000)
 ;if(!window.globals.webState.webConnected&&!window.globals.webState.webConnecting){this._connectHandler()}else if(window.globals.webState.webConnected){this._disconnectHandler()}};wsReconnectCounter=0
 ;wsReconnectTimer=0;_reconnectTimerTickHandler=()=>{if(!window.globals.webState.webConnectOn||window.globals.webState.webConnected){this.wsReconnectCounter=0;this.wsReconnectTimer=0;return}
 if(window.globals.webState.webConnecting){return}this.wsReconnectTimer++;if(this.wsReconnectCounter===0){if(this.wsReconnectTimer>0){window.globals.webState.webConnecting=true
@@ -381,36 +381,36 @@ console.log('HEARTBEAT timeout + 0 seconds , attempting to closing socket');this
 this.shadowRoot.getElementById('manualWebSocketReconnectButtonId').setAttribute('title','Connect or disconnect web browser from remote IRC client')
 ;this.shadowRoot.getElementById('stopWebSocketReconnectButtonId').setAttribute('title','Disable auto-reconnect to remote IRC client')
 ;this.shadowRoot.getElementById('persistCheckBoxId').setAttribute('title','Remember websocket disabled state in future page load/refresh')}connectedCallback(){
-this.shadowRoot.getElementById('manualWebSocketReconnectButtonId').addEventListener('click',(()=>{if(!window.globals.webState.webConnected&&!window.globals.webState.webConnecting){
+this.shadowRoot.getElementById('manualWebSocketReconnectButtonId').addEventListener('click',()=>{if(!window.globals.webState.webConnected&&!window.globals.webState.webConnecting){
 window.globals.webState.webConnectOn=true;window.globals.webState.webConnecting=true;this._updateWebsocketStatus()
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent+='Reconnect to web server initiated (Manual)\n';this._reConnectWebSocketAfterDisconnect()}
 const persist=this.shadowRoot.getElementById('persistCheckBoxId').checked;if(persist){const persistedWebsocketStateObj={persist:true,disabled:false}
-;window.localStorage.setItem('persistedWebsocketState',JSON.stringify(persistedWebsocketStateObj))}}));this.shadowRoot.getElementById('stopWebSocketReconnectButtonId').addEventListener('click',(()=>{
+;window.localStorage.setItem('persistedWebsocketState',JSON.stringify(persistedWebsocketStateObj))}});this.shadowRoot.getElementById('stopWebSocketReconnectButtonId').addEventListener('click',()=>{
 if(!window.globals.webState.webConnected){window.globals.webState.webConnectOn=false;window.globals.webState.webConnecting=false;this._updateWebsocketStatus()
 ;this.shadowRoot.getElementById('reconnectStatusDivId').textContent='Auto-reconnect disabled\n';const persist=this.shadowRoot.getElementById('persistCheckBoxId').checked;if(persist){
-const persistedWebsocketStateObj={persist:true,disabled:true};window.localStorage.setItem('persistedWebsocketState',JSON.stringify(persistedWebsocketStateObj))}}}))
-;this.shadowRoot.getElementById('persistCheckBoxId').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('persistCheckBoxId').checked){const disabled=!window.globals.webState.webConnectOn
+const persistedWebsocketStateObj={persist:true,disabled:true};window.localStorage.setItem('persistedWebsocketState',JSON.stringify(persistedWebsocketStateObj))}}})
+;this.shadowRoot.getElementById('persistCheckBoxId').addEventListener('click',()=>{if(this.shadowRoot.getElementById('persistCheckBoxId').checked){const disabled=!window.globals.webState.webConnectOn
 ;const persistedWebsocketStateObj={persist:true,disabled:disabled};window.localStorage.setItem('persistedWebsocketState',JSON.stringify(persistedWebsocketStateObj))}else{
-window.localStorage.removeItem('persistedWebsocketState')}}));this.shadowRoot.getElementById('websocketInfoButtonId').addEventListener('click',(()=>{
+window.localStorage.removeItem('persistedWebsocketState')}});this.shadowRoot.getElementById('websocketInfoButtonId').addEventListener('click',()=>{
 if(this.shadowRoot.getElementById('websocketInfoDivId').hasAttribute('hidden')){this.shadowRoot.getElementById('websocketInfoDivId').removeAttribute('hidden')}else{
-this.shadowRoot.getElementById('websocketInfoDivId').setAttribute('hidden','')}}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){
+this.shadowRoot.getElementById('websocketInfoDivId').setAttribute('hidden','')}});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
-this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){
-if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}))
-;document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){
+this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){
+if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}})
+;document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){
 this.showPanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){
-this.showPanel()}}))}});customElements.define('nav-menu',class extends HTMLElement{constructor(){super();const template=document.getElementById('navMenuTemplate')
-;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.previousChannels=[];this.previousPmPanels=[];this.arrayOfAllMenuElements=[]
-;this.ircConnectedLast=null;this.webConnectedLast=null}_setFocusTopAvailableItem=()=>{if(this.arrayOfAllMenuElements.length>0){for(let i=0;i<this.arrayOfAllMenuElements.length;i++){
+this.showPanel()}})}});customElements.define('nav-menu',class extends HTMLElement{constructor(){super();const template=document.getElementById('navMenuTemplate');const templateContent=template.content
+;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.previousChannels=[];this.previousPmPanels=[];this.arrayOfAllMenuElements=[];this.ircConnectedLast=null
+;this.webConnectedLast=null}_setFocusTopAvailableItem=()=>{if(this.arrayOfAllMenuElements.length>0){for(let i=0;i<this.arrayOfAllMenuElements.length;i++){
 if(!this.arrayOfAllMenuElements[i].hasAttribute('unavailable')&&!this.arrayOfAllMenuElements[i].hasAttribute('collapsed')){this.arrayOfAllMenuElements[i].focus();break}}}};_getMenuIndexWithFocus=()=>{
 let index=-1;const activeElement=this.shadowRoot.activeElement;if(activeElement&&this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){
 for(let i=0;i<this.arrayOfAllMenuElements.length;i++){if(activeElement.hasAttribute('id')){if(activeElement.id===this.arrayOfAllMenuElements[i].id){index=i}}
 if(activeElement.hasAttribute('pm-panel-name')){if(activeElement.getAttribute('pm-panel-name')===this.arrayOfAllMenuElements[i].getAttribute('pm-panel-name')){index=i}}
 if(activeElement.hasAttribute('channel-name')){if(activeElement.getAttribute('channel-name')===this.arrayOfAllMenuElements[i].getAttribute('channel-name')){index=i}}}}return index};_openNavMenu=()=>{
 if(!this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){this.shadowRoot.getElementById('navDropdownDivId').classList.add('nav-dropdown-div-show')}
-document.getElementById('headerBar').updateMenuOpenState('open');if(window.innerWidth>500){setTimeout((()=>{this.arrayOfAllMenuElements[this.arrayOfAllMenuElements.length-1].focus()}),10)
-;setTimeout((()=>{this._setFocusTopAvailableItem()}),20)}else{setTimeout((()=>{this.arrayOfAllMenuElements[this.arrayOfAllMenuElements.length-1].focus()}),110);setTimeout((()=>{
-this._setFocusTopAvailableItem()}),120)}};isMainNavMenuParsingKeystrokes=()=>{if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){return true}else{
+document.getElementById('headerBar').updateMenuOpenState('open');if(window.innerWidth>500){setTimeout(()=>{this.arrayOfAllMenuElements[this.arrayOfAllMenuElements.length-1].focus()},10)
+;setTimeout(()=>{this._setFocusTopAvailableItem()},20)}else{setTimeout(()=>{this.arrayOfAllMenuElements[this.arrayOfAllMenuElements.length-1].focus()},110);setTimeout(()=>{
+this._setFocusTopAvailableItem()},120)}};isMainNavMenuParsingKeystrokes=()=>{if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){return true}else{
 return false}};toggleDropdownMenu=()=>{this.shadowRoot.getElementById('navDropdownDivId').classList.toggle('nav-dropdown-div-show')
 ;if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){this._openNavMenu()}else{document.getElementById('headerBar').updateMenuOpenState('closed')}}
 ;closeDropdownMenu=()=>{this.shadowRoot.getElementById('navDropdownDivId').classList.remove('nav-dropdown-div-show');document.getElementById('headerBar').updateMenuOpenState('closed')}
@@ -438,11 +438,11 @@ this.arrayOfAllMenuElements=this.shadowRoot.querySelectorAll('button')}};handleP
 if(window.globals.ircState.ircConnected!==this.ircConnectedLast||window.globals.webState.webConnected!==this.webConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected
 ;this.webConnectedLast=window.globals.webState.webConnected;this.closeDropdownMenu()
 ;const ircMenuIdList=['group01ButtonId','group02ButtonId','item3_4_Id','item3_5_Id','item4_2_Id','item4_3_Id','item4_4_Id']
-;const webMenuIdList=['group01ButtonId','group02ButtonId','group03ButtonId','item4_1_Id','item4_2_Id','item4_3_Id','item4_4_Id'];webMenuIdList.forEach((menuId=>{
-this.shadowRoot.getElementById(menuId).removeAttribute('unavailable')}));ircMenuIdList.forEach((menuId=>{this.shadowRoot.getElementById(menuId).removeAttribute('unavailable')}))
-;if(!window.globals.webState.webConnected){webMenuIdList.forEach((menuId=>{this.shadowRoot.getElementById(menuId).setAttribute('unavailable','')}))}if(!window.globals.ircState.ircConnected){
-ircMenuIdList.forEach((menuId=>{this.shadowRoot.getElementById(menuId).setAttribute('unavailable','')}))}this.arrayOfAllMenuElements.forEach((itemEl=>{if(itemEl.getAttribute('nav-level')==='1'){
-itemEl.setAttribute('collapsed','')}}))}};_handleWebConnectChanged=()=>{this._showHideItemsInMenu();if(window.globals.webState.webConnected||window.globals.webState.webConnecting){
+;const webMenuIdList=['group01ButtonId','group02ButtonId','group03ButtonId','item4_1_Id','item4_2_Id','item4_3_Id','item4_4_Id'];webMenuIdList.forEach(menuId=>{
+this.shadowRoot.getElementById(menuId).removeAttribute('unavailable')});ircMenuIdList.forEach(menuId=>{this.shadowRoot.getElementById(menuId).removeAttribute('unavailable')})
+;if(!window.globals.webState.webConnected){webMenuIdList.forEach(menuId=>{this.shadowRoot.getElementById(menuId).setAttribute('unavailable','')})}if(!window.globals.ircState.ircConnected){
+ircMenuIdList.forEach(menuId=>{this.shadowRoot.getElementById(menuId).setAttribute('unavailable','')})}this.arrayOfAllMenuElements.forEach(itemEl=>{if(itemEl.getAttribute('nav-level')==='1'){
+itemEl.setAttribute('collapsed','')}})}};_handleWebConnectChanged=()=>{this._showHideItemsInMenu();if(window.globals.webState.webConnected||window.globals.webState.webConnecting){
 this.shadowRoot.getElementById('item4_6_Id').textContent='Place web page in Standby'}else{this.shadowRoot.getElementById('item4_6_Id').textContent='Re-connect web page.'}};_handleIrcStateChanged=()=>{
 this._showHideItemsInMenu();const channels=Array.from(window.globals.ircState.channels);let changed=false;if(channels.length!==this.previousChannels.length){changed=true}else if(channels.length>0){
 for(let i=0;i<channels.length;i++){if(channels[i].toLowerCase()!==this.previousChannels[i].toLowerCase()){changed=true}}}if(changed){
@@ -467,16 +467,16 @@ return true}else{return false}};_handleNavHomeKeypress=()=>{if(this.shadowRoot.g
 ;return true}else{return false}};_handleNavArrowLeftKeypress=()=>{if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){
 const activeElement=this.shadowRoot.activeElement;const activeElementIndex=this._getMenuIndexWithFocus();if(activeElement){
 if(activeElement.getAttribute('nav-level')==='0'&&activeElement.classList.contains('group-level0')){if(activeElementIndex>=0){const navGroup=activeElement.getAttribute('nav-group')
-;let currentCollapsedState=false;this.arrayOfAllMenuElements.forEach((menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup&&menuItemEl.getAttribute('nav-level')==='1'){
-if(menuItemEl.hasAttribute('collapsed')){currentCollapsedState=true}}}));if(currentCollapsedState){this.closeDropdownMenu();document.getElementById('headerBar').giveNavMenuHamburgerIconFocus()
-;return true}else{this.arrayOfAllMenuElements.forEach((navMenuEl=>{if(navMenuEl.getAttribute('nav-level')==='1'&&navMenuEl.getAttribute('nav-group')===navGroup){navMenuEl.setAttribute('collapsed','')}
-}));activeElement.setAttribute('aria-expanded','false');activeElement.focus();return true}}}else if(activeElement.getAttribute('nav-level')==='1'){if(activeElement.hasAttribute('nav-group')){
-const navGroup=activeElement.getAttribute('nav-group');this.arrayOfAllMenuElements.forEach((menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup){menuItemEl.setAttribute('collapsed','')}}))
-;this.arrayOfAllMenuElements.forEach((menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup&&menuItemEl.getAttribute('nav-level')==='0'){menuItemEl.focus()}}))}return true}else{
+;let currentCollapsedState=false;this.arrayOfAllMenuElements.forEach(menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup&&menuItemEl.getAttribute('nav-level')==='1'){
+if(menuItemEl.hasAttribute('collapsed')){currentCollapsedState=true}}});if(currentCollapsedState){this.closeDropdownMenu();document.getElementById('headerBar').giveNavMenuHamburgerIconFocus()
+;return true}else{this.arrayOfAllMenuElements.forEach(navMenuEl=>{if(navMenuEl.getAttribute('nav-level')==='1'&&navMenuEl.getAttribute('nav-group')===navGroup){navMenuEl.setAttribute('collapsed','')}
+});activeElement.setAttribute('aria-expanded','false');activeElement.focus();return true}}}else if(activeElement.getAttribute('nav-level')==='1'){if(activeElement.hasAttribute('nav-group')){
+const navGroup=activeElement.getAttribute('nav-group');this.arrayOfAllMenuElements.forEach(menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup){menuItemEl.setAttribute('collapsed','')}})
+;this.arrayOfAllMenuElements.forEach(menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup&&menuItemEl.getAttribute('nav-level')==='0'){menuItemEl.focus()}})}return true}else{
 this.closeDropdownMenu();document.getElementById('headerBar').giveNavMenuHamburgerIconFocus();return true}}return false}return false};_handleNavArrowRightKeypress=()=>{
 if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){const activeElementIndex=this._getMenuIndexWithFocus();if(activeElementIndex>=0){
 const activeElement=this.arrayOfAllMenuElements[activeElementIndex];if(activeElement){if(activeElement.getAttribute('nav-level')==='0'&&activeElement.classList.contains('group-level0')){
-const navGroup=activeElement.getAttribute('nav-group');this.arrayOfAllMenuElements.forEach((menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup){menuItemEl.removeAttribute('collapsed')}}))
+const navGroup=activeElement.getAttribute('nav-group');this.arrayOfAllMenuElements.forEach(menuItemEl=>{if(menuItemEl.getAttribute('nav-group')===navGroup){menuItemEl.removeAttribute('collapsed')}})
 ;if(activeElementIndex>=0){activeElement.focus();activeElement.setAttribute('aria-expanded','true')}}return true}}}return false};_handleNavArrowUpKeypress=()=>{
 if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){const index=this._getMenuIndexWithFocus();let nextIndex=-1
 ;if(this.arrayOfAllMenuElements.length>0&&index>=1&&index<this.arrayOfAllMenuElements.length){for(let i=index-1;i>=0;i--){
@@ -487,10 +487,9 @@ if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dr
 if(!this.arrayOfAllMenuElements[i].hasAttribute('collapsed')&&!this.arrayOfAllMenuElements[i].hasAttribute('unavailable')){nextIndex=i;break}}if(nextIndex>=0){
 this.arrayOfAllMenuElements[nextIndex].focus()}else{this._setFocusTopAvailableItem()}}return true}else{return false}};_handleNavEndKeypress=()=>{
 if(this.shadowRoot.getElementById('navDropdownDivId').classList.contains('nav-dropdown-div-show')){const index=this.arrayOfAllMenuElements.length-1;this.arrayOfAllMenuElements[index].focus()
-;return true}else{return false}};initializePlugin=()=>{this._handleIrcStateChanged();document.getElementById('userInfo').getLoginInfo().then((userinfo=>{
-if(Object.hasOwn(userinfo,'user')&&userinfo.user.length>0){this.shadowRoot.getElementById('item5_1_Id').textContent='Logout ('+userinfo.name+')'}})).catch((err=>{console.log(err)}))}
-;connectedCallback(){this.shadowRoot.getElementById('group01ButtonId').title='Expand list of IRC private message panels'
-;this.shadowRoot.getElementById('group02ButtonId').title='Expand list of IRC channel panels'
+;return true}else{return false}};initializePlugin=()=>{this._handleIrcStateChanged();document.getElementById('userInfo').getLoginInfo().then(userinfo=>{
+if(Object.hasOwn(userinfo,'user')&&userinfo.user.length>0){this.shadowRoot.getElementById('item5_1_Id').textContent='Logout ('+userinfo.name+')'}}).catch(err=>{console.log(err)})};connectedCallback(){
+this.shadowRoot.getElementById('group01ButtonId').title='Expand list of IRC private message panels';this.shadowRoot.getElementById('group02ButtonId').title='Expand list of IRC channel panels'
 ;this.shadowRoot.getElementById('group03ButtonId').title='Expand list of panels related to IRC controls and IRC configuration changes'
 ;this.shadowRoot.getElementById('group04ButtonId').title='Expand list of miscellaneous panels that are less frequently used'
 ;this.shadowRoot.getElementById('item1_1_Id').title='Open private message management panel. Start new private message chat'
@@ -507,18 +506,18 @@ if(Object.hasOwn(userinfo,'user')&&userinfo.user.length>0){this.shadowRoot.getEl
 ;this.shadowRoot.getElementById('item4_5_Id').title='Show debug panel, used to debug internal program variables in real time'
 ;this.shadowRoot.getElementById('item4_6_Id').title='Disconnect the browser web page from the web server. Your nickname will remain active on the IRC network'
 ;this.shadowRoot.getElementById('item5_0_Id').title='Show MIT open source license for the irc-hybrid-client application'
-;this.shadowRoot.getElementById('item5_1_Id').title='Logout the web browser from the page. Your nickname will remain active on the IRC network';document.addEventListener('click',(event=>{
-this.closeDropdownMenu()}));document.addEventListener('color-theme-changed',(event=>{if(event.detail.theme==='light'){
+;this.shadowRoot.getElementById('item5_1_Id').title='Logout the web browser from the page. Your nickname will remain active on the IRC network';document.addEventListener('click',event=>{
+this.closeDropdownMenu()});document.addEventListener('color-theme-changed',event=>{if(event.detail.theme==='light'){
 this.shadowRoot.getElementById('navDropdownDivId').classList.remove('nav-menu-theme-dark');this.shadowRoot.getElementById('navDropdownDivId').classList.add('nav-menu-theme-light')}else{
-this.shadowRoot.getElementById('navDropdownDivId').classList.remove('nav-menu-theme-light');this.shadowRoot.getElementById('navDropdownDivId').classList.add('nav-menu-theme-dark')}}))
-;document.addEventListener('irc-state-changed',this._handleIrcStateChanged);document.addEventListener('update-channel-count',(event=>{
-const channelMenuItemElements=this.shadowRoot.getElementById('dropdownMenuChannelContainerId');const menuItemEls=Array.from(channelMenuItemElements.children);menuItemEls.forEach((itemEl=>{
+this.shadowRoot.getElementById('navDropdownDivId').classList.remove('nav-menu-theme-light');this.shadowRoot.getElementById('navDropdownDivId').classList.add('nav-menu-theme-dark')}})
+;document.addEventListener('irc-state-changed',this._handleIrcStateChanged);document.addEventListener('update-channel-count',event=>{
+const channelMenuItemElements=this.shadowRoot.getElementById('dropdownMenuChannelContainerId');const menuItemEls=Array.from(channelMenuItemElements.children);menuItemEls.forEach(itemEl=>{
 const channelStr=itemEl.channelName;const channelEl=document.getElementById('channel:'+channelStr);const count=channelEl.unreadMessageCount;if(count>0){
-itemEl.lastChild.textContent=channelEl.unreadMessageCount.toString();itemEl.lastChild.removeAttribute('hidden')}else{itemEl.lastChild.textContent='0';itemEl.lastChild.setAttribute('hidden','')}}))}))
-;document.addEventListener('update-privmsg-count',(event=>{const privmsgMenuItemElements=this.shadowRoot.getElementById('dropdownMenuPrivMsgContainerId')
-;const menuItemEls=Array.from(privmsgMenuItemElements.children);menuItemEls.forEach((itemEl=>{const privmsgStr=itemEl.pmPanelName.toLowerCase()
+itemEl.lastChild.textContent=channelEl.unreadMessageCount.toString();itemEl.lastChild.removeAttribute('hidden')}else{itemEl.lastChild.textContent='0';itemEl.lastChild.setAttribute('hidden','')}})})
+;document.addEventListener('update-privmsg-count',event=>{const privmsgMenuItemElements=this.shadowRoot.getElementById('dropdownMenuPrivMsgContainerId')
+;const menuItemEls=Array.from(privmsgMenuItemElements.children);menuItemEls.forEach(itemEl=>{const privmsgStr=itemEl.pmPanelName.toLowerCase()
 ;const privmsgEl=document.getElementById('privmsg:'+privmsgStr);const count=privmsgEl.unreadMessageCount;if(count>0){itemEl.lastChild.textContent=privmsgEl.unreadMessageCount.toString()
-;itemEl.lastChild.removeAttribute('hidden')}else{itemEl.lastChild.textContent='0';itemEl.lastChild.setAttribute('hidden','')}}))}))
+;itemEl.lastChild.removeAttribute('hidden')}else{itemEl.lastChild.textContent='0';itemEl.lastChild.setAttribute('hidden','')}})})
 ;document.addEventListener('web-connect-changed',this._handleWebConnectChanged);this.arrayOfAllMenuElements=this.shadowRoot.querySelectorAll('button')
 ;const _toggleDropdownMenuByGroup=groupNumberStr=>{if(this.arrayOfAllMenuElements.length>0){let collapsedState=false;for(let i=0;i<this.arrayOfAllMenuElements.length;i++){
 if(this.arrayOfAllMenuElements[i].getAttribute('nav-group')===groupNumberStr&&this.arrayOfAllMenuElements[i].getAttribute('nav-level')==='1'){
@@ -526,34 +525,34 @@ if(this.arrayOfAllMenuElements[i].hasAttribute('collapsed')){this.arrayOfAllMenu
 this.arrayOfAllMenuElements[i].setAttribute('collapsed','');collapsedState=true}}}let matchingGroupIndex=-1;for(let i=0;i<this.arrayOfAllMenuElements.length;i++){
 if(this.arrayOfAllMenuElements[i].getAttribute('nav-group')===groupNumberStr&&this.arrayOfAllMenuElements[i].getAttribute('nav-level')==='0'&&this.arrayOfAllMenuElements[i].classList.contains('group-level0')){
 matchingGroupIndex=i;if(collapsedState){this.arrayOfAllMenuElements[i].setAttribute('aria-expanded','false')}else{this.arrayOfAllMenuElements[i].setAttribute('aria-expanded','true')}}}
-this.arrayOfAllMenuElements[matchingGroupIndex].focus()}};this.shadowRoot.getElementById('group01ButtonId').addEventListener('click',(event=>{event.stopPropagation();_toggleDropdownMenuByGroup('1')}))
-;this.shadowRoot.getElementById('group02ButtonId').addEventListener('click',(event=>{event.stopPropagation();_toggleDropdownMenuByGroup('2')}))
-;this.shadowRoot.getElementById('group03ButtonId').addEventListener('click',(event=>{event.stopPropagation();_toggleDropdownMenuByGroup('3')}))
-;this.shadowRoot.getElementById('group04ButtonId').addEventListener('click',(event=>{event.stopPropagation();_toggleDropdownMenuByGroup('4')}))
-;this.shadowRoot.getElementById('item1_1_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('managePmPanels').showPanel();this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item2_1_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('manageChannelsPanel').showPanel();this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item3_1_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('serverListPanel').showPanel();this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item3_2_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('ircControlsPanel').showPanel();this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item3_3_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('ircServerPanel').showPanel();this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item3_4_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('wallopsPanel').showPanel();this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item3_5_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('noticePanel').showPanel();this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item3_6_Id').addEventListener('click',(event=>{event.stopPropagation();document.getElementById('helpPanel').showPanel()
-;document.dispatchEvent(new CustomEvent('global-scroll-to-top'));this.closeDropdownMenu()}));this.shadowRoot.getElementById('item4_1_Id').addEventListener('click',(event=>{event.stopPropagation()
-;document.getElementById('displayUtils').toggleColorTheme();this.closeDropdownMenu()}));this.shadowRoot.getElementById('item4_2_Id').addEventListener('click',(event=>{event.stopPropagation()
-;document.dispatchEvent(new CustomEvent('show-all-panels'));document.dispatchEvent(new CustomEvent('cancel-zoom'));this.closeDropdownMenu()}))
-;this.shadowRoot.getElementById('item4_3_Id').addEventListener('click',(event=>{event.stopPropagation();document.dispatchEvent(new CustomEvent('collapse-all-panels'))
-;document.dispatchEvent(new CustomEvent('cancel-zoom'));this.closeDropdownMenu()}));this.shadowRoot.getElementById('item4_4_Id').addEventListener('click',(event=>{event.stopPropagation()
-;document.dispatchEvent(new CustomEvent('hide-all-panels'));this.closeDropdownMenu()}));this.shadowRoot.getElementById('item4_5_Id').addEventListener('click',(event=>{event.stopPropagation()
-;document.getElementById('debugPanel').showPanel();this.closeDropdownMenu()}));this.shadowRoot.getElementById('item4_6_Id').addEventListener('click',(event=>{event.stopPropagation()
+this.arrayOfAllMenuElements[matchingGroupIndex].focus()}};this.shadowRoot.getElementById('group01ButtonId').addEventListener('click',event=>{event.stopPropagation();_toggleDropdownMenuByGroup('1')})
+;this.shadowRoot.getElementById('group02ButtonId').addEventListener('click',event=>{event.stopPropagation();_toggleDropdownMenuByGroup('2')})
+;this.shadowRoot.getElementById('group03ButtonId').addEventListener('click',event=>{event.stopPropagation();_toggleDropdownMenuByGroup('3')})
+;this.shadowRoot.getElementById('group04ButtonId').addEventListener('click',event=>{event.stopPropagation();_toggleDropdownMenuByGroup('4')})
+;this.shadowRoot.getElementById('item1_1_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('managePmPanels').showPanel();this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item2_1_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('manageChannelsPanel').showPanel();this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item3_1_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('serverListPanel').showPanel();this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item3_2_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('ircControlsPanel').showPanel();this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item3_3_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('ircServerPanel').showPanel();this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item3_4_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('wallopsPanel').showPanel();this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item3_5_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('noticePanel').showPanel();this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item3_6_Id').addEventListener('click',event=>{event.stopPropagation();document.getElementById('helpPanel').showPanel()
+;document.dispatchEvent(new CustomEvent('global-scroll-to-top'));this.closeDropdownMenu()});this.shadowRoot.getElementById('item4_1_Id').addEventListener('click',event=>{event.stopPropagation()
+;document.getElementById('displayUtils').toggleColorTheme();this.closeDropdownMenu()});this.shadowRoot.getElementById('item4_2_Id').addEventListener('click',event=>{event.stopPropagation()
+;document.dispatchEvent(new CustomEvent('show-all-panels'));document.dispatchEvent(new CustomEvent('cancel-zoom'));this.closeDropdownMenu()})
+;this.shadowRoot.getElementById('item4_3_Id').addEventListener('click',event=>{event.stopPropagation();document.dispatchEvent(new CustomEvent('collapse-all-panels'))
+;document.dispatchEvent(new CustomEvent('cancel-zoom'));this.closeDropdownMenu()});this.shadowRoot.getElementById('item4_4_Id').addEventListener('click',event=>{event.stopPropagation()
+;document.dispatchEvent(new CustomEvent('hide-all-panels'));this.closeDropdownMenu()});this.shadowRoot.getElementById('item4_5_Id').addEventListener('click',event=>{event.stopPropagation()
+;document.getElementById('debugPanel').showPanel();this.closeDropdownMenu()});this.shadowRoot.getElementById('item4_6_Id').addEventListener('click',event=>{event.stopPropagation()
 ;if(window.globals.webState.webConnected||window.globals.webState.webConnecting){document.getElementById('websocketPanel').webConnectNavBarMenuHandler('disconnect')}else{
-document.getElementById('websocketPanel').webConnectNavBarMenuHandler('connect')}this.closeDropdownMenu()}));this.shadowRoot.getElementById('item5_0_Id').addEventListener('click',(event=>{
-event.stopPropagation();document.getElementById('licensePanel').showPanel();this.closeDropdownMenu()}));this.shadowRoot.getElementById('item5_1_Id').addEventListener('click',(event=>{
-event.stopPropagation();document.getElementById('logoutPanel').handleLogoutRequest();this.closeDropdownMenu()}));window.addEventListener('keydown',(e=>{
-if(e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&e.code==='KeyM'){if(this._handleGlobalAltMKeypress()){e.preventDefault()}}}),false);this.shadowRoot.addEventListener('keydown',(e=>{
+document.getElementById('websocketPanel').webConnectNavBarMenuHandler('connect')}this.closeDropdownMenu()});this.shadowRoot.getElementById('item5_0_Id').addEventListener('click',event=>{
+event.stopPropagation();document.getElementById('licensePanel').showPanel();this.closeDropdownMenu()});this.shadowRoot.getElementById('item5_1_Id').addEventListener('click',event=>{
+event.stopPropagation();document.getElementById('logoutPanel').handleLogoutRequest();this.closeDropdownMenu()});window.addEventListener('keydown',e=>{
+if(e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&e.code==='KeyM'){if(this._handleGlobalAltMKeypress()){e.preventDefault()}}},false);this.shadowRoot.addEventListener('keydown',e=>{
 if(!e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey){if(e.code==='Escape'){if(this._handleNavEscapeKeypress()){e.preventDefault()}}if(e.code==='Home'||e.code==='PageUp'){
 if(this._handleNavHomeKeypress()){e.preventDefault()}}if(e.code==='ArrowRight'){if(this._handleNavArrowRightKeypress()){e.preventDefault()}}if(e.code==='ArrowLeft'){
 if(this._handleNavArrowLeftKeypress()){e.preventDefault()}}if(e.code==='ArrowUp'){if(this._handleNavArrowUpKeypress()){e.preventDefault()}}if(e.code==='ArrowDown'){
-if(this._handleNavArrowDownKeypress()){e.preventDefault()}}if(e.code==='End'||e.code==='PageDown'){if(this._handleNavEndKeypress()){e.preventDefault()}}}}),false)}})
+if(this._handleNavArrowDownKeypress()){e.preventDefault()}}if(e.code==='End'||e.code==='PageDown'){if(this._handleNavEndKeypress()){e.preventDefault()}}}},false)}})
 ;customElements.define('activity-spinner',class extends HTMLElement{constructor(){super();const template=document.getElementById('activitySpinnerTemplate');const templateContent=template.content
 ;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.activitySpinnerCounter=0}requestActivitySpinner=()=>{this.activitySpinnerCounter+=1
 ;this.shadowRoot.getElementById('activitySpinner').removeAttribute('hidden')};cancelActivitySpinner=()=>{this.activitySpinnerCounter-=1;if(this.activitySpinnerCounter<0){this.activitySpinnerCounter=0}
@@ -572,8 +571,8 @@ hamburgerIconEl.classList.remove('hamburger-icon-theme-dark');hamburgerLine1El.c
 hamburgerIconEl.classList.remove('hamburger-icon-theme-light');hamburgerLine1El.classList.remove('hamburger-line-theme-light');hamburgerLine2El.classList.remove('hamburger-line-theme-light')
 ;hamburgerLine3El.classList.remove('hamburger-line-theme-light');hamburgerIconEl.classList.add('hamburger-icon-theme-dark');hamburgerLine1El.classList.add('hamburger-line-theme-dark')
 ;hamburgerLine2El.classList.add('hamburger-line-theme-dark');hamburgerLine3El.classList.add('hamburger-line-theme-dark')}else{throw new Error('Invalid color theme, allowed: light, dark')}}
-;connectedCallback(){this.shadowRoot.addEventListener('keydown',(e=>{if(!e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey){if(e.code==='ArrowRight'){const activeElement=this.shadowRoot.activeElement
-;if(activeElement.id==='hamburgerBorderId'){document.getElementById('navMenu').openIfClosedNavMenu()}}}}),false)}});customElements.define('header-bar',class extends HTMLElement{constructor(){super()
+;connectedCallback(){this.shadowRoot.addEventListener('keydown',e=>{if(!e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey){if(e.code==='ArrowRight'){const activeElement=this.shadowRoot.activeElement
+;if(activeElement.id==='hamburgerBorderId'){document.getElementById('navMenu').openIfClosedNavMenu()}}}},false)}});customElements.define('header-bar',class extends HTMLElement{constructor(){super()
 ;const template=document.getElementById('headerBarTemplate');const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.privmsgicon=false
 ;this.collapseAllToggle=0;this.collapseAllTimeout=0}static get observedAttributes(){return['beepicon','channelicon','noticeicon','privmsgicon','servericon','wallopsicon','zoomicon']}get beepicon(){
 return this.hasAttribute('beepicon')}set beepicon(val){if(val){this.setAttribute('beepicon','')}else{this.removeAttribute('beepicon')}}get channelicon(){return this.hasAttribute('channelicon')}
@@ -635,27 +634,27 @@ if(window.globals.webState.webConnecting){state.webConnect='connecting'}state.ir
 ;state.zoom=false;state.serverUnread=false;state.channelUnread=false;state.privMsgUnread=false;state.noticeUnread=false;state.wallopsUnread=false;state.nickRecovery=false}
 if(window.globals.ircState.ircConnected){if(window.globals.ircState.nickRecoveryActive){state.nickRecovery=true}else{state.nickRecovery=false}}this.setHeaderBarIcons(state)
 ;this._updateDynamicElementTitles()};timerTickHandler=()=>{if(this.collapseAllTimeout>0){this.collapseAllTimeout--;if(this.collapseAllTimeout===0){this.collapseAllToggle=0}}};initializePlugin=()=>{
-this.updateStatusIcons();this._setFixedElementTitles();this._updateDynamicElementTitles();setInterval((()=>{const serverIconEl=this.shadowRoot.getElementById('serverUnreadExistIconId')
+this.updateStatusIcons();this._setFixedElementTitles();this._updateDynamicElementTitles();setInterval(()=>{const serverIconEl=this.shadowRoot.getElementById('serverUnreadExistIconId')
 ;const wallopsIconEl=this.shadowRoot.getElementById('wallopsUnreadExistIconId');const noticeIconEl=this.shadowRoot.getElementById('noticeUnreadExistIconId')
 ;const privMsgIconEl=this.shadowRoot.getElementById('privMsgUnreadExistIconId');const channelIconEl=this.shadowRoot.getElementById('channelUnreadExistIconId')
 ;const audioIconEl=this.shadowRoot.getElementById('enableAudioButtonId');if(serverIconEl.hasAttribute('flash')){serverIconEl.removeAttribute('flash');wallopsIconEl.removeAttribute('flash')
 ;noticeIconEl.removeAttribute('flash');privMsgIconEl.removeAttribute('flash');channelIconEl.removeAttribute('flash');audioIconEl.removeAttribute('flash')}else{serverIconEl.setAttribute('flash','')
-;wallopsIconEl.setAttribute('flash','');noticeIconEl.setAttribute('flash','');privMsgIconEl.setAttribute('flash','');channelIconEl.setAttribute('flash','');audioIconEl.setAttribute('flash','')}}),500)
-};updateMenuOpenState=menuOpenState=>{this.shadowRoot.getElementById('hamburgerIconId').updateHamburgerInfo(menuOpenState)};giveNavMenuHamburgerIconFocus=()=>{
-this.shadowRoot.getElementById('hamburgerIconId').giveNavMenuHamburgerIconFocus()};connectedCallback(){this.shadowRoot.getElementById('navDropdownButtonId').addEventListener('click',(event=>{
-event.stopPropagation();document.getElementById('navMenu').toggleDropdownMenu()}));this.shadowRoot.getElementById('enableAudioButtonId').addEventListener('click',(()=>{
-document.getElementById('beepSounds').userInitiatedAudioPlay()}));this.shadowRoot.getElementById('webConnectIconId').addEventListener('click',(()=>{
-document.getElementById('websocketPanel').webConnectHeaderBarIconHandler()}));this.shadowRoot.getElementById('ircConnectIconId').addEventListener('click',(()=>{
-document.getElementById('ircControlsPanel').webConnectHeaderBarIconHandler()}));this.shadowRoot.getElementById('ircIsAwayIconId').addEventListener('click',(()=>{
-document.getElementById('ircControlsPanel').awayButtonHeaderBarIconHandler()}));this.shadowRoot.getElementById('panelZoomIconId').addEventListener('click',(()=>{
-document.dispatchEvent(new CustomEvent('cancel-zoom'))}));this.shadowRoot.getElementById('serverUnreadExistIconId').addEventListener('click',(()=>{document.getElementById('ircServerPanel').showPanel()
-}));this.shadowRoot.getElementById('channelUnreadExistIconId').addEventListener('click',(()=>{document.getElementById('manageChannelsPanel').handleHeaderBarActivityIconClick()}))
-;this.shadowRoot.getElementById('privMsgUnreadExistIconId').addEventListener('click',(()=>{document.getElementById('managePmPanels').handleHeaderBarActivityIconClick()}))
-;this.shadowRoot.getElementById('noticeUnreadExistIconId').addEventListener('click',(()=>{document.getElementById('noticePanel').showPanel()}))
-;this.shadowRoot.getElementById('wallopsUnreadExistIconId').addEventListener('click',(()=>{document.getElementById('wallopsPanel').showPanel()}))
-;this.shadowRoot.getElementById('collapseAllButtonId').addEventListener('click',(()=>{this.collapseAllTimeout=3;document.dispatchEvent(new CustomEvent('cancel-zoom'));if(this.collapseAllToggle===0){
-this.collapseAllToggle=1;document.dispatchEvent(new CustomEvent('collapse-all-panels'))}else{this.collapseAllToggle=0;document.dispatchEvent(new CustomEvent('hide-all-panels'))}}))
-;document.addEventListener('color-theme-changed',(event=>{const hamburgerIconEl=this.shadowRoot.getElementById('hamburgerIconId');const headerBarDivEl=this.shadowRoot.getElementById('headerBarDivId')
+;wallopsIconEl.setAttribute('flash','');noticeIconEl.setAttribute('flash','');privMsgIconEl.setAttribute('flash','');channelIconEl.setAttribute('flash','');audioIconEl.setAttribute('flash','')}},500)}
+;updateMenuOpenState=menuOpenState=>{this.shadowRoot.getElementById('hamburgerIconId').updateHamburgerInfo(menuOpenState)};giveNavMenuHamburgerIconFocus=()=>{
+this.shadowRoot.getElementById('hamburgerIconId').giveNavMenuHamburgerIconFocus()};connectedCallback(){this.shadowRoot.getElementById('navDropdownButtonId').addEventListener('click',event=>{
+event.stopPropagation();document.getElementById('navMenu').toggleDropdownMenu()});this.shadowRoot.getElementById('enableAudioButtonId').addEventListener('click',()=>{
+document.getElementById('beepSounds').userInitiatedAudioPlay()});this.shadowRoot.getElementById('webConnectIconId').addEventListener('click',()=>{
+document.getElementById('websocketPanel').webConnectHeaderBarIconHandler()});this.shadowRoot.getElementById('ircConnectIconId').addEventListener('click',()=>{
+document.getElementById('ircControlsPanel').webConnectHeaderBarIconHandler()});this.shadowRoot.getElementById('ircIsAwayIconId').addEventListener('click',()=>{
+document.getElementById('ircControlsPanel').awayButtonHeaderBarIconHandler()});this.shadowRoot.getElementById('panelZoomIconId').addEventListener('click',()=>{
+document.dispatchEvent(new CustomEvent('cancel-zoom'))});this.shadowRoot.getElementById('serverUnreadExistIconId').addEventListener('click',()=>{document.getElementById('ircServerPanel').showPanel()})
+;this.shadowRoot.getElementById('channelUnreadExistIconId').addEventListener('click',()=>{document.getElementById('manageChannelsPanel').handleHeaderBarActivityIconClick()})
+;this.shadowRoot.getElementById('privMsgUnreadExistIconId').addEventListener('click',()=>{document.getElementById('managePmPanels').handleHeaderBarActivityIconClick()})
+;this.shadowRoot.getElementById('noticeUnreadExistIconId').addEventListener('click',()=>{document.getElementById('noticePanel').showPanel()})
+;this.shadowRoot.getElementById('wallopsUnreadExistIconId').addEventListener('click',()=>{document.getElementById('wallopsPanel').showPanel()})
+;this.shadowRoot.getElementById('collapseAllButtonId').addEventListener('click',()=>{this.collapseAllTimeout=3;document.dispatchEvent(new CustomEvent('cancel-zoom'));if(this.collapseAllToggle===0){
+this.collapseAllToggle=1;document.dispatchEvent(new CustomEvent('collapse-all-panels'))}else{this.collapseAllToggle=0;document.dispatchEvent(new CustomEvent('hide-all-panels'))}})
+;document.addEventListener('color-theme-changed',event=>{const hamburgerIconEl=this.shadowRoot.getElementById('hamburgerIconId');const headerBarDivEl=this.shadowRoot.getElementById('headerBarDivId')
 ;const serverUnreadExistIconEl=this.shadowRoot.getElementById('serverUnreadExistIconId');const channelUnreadExistIconEl=this.shadowRoot.getElementById('channelUnreadExistIconId')
 ;const privMsgUnreadExistIconEl=this.shadowRoot.getElementById('privMsgUnreadExistIconId');const noticeUnreadExistIconEl=this.shadowRoot.getElementById('noticeUnreadExistIconId')
 ;const wallopsUnreadExistIconEl=this.shadowRoot.getElementById('wallopsUnreadExistIconId');const nickRecovIconEl=this.shadowRoot.getElementById('nickRecovIconId');if(event.detail.theme==='light'){
@@ -669,14 +668,14 @@ hamburgerIconEl.setColorTheme('dark');headerBarDivEl.classList.remove('header-ba
 ;serverUnreadExistIconEl.classList.remove('irc-server-panel-theme-light');serverUnreadExistIconEl.classList.add('irc-server-panel-theme-dark')
 ;privMsgUnreadExistIconEl.classList.remove('pm-panel-theme-light');privMsgUnreadExistIconEl.classList.add('pm-panel-theme-dark');noticeUnreadExistIconEl.classList.remove('notice-panel-theme-light')
 ;noticeUnreadExistIconEl.classList.add('notice-panel-theme-dark');wallopsUnreadExistIconEl.classList.remove('wallops-panel-theme-light')
-;wallopsUnreadExistIconEl.classList.add('wallops-panel-theme-dark');nickRecovIconEl.classList.remove('hbar-recovery-theme-light');nickRecovIconEl.classList.add('hbar-recovery-theme-dark')}}))
-;document.addEventListener('irc-state-changed',(()=>{this.updateStatusIcons()}));document.addEventListener('resize-custom-elements',(()=>{const titleDivEl=this.shadowRoot.getElementById('titleDivId')
-;if(window.globals.webState.dynamic.panelPxWidth>500&&titleDivEl.hasAttribute('noIcons')){titleDivEl.removeAttribute('hidden')}else{titleDivEl.setAttribute('hidden','')}}))
-;document.addEventListener('update-channel-count',(event=>{let totalCount=0;const channelsElements=document.getElementById('channelsContainerId');const channelEls=Array.from(channelsElements.children)
-;channelEls.forEach((chanEl=>{totalCount+=chanEl.unreadMessageCount}));if(totalCount>0){this.setAttribute('channelicon','')}else{this.removeAttribute('channelicon')}}))
-;document.addEventListener('update-privmsg-count',(event=>{let totalCount=0;const privmsgElements=document.getElementById('pmContainerId');const privmsgEls=Array.from(privmsgElements.children)
-;privmsgEls.forEach((pmEl=>{totalCount+=pmEl.unreadMessageCount}));if(totalCount>0){this.setAttribute('privmsgicon','')}else{this.removeAttribute('privmsgicon')}}))
-;document.addEventListener('web-connect-changed',(()=>{this.updateStatusIcons()}))}});window.customElements.define('error-panel',class extends HTMLElement{constructor(){super()
+;wallopsUnreadExistIconEl.classList.add('wallops-panel-theme-dark');nickRecovIconEl.classList.remove('hbar-recovery-theme-light');nickRecovIconEl.classList.add('hbar-recovery-theme-dark')}})
+;document.addEventListener('irc-state-changed',()=>{this.updateStatusIcons()});document.addEventListener('resize-custom-elements',()=>{const titleDivEl=this.shadowRoot.getElementById('titleDivId')
+;if(window.globals.webState.dynamic.panelPxWidth>500&&titleDivEl.hasAttribute('noIcons')){titleDivEl.removeAttribute('hidden')}else{titleDivEl.setAttribute('hidden','')}})
+;document.addEventListener('update-channel-count',event=>{let totalCount=0;const channelsElements=document.getElementById('channelsContainerId');const channelEls=Array.from(channelsElements.children)
+;channelEls.forEach(chanEl=>{totalCount+=chanEl.unreadMessageCount});if(totalCount>0){this.setAttribute('channelicon','')}else{this.removeAttribute('channelicon')}})
+;document.addEventListener('update-privmsg-count',event=>{let totalCount=0;const privmsgElements=document.getElementById('pmContainerId');const privmsgEls=Array.from(privmsgElements.children)
+;privmsgEls.forEach(pmEl=>{totalCount+=pmEl.unreadMessageCount});if(totalCount>0){this.setAttribute('privmsgicon','')}else{this.removeAttribute('privmsgicon')}})
+;document.addEventListener('web-connect-changed',()=>{this.updateStatusIcons()})}});window.customElements.define('error-panel',class extends HTMLElement{constructor(){super()
 ;const template=document.getElementById('errorPanelTemplate');const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))
 ;this.errorExpireSeconds=5;this.errorRemainSeconds=0}clearError=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')
 ;const errorContentDivEl=this.shadowRoot.getElementById('errorContentDivId');while(errorContentDivEl.firstChild){errorContentDivEl.removeChild(errorContentDivEl.firstChild)}this.errorRemainSeconds=0}
@@ -684,7 +683,7 @@ hamburgerIconEl.setColorTheme('dark');headerBarDivEl.classList.remove('header-ba
 ;const errorMessageEl=document.createElement('div');errorMessageEl.setAttribute('role','alert');errorMessageEl.textContent=errorString||'Error: unknown error (2993)'
 ;errorContentDivEl.appendChild(errorMessageEl);this.errorRemainSeconds=this.errorExpireSeconds};_expireErrorMessages=()=>{if(this.errorRemainSeconds>0){this.errorRemainSeconds--
 ;if(this.errorRemainSeconds===0){this.clearError()}else{this.shadowRoot.getElementById('errorTitleId').textContent='Tap to Close ('+this.errorRemainSeconds.toString()+')'}}};timerTickHandler=()=>{
-this._expireErrorMessages()};connectedCallback(){this.shadowRoot.getElementById('panelDivId').addEventListener('click',(()=>{this.clearError()}))}})
+this._expireErrorMessages()};connectedCallback(){this.shadowRoot.getElementById('panelDivId').addEventListener('click',()=>{this.clearError()})}})
 ;window.customElements.define('help-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('helpPanelTemplate');const templateContent=template.content
 ;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.docsFolderTestComplete=false}_scrollToTop=()=>{this.focus()
 ;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
@@ -693,80 +692,79 @@ this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible',''
 ;handleHotKey=()=>{if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this.hidePanel()}else{this.showPanel()}};_setDocsFolderLinkVisibility=()=>{
 if(this.docsFolderTestComplete){return}this.docsFolderTestComplete=true;const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
 ;const activitySpinnerEl=document.getElementById('activitySpinner');const fetchOptions={method:'HEAD',redirect:'error',signal:fetchController.signal,headers:{Accept:'text/html'}}
-;const fetchURL='/irc/docs/index.html';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout)
-;fetch(fetchURL,fetchOptions).then((response=>{if(response.ok){this.shadowRoot.getElementById('viewDocsButtonDivId').removeAttribute('hidden')}if(fetchTimerId){clearTimeout(fetchTimerId)}
-activitySpinnerEl.cancelActivitySpinner()})).catch((()=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()}))};connectedCallback(){
-this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}))
-;document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{
-const panelDivEl=this.shadowRoot.getElementById('panelDivId');const infoDivEl=this.shadowRoot.getElementById('infoDivId')
-;const viewDocsButtonDivEl=this.shadowRoot.getElementById('viewDocsButtonDivId');if(event.detail.theme==='light'){panelDivEl.classList.remove('help-panel-theme-dark')
-;panelDivEl.classList.add('help-panel-theme-light');infoDivEl.classList.remove('global-text-theme-dark');infoDivEl.classList.add('global-text-theme-light')
-;viewDocsButtonDivEl.classList.remove('help-panel-docs-div-dark');viewDocsButtonDivEl.classList.add('help-panel-docs-div-light')}else{panelDivEl.classList.remove('help-panel-theme-light')
-;panelDivEl.classList.add('help-panel-theme-dark');infoDivEl.classList.remove('global-text-theme-light');infoDivEl.classList.add('global-text-theme-dark')
-;viewDocsButtonDivEl.classList.remove('help-panel-docs-div-light');viewDocsButtonDivEl.classList.add('help-panel-docs-div-dark')}}));document.addEventListener('irc-state-changed',(()=>{
-if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()}}}))
-;document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('show-all-panels',(event=>{
-if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}))}})
-;window.customElements.define('license-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('licensePanelTemplate');const templateContent=template.content
-;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({
-top:newVertPos,behavior:'smooth'})};showPanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');document.dispatchEvent(new CustomEvent('cancel-zoom'))
-;this._scrollToTop()};collapsePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};hidePanel=()=>{
-this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{
-this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){
+;const fetchURL='/irc/docs/index.html';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{
+if(response.ok){this.shadowRoot.getElementById('viewDocsButtonDivId').removeAttribute('hidden')}if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()}).catch(()=>{
+if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()})};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
-this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
-;const licenseDivEl=this.shadowRoot.getElementById('licenseDivId');if(event.detail.theme==='light'){panelDivEl.classList.remove('license-panel-theme-dark')
-;panelDivEl.classList.add('license-panel-theme-light');licenseDivEl.classList.remove('global-text-theme-dark');licenseDivEl.classList.add('global-text-theme-light')}else{
-panelDivEl.classList.remove('license-panel-theme-light');panelDivEl.classList.add('license-panel-theme-dark');licenseDivEl.classList.remove('global-text-theme-light')
-;licenseDivEl.classList.add('global-text-theme-dark')}}));document.addEventListener('irc-state-changed',(()=>{if(window.globals.ircState.ircConnected!==this.ircConnectedLast){
-this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()}}}));document.addEventListener('hide-all-panels',(event=>{
-if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){
-if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}))}})
+this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
+;const infoDivEl=this.shadowRoot.getElementById('infoDivId');const viewDocsButtonDivEl=this.shadowRoot.getElementById('viewDocsButtonDivId');if(event.detail.theme==='light'){
+panelDivEl.classList.remove('help-panel-theme-dark');panelDivEl.classList.add('help-panel-theme-light');infoDivEl.classList.remove('global-text-theme-dark')
+;infoDivEl.classList.add('global-text-theme-light');viewDocsButtonDivEl.classList.remove('help-panel-docs-div-dark');viewDocsButtonDivEl.classList.add('help-panel-docs-div-light')}else{
+panelDivEl.classList.remove('help-panel-theme-light');panelDivEl.classList.add('help-panel-theme-dark');infoDivEl.classList.remove('global-text-theme-light')
+;infoDivEl.classList.add('global-text-theme-dark');viewDocsButtonDivEl.classList.remove('help-panel-docs-div-light');viewDocsButtonDivEl.classList.add('help-panel-docs-div-dark')}})
+;document.addEventListener('irc-state-changed',()=>{if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected
+;if(!window.globals.ircState.ircConnected){this.hidePanel()}}});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){
+if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}})
+;document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){
+this.showPanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){
+this.showPanel()}})}});window.customElements.define('license-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('licensePanelTemplate')
+;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_scrollToTop=()=>{this.focus()
+;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');document.dispatchEvent(new CustomEvent('cancel-zoom'));this._scrollToTop()};collapsePanel=()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};hidePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}
+;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')})
+;document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{
+const panelDivEl=this.shadowRoot.getElementById('panelDivId');const licenseDivEl=this.shadowRoot.getElementById('licenseDivId');if(event.detail.theme==='light'){
+panelDivEl.classList.remove('license-panel-theme-dark');panelDivEl.classList.add('license-panel-theme-light');licenseDivEl.classList.remove('global-text-theme-dark')
+;licenseDivEl.classList.add('global-text-theme-light')}else{panelDivEl.classList.remove('license-panel-theme-light');panelDivEl.classList.add('license-panel-theme-dark')
+;licenseDivEl.classList.remove('global-text-theme-light');licenseDivEl.classList.add('global-text-theme-dark')}});document.addEventListener('irc-state-changed',()=>{
+if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()}}})
+;document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('show-all-panels',event=>{
+if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
+if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}})}})
 ;window.customElements.define('logout-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('logoutPanelTemplate');const templateContent=template.content
 ;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({
 top:newVertPos,behavior:'smooth'})};showPanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');document.dispatchEvent(new CustomEvent('cancel-zoom'))
 ;this._scrollToTop()};collapsePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};hidePanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};handleLogoutRequest=()=>{
 if(window.globals.ircState.ircConnected&&window.globals.webState.webConnected||!window.globals.webState.webConnected){this.showPanel();document.dispatchEvent(new CustomEvent('global-scroll-to-top'))
-}else{window.localStorage.clear();window.location.href='/logout'}};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}))
-;this.shadowRoot.getElementById('cancelButtonId').addEventListener('click',(()=>{this.hidePanel()}));this.shadowRoot.getElementById('webLogoutButtonId').addEventListener('click',(()=>{
-window.localStorage.clear();window.location.href='/logout'}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){
-if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}))
-;document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('show-all-panels',(event=>{
+}else{window.localStorage.clear();window.location.href='/logout'}};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()})
+;this.shadowRoot.getElementById('cancelButtonId').addEventListener('click',()=>{this.hidePanel()});this.shadowRoot.getElementById('webLogoutButtonId').addEventListener('click',()=>{
+window.localStorage.clear();window.location.href='/logout'});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){
+if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}})
+;document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('show-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}))}})
+if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}})}})
 ;window.customElements.define('server-form-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('serverFormPanelTemplate')
-;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}fetchServerList=(index,lock)=>new Promise(((resolve,reject)=>{
+;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}fetchServerList=(index,lock)=>new Promise((resolve,reject)=>{
 const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner')
 ;let urlStr='/irc/serverlist';if(index>=0){urlStr+='?index='+index.toString();if(lock>=0){urlStr+='&lock='+lock.toString()}}const fetchURL=encodeURI(urlStr);const fetchOptions={method:'GET',
-redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout)
-;fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error')
-;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
-activitySpinnerEl.cancelActivitySpinner();resolve(responseJson)})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout)
+;fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error')
+;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+activitySpinnerEl.cancelActivitySpinner();resolve(responseJson)}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;error.status=err.status;reject(error)}))}));submitServer=(body,method,index)=>new Promise(((resolve,reject)=>{const fetchController=new AbortController
+;error.status=err.status;reject(error)})});submitServer=(body,method,index)=>new Promise((resolve,reject)=>{const fetchController=new AbortController
 ;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner')
 ;const csrfToken=document.getElementById('globVars').csrfToken;let baseUrl='/irc/serverlist';if('action'in body){baseUrl='/irc/serverlist/tools'}if(index!==-1){baseUrl+='?index='+index.toString()}
 const fetchURL=encodeURI(baseUrl);const fetchOptions={method:method,redirect:'error',signal:fetchController.signal,headers:{'CSRF-Token':csrfToken,Accept:'application/json',
-'Content-Type':'application/json'},body:JSON.stringify(body)};activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout)
-;fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200||response.status===201){return response.json()}else{return response.text().then((remoteErrorText=>{
-const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){
-clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();resolve(responseJson)})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+'Content-Type':'application/json'},body:JSON.stringify(body)};activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout)
+;fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200||response.status===201){return response.json()}else{return response.text().then(remoteErrorText=>{
+const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){
+clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();resolve(responseJson)}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;error.status=err.status;reject(error)}))}));checkForApiError=data=>new Promise(((resolve,reject)=>{if(data.status==='success'){resolve(data)}else{
-reject(new Error('PATCH API did not return success status flag'))}}));_showSocks5ProxyAvailability=()=>{if(window.globals.ircState.enableSocks5Proxy){
+;error.status=err.status;reject(error)})});checkForApiError=data=>new Promise((resolve,reject)=>{if(data.status==='success'){resolve(data)}else{
+reject(new Error('PATCH API did not return success status flag'))}});_showSocks5ProxyAvailability=()=>{if(window.globals.ircState.enableSocks5Proxy){
 this.shadowRoot.getElementById('ircProxyEnabledDivId').textContent='Socks5 Proxy: Available'
 ;this.shadowRoot.getElementById('ircProxyAddrDivId').textContent=window.globals.ircState.socks5Host+':'+window.globals.ircState.socks5Port}else{
 this.shadowRoot.getElementById('ircProxyEnabledDivId').textContent='Socks5 Proxy: Disabled by server';this.shadowRoot.getElementById('ircProxyAddrDivId').textContent=''}}
-;_clearIrcServerForm=()=>new Promise(((resolve,reject)=>{this.shadowRoot.getElementById('indexInputId').value='-1';this.shadowRoot.getElementById('disabledCheckboxId').checked=false
+;_clearIrcServerForm=()=>new Promise((resolve,reject)=>{this.shadowRoot.getElementById('indexInputId').value='-1';this.shadowRoot.getElementById('disabledCheckboxId').checked=false
 ;this.shadowRoot.getElementById('groupInputId').value=0;this.shadowRoot.getElementById('nameInputId').value='';this.shadowRoot.getElementById('hostInputId').value=''
 ;this.shadowRoot.getElementById('portInputId').value=6697;this.shadowRoot.getElementById('tlsCheckboxId').checked=true;this.shadowRoot.getElementById('verifyCheckboxId').checked=true
 ;this._showSocks5ProxyAvailability();this.shadowRoot.getElementById('proxyCheckboxId').checked=false;this.shadowRoot.getElementById('autoReconnectCheckboxId').checked=false
@@ -779,7 +777,7 @@ this.shadowRoot.getElementById('ircProxyEnabledDivId').textContent='Socks5 Proxy
 ;this.shadowRoot.getElementById('identifyCommandInputId').value='(blank)';this.shadowRoot.getElementById('replaceIdentifyCommandButton').removeAttribute('hidden')
 ;this.shadowRoot.getElementById('nickservCommandWarningDiv').setAttribute('hidden','');this.shadowRoot.getElementById('nickInputId').value='';this.shadowRoot.getElementById('altNickInputId').value=''
 ;this.shadowRoot.getElementById('recoverNickCheckboxId').checked=false;this.shadowRoot.getElementById('userInputId').value='';this.shadowRoot.getElementById('realInputId').value=''
-;this.shadowRoot.getElementById('modesInputId').value='';this.shadowRoot.getElementById('channelListInputId').value='';resolve(null)}));_parseFormInputValues=()=>new Promise(((resolve,reject)=>{
+;this.shadowRoot.getElementById('modesInputId').value='';this.shadowRoot.getElementById('channelListInputId').value='';resolve(null)});_parseFormInputValues=()=>new Promise((resolve,reject)=>{
 const index=parseInt(this.shadowRoot.getElementById('indexInputId').value);const data={};if(index!==-1){data.index=parseInt(this.shadowRoot.getElementById('indexInputId').value)}
 if(this.shadowRoot.getElementById('disabledCheckboxId').checked){data.disabled=true}else{data.disabled=false}data.group=parseInt(this.shadowRoot.getElementById('groupInputId').value)
 ;data.name=this.shadowRoot.getElementById('nameInputId').value;data.host=this.shadowRoot.getElementById('hostInputId').value;data.port=parseInt(this.shadowRoot.getElementById('portInputId').value)
@@ -797,7 +795,7 @@ errorStr='Invalid group number'}if(parseInt(data.group)<0){errorStr='Invalid gro
 errorStr='Host/IP is required input.'}if(isNaN(data.port)){errorStr='Invalid port number'}if(data.nick===data.altNick){errorStr='Nickname and alternate nickname must be different.'}
 if(data.recoverNick&&data.altNick.length===0){errorStr='Nickname recovery checkbox set without valid alternate nickname'}if(data.nick===''){errorStr='Nickname is required input.'}if(data.user===''){
 errorStr='Unix ident user is required input.'}if(data.real===''){errorStr='Real Name is required input.'}if(errorStr){const parseError=new Error(errorStr);parseError.parseError=true;reject(parseError)
-}else{resolve({data:data,index:index})}}));_populateIrcServerForm=data=>new Promise(((resolve,reject)=>{this.shadowRoot.getElementById('indexInputId').value=data.index.toString();if(data.disabled){
+}else{resolve({data:data,index:index})}});_populateIrcServerForm=data=>new Promise((resolve,reject)=>{this.shadowRoot.getElementById('indexInputId').value=data.index.toString();if(data.disabled){
 this.shadowRoot.getElementById('disabledCheckboxId').checked=true}else{this.shadowRoot.getElementById('disabledCheckboxId').checked=false}if('group'in data){
 this.shadowRoot.getElementById('groupInputId').value=parseInt(data.group)}else{this.shadowRoot.getElementById('groupInputId').value=0}this.shadowRoot.getElementById('nameInputId').value=data.name
 ;this.shadowRoot.getElementById('hostInputId').value=data.host;this.shadowRoot.getElementById('portInputId').value=parseInt(data.port);if(data.tls){
@@ -818,22 +816,22 @@ this.shadowRoot.getElementById('nickservCommandWarningDiv').setAttribute('hidden
 ;this.shadowRoot.getElementById('altNickInputId').value=data.altNick;if(data.altNick.length===0){this.shadowRoot.getElementById('recoverNickCheckboxId').checked=false}else if(data.recoverNick){
 this.shadowRoot.getElementById('recoverNickCheckboxId').checked=true}else{this.shadowRoot.getElementById('recoverNickCheckboxId').checked=false}
 this.shadowRoot.getElementById('userInputId').value=data.user;this.shadowRoot.getElementById('realInputId').value=data.real;this.shadowRoot.getElementById('modesInputId').value=data.modes
-;this.shadowRoot.getElementById('channelListInputId').value=data.channelList;this._showSocks5ProxyAvailability();resolve(data)}));createNewIrcServer=()=>{if(window.globals.ircState.ircConnected){
+;this.shadowRoot.getElementById('channelListInputId').value=data.channelList;this._showSocks5ProxyAvailability();resolve(data)});createNewIrcServer=()=>{if(window.globals.ircState.ircConnected){
 document.getElementById('errorPanel').showError('Disconnect from IRC before editing IRC server configuration');return}if(window.globals.webState.ircServerEditOpen){
 document.getElementById('errorPanel').showError('Another edit session is in progress');return}window.globals.webState.ircServerEditOpen=true
-;document.dispatchEvent(new CustomEvent('irc-server-edit-open'));this._clearIrcServerForm().then((()=>{this.shadowRoot.getElementById('saveNewButtonId').removeAttribute('hidden')
+;document.dispatchEvent(new CustomEvent('irc-server-edit-open'));this._clearIrcServerForm().then(()=>{this.shadowRoot.getElementById('saveNewButtonId').removeAttribute('hidden')
 ;this.shadowRoot.getElementById('saveNewButtonId2').removeAttribute('hidden');this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('hidden','')
-;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','');this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','')})).catch((err=>{console.log(err)
+;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','');this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','')}).catch(err=>{console.log(err)
 ;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message);window.globals.webState.ircServerEditOpen=false
-;this.hidePanel()}))};editIrcServerAtIndex=index=>{if(window.globals.ircState.ircConnected){
+;this.hidePanel()})};editIrcServerAtIndex=index=>{if(window.globals.ircState.ircConnected){
 document.getElementById('errorPanel').showError('Disconnect from IRC before editing IRC server configuration');return}if(window.globals.webState.ircServerEditOpen){
 document.getElementById('errorPanel').showError('Another edit session is in progress');return}window.globals.webState.ircServerEditOpen=true
-;document.dispatchEvent(new CustomEvent('irc-server-edit-open'));this._clearIrcServerForm().then((()=>this.fetchServerList(index,1))).then((data=>this._populateIrcServerForm(data))).then((()=>{
+;document.dispatchEvent(new CustomEvent('irc-server-edit-open'));this._clearIrcServerForm().then(()=>this.fetchServerList(index,1)).then(data=>this._populateIrcServerForm(data)).then(()=>{
 this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','');this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('hidden','')
 ;this.shadowRoot.getElementById('saveModifiedButtonId').removeAttribute('hidden');this.shadowRoot.getElementById('saveModifiedButtonId2').removeAttribute('hidden')
-;this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','')})).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
+;this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','')}).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
 ;if(err.status===409){document.getElementById('errorPanel').showError('Database Locked')}else if(err.status===405){document.getElementById('errorPanel').showError('Database Disabled')}else{
-document.getElementById('errorPanel').showError(message)}window.globals.webState.ircServerEditOpen=false;this.hidePanel()}))};_scrollToTop=()=>{this.focus()
+document.getElementById('errorPanel').showError(message)}window.globals.webState.ircServerEditOpen=false;this.hidePanel()})};_scrollToTop=()=>{this.focus()
 ;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
 this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','');this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('hidden','')
 ;this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('hidden','');this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')
@@ -841,144 +839,142 @@ this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','');this
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible');this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','')
 ;this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('hidden','');this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('hidden','')
 ;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')}else{const ircControlsPanelEl=document.getElementById('ircControlsPanel')
-;if(window.globals.webState.ircServerEditOpen){this.fetchServerList(0,0).then((()=>{window.globals.webState.ircServerEditOpen=false;console.log('Unlock database after aborted edit')
-;this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')})).then(ircControlsPanelEl.getIrcState).catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)
-;this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','');this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('hidden','')
-;this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('hidden','');this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')}))}else{
-this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}}};collapsePanel=()=>{this.hidePanel()};_saveNewButtonHandler=()=>{
-const ircControlsPanelEl=document.getElementById('ircControlsPanel');const errorPanelEl=document.getElementById('errorPanel');let previousSelectedIndex=window.globals.ircState.ircServerIndex
-;if(previousSelectedIndex===-1){previousSelectedIndex=0}
-this._parseFormInputValues().then((data=>this.submitServer(data.data,'POST',-1))).then((data=>this.checkForApiError(data))).then((()=>ircControlsPanelEl.serverSetIndexHandler(previousSelectedIndex))).then((data=>{
+;if(window.globals.webState.ircServerEditOpen){this.fetchServerList(0,0).then(()=>{window.globals.webState.ircServerEditOpen=false;console.log('Unlock database after aborted edit')
+;this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}).then(ircControlsPanelEl.getIrcState).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message);this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','')
+;this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('hidden','');this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('hidden','')
+;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')})}else{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}}};collapsePanel=()=>{
+this.hidePanel()};_saveNewButtonHandler=()=>{const ircControlsPanelEl=document.getElementById('ircControlsPanel');const errorPanelEl=document.getElementById('errorPanel')
+;let previousSelectedIndex=window.globals.ircState.ircServerIndex;if(previousSelectedIndex===-1){previousSelectedIndex=0}
+this._parseFormInputValues().then(data=>this.submitServer(data.data,'POST',-1)).then(data=>this.checkForApiError(data)).then(()=>ircControlsPanelEl.serverSetIndexHandler(previousSelectedIndex)).then(data=>{
 if('index'in data&&parseInt(data.index)===previousSelectedIndex){window.globals.webState.ircServerEditOpen=false;this.hidePanel();window.globals.webState.ircServerModified=true}else{
-return Promise.reject(new Error('Unable to restore server index after edit'))}})).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
+return Promise.reject(new Error('Unable to restore server index after edit'))}}).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
 ;if(err.status&&err.status===422){message='Input validation rejected by server (Status 422)'}else if(!err.parseError){this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','')
 ;this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('hidden','');this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('hidden','')
-;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')}errorPanelEl.showError(message)}))};_saveModifiedButtonHandler=()=>{
+;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')}errorPanelEl.showError(message)})};_saveModifiedButtonHandler=()=>{
 const ircControlsPanelEl=document.getElementById('ircControlsPanel');const errorPanelEl=document.getElementById('errorPanel');const previousSelectedIndex=window.globals.ircState.ircServerIndex
-;this._parseFormInputValues().then((data=>this.submitServer(data.data,'PATCH',data.index))).then((data=>this.checkForApiError(data))).then((()=>ircControlsPanelEl.serverSetIndexHandler(previousSelectedIndex))).then((data=>{
+;this._parseFormInputValues().then(data=>this.submitServer(data.data,'PATCH',data.index)).then(data=>this.checkForApiError(data)).then(()=>ircControlsPanelEl.serverSetIndexHandler(previousSelectedIndex)).then(data=>{
 if('index'in data&&parseInt(data.index)===previousSelectedIndex){window.globals.webState.ircServerEditOpen=false;this.hidePanel();window.globals.webState.ircServerModified=true}else{
-return Promise.reject(new Error('Unable to restore server index after edit'))}})).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
+return Promise.reject(new Error('Unable to restore server index after edit'))}}).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
 ;if(err.status&&err.status===422){message='Input validation rejected by server (Status 422)'}else if(!err.parseError){this.shadowRoot.getElementById('saveNewButtonId').setAttribute('hidden','')
 ;this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('hidden','');this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('hidden','')
-;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')}errorPanelEl.showError(message)}))};initializePlugin=()=>{
+;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('hidden','')}errorPanelEl.showError(message)})};initializePlugin=()=>{
 this.shadowRoot.getElementById('saveNewButtonId').setAttribute('title','Save new IRC server configuration to database and close form.')
 ;this.shadowRoot.getElementById('saveNewButtonId2').setAttribute('title','Save new IRC server configuration to database and close form.')
 ;this.shadowRoot.getElementById('saveModifiedButtonId2').setAttribute('title','Save modified IRC server configuration to database and close form.')
 ;this.shadowRoot.getElementById('saveModifiedButtonId').setAttribute('title','Save modified IRC server configuration to database and close form.')
 ;this.shadowRoot.getElementById('cancelEditButtonId').setAttribute('title','Discard changes and close form')
 ;this.shadowRoot.getElementById('cancelEditButtonId').setAttribute('title','Discard changes and close form')};connectedCallback(){
-this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}));this.shadowRoot.getElementById('cancelEditButtonId').addEventListener('click',(()=>{
-this.hidePanel()}));this.shadowRoot.getElementById('cancelEditButtonId2').addEventListener('click',(()=>{this.hidePanel()}))
+this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()});this.shadowRoot.getElementById('cancelEditButtonId').addEventListener('click',()=>{
+this.hidePanel()});this.shadowRoot.getElementById('cancelEditButtonId2').addEventListener('click',()=>{this.hidePanel()})
 ;this.shadowRoot.getElementById('saveModifiedButtonId').addEventListener('click',this._saveModifiedButtonHandler)
 ;this.shadowRoot.getElementById('saveModifiedButtonId2').addEventListener('click',this._saveModifiedButtonHandler)
 ;this.shadowRoot.getElementById('saveNewButtonId').addEventListener('click',this._saveNewButtonHandler)
-;this.shadowRoot.getElementById('saveNewButtonId2').addEventListener('click',this._saveNewButtonHandler);this.shadowRoot.getElementById('replacePasswordButton').addEventListener('click',(()=>{
+;this.shadowRoot.getElementById('saveNewButtonId2').addEventListener('click',this._saveNewButtonHandler);this.shadowRoot.getElementById('replacePasswordButton').addEventListener('click',()=>{
 this.shadowRoot.getElementById('passwordInputId').removeAttribute('disabled');this.shadowRoot.getElementById('passwordInputId').value=''
-;this.shadowRoot.getElementById('replacePasswordButton').setAttribute('hidden','');this.shadowRoot.getElementById('serverPasswordWarningDiv').removeAttribute('hidden')}))
-;this.shadowRoot.getElementById('replaceSaslPasswordButton').addEventListener('click',(()=>{this.shadowRoot.getElementById('saslPasswordInputId').removeAttribute('disabled')
+;this.shadowRoot.getElementById('replacePasswordButton').setAttribute('hidden','');this.shadowRoot.getElementById('serverPasswordWarningDiv').removeAttribute('hidden')})
+;this.shadowRoot.getElementById('replaceSaslPasswordButton').addEventListener('click',()=>{this.shadowRoot.getElementById('saslPasswordInputId').removeAttribute('disabled')
 ;this.shadowRoot.getElementById('saslPasswordInputId').value='';this.shadowRoot.getElementById('replaceSaslPasswordButton').setAttribute('hidden','')
-;this.shadowRoot.getElementById('serverSaslPasswordWarningDiv').removeAttribute('hidden')}));this.shadowRoot.getElementById('replaceIdentifyCommandButton').addEventListener('click',(()=>{
+;this.shadowRoot.getElementById('serverSaslPasswordWarningDiv').removeAttribute('hidden')});this.shadowRoot.getElementById('replaceIdentifyCommandButton').addEventListener('click',()=>{
 this.shadowRoot.getElementById('identifyCommandInputId').removeAttribute('disabled');this.shadowRoot.getElementById('identifyCommandInputId').value=''
-;this.shadowRoot.getElementById('replaceIdentifyCommandButton').setAttribute('hidden','');this.shadowRoot.getElementById('nickservCommandWarningDiv').removeAttribute('hidden')}))
-;this.shadowRoot.getElementById('disabledCheckboxInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('disabledCheckboxInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('disabledCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('disabledCheckboxInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('groupInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('groupInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('groupInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('groupInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('nameInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('nameInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('nameInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('nameInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('autoReconnectCheckboxInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('autoReconnectCheckboxInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('autoReconnectCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('autoReconnectCheckboxInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('loggingCheckboxInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('loggingCheckboxInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('loggingCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('loggingCheckboxInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('hostInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('hostInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('hostInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('hostInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('proxyCheckboxInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('proxyCheckboxInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('proxyCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('proxyCheckboxInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('passwordInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('passwordInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('passwordInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('passwordInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('saslUsernameInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('saslUsernameInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('saslUsernameInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('saslUsernameInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('saslPasswordInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('saslPasswordInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('saslPasswordInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('saslPasswordInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('nickInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('nickInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('nickInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('nickInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('altNickInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('altNickInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('altNickInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('altNickInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('recoverNickCheckboxInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('recoverNickCheckboxInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('recoverNickCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('recoverNickCheckboxInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('realInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('realInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('realInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('realInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('userInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('userInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('userInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('userInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('identifyNickInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('identifyNickInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('identifyNickInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('identifyNickInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('modesInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('modesInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('modesInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('modesInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('channelListInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('channelListInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('channelListInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('channelListInputInfo').setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('identifyCommandInputInfoBtn').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('identifyCommandInputInfo').hasAttribute('hidden')){
-this.shadowRoot.getElementById('identifyCommandInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('identifyCommandInputInfo').setAttribute('hidden','')}}))
-;document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{
+;this.shadowRoot.getElementById('replaceIdentifyCommandButton').setAttribute('hidden','');this.shadowRoot.getElementById('nickservCommandWarningDiv').removeAttribute('hidden')})
+;this.shadowRoot.getElementById('disabledCheckboxInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('disabledCheckboxInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('disabledCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('disabledCheckboxInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('groupInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('groupInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('groupInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('groupInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('nameInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('nameInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('nameInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('nameInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('autoReconnectCheckboxInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('autoReconnectCheckboxInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('autoReconnectCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('autoReconnectCheckboxInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('loggingCheckboxInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('loggingCheckboxInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('loggingCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('loggingCheckboxInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('hostInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('hostInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('hostInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('hostInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('proxyCheckboxInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('proxyCheckboxInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('proxyCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('proxyCheckboxInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('passwordInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('passwordInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('passwordInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('passwordInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('saslUsernameInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('saslUsernameInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('saslUsernameInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('saslUsernameInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('saslPasswordInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('saslPasswordInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('saslPasswordInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('saslPasswordInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('nickInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('nickInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('nickInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('nickInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('altNickInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('altNickInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('altNickInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('altNickInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('recoverNickCheckboxInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('recoverNickCheckboxInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('recoverNickCheckboxInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('recoverNickCheckboxInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('realInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('realInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('realInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('realInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('userInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('userInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('userInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('userInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('identifyNickInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('identifyNickInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('identifyNickInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('identifyNickInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('modesInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('modesInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('modesInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('modesInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('channelListInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('channelListInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('channelListInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('channelListInputInfo').setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('identifyCommandInputInfoBtn').addEventListener('click',()=>{if(this.shadowRoot.getElementById('identifyCommandInputInfo').hasAttribute('hidden')){
+this.shadowRoot.getElementById('identifyCommandInputInfo').removeAttribute('hidden')}else{this.shadowRoot.getElementById('identifyCommandInputInfo').setAttribute('hidden','')}})
+;document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{
 const panelDivEl=this.shadowRoot.getElementById('panelDivId');if(event.detail.theme==='light'){panelDivEl.classList.remove('server-form-theme-dark');panelDivEl.classList.add('server-form-theme-light')
 }else{panelDivEl.classList.remove('server-form-theme-light');panelDivEl.classList.add('server-form-theme-dark')}let newTextTheme='global-text-theme-dark';let oldTextTheme='global-text-theme-light'
 ;if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='global-text-theme-light';oldTextTheme='global-text-theme-dark'}
-let inputEls=Array.from(this.shadowRoot.querySelectorAll('input'));inputEls.forEach((el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)}))
-;newTextTheme='server-form-input-group1-dark';oldTextTheme='server-form-input-group1-light';if(document.querySelector('body').getAttribute('theme')==='light'){
-newTextTheme='server-form-input-group1-light';oldTextTheme='server-form-input-group1-dark'}inputEls=Array.from(this.shadowRoot.querySelectorAll('.server-form-group1'));inputEls.forEach((el=>{
-el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)}));newTextTheme='server-form-input-group2-dark';oldTextTheme='server-form-input-group2-light'
-;if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='server-form-input-group2-light';oldTextTheme='server-form-input-group2-dark'}
-inputEls=Array.from(this.shadowRoot.querySelectorAll('.server-form-group2'));inputEls.forEach((el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)}))}))
-;document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('show-all-panels',(event=>{
-if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}))}})
-;window.customElements.define('server-list-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('serverListPanelTemplate')
-;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.mobileWedthBreakpointPixels=500;this.mobileWidth=false;this.fullWidth=false
-;this.editable=true;this.selectButtonIdList=[];this.connectButtonIdList=[];this.disabledCheckboxIdList=[];this.editButtonIdList=[];this.copyButtonIdList=[];this.deleteButtonIdList=[]
-;this.moveUpButtonIdList=[];this.ircConnectedLast=false}_updateVisibility=()=>{if(window.globals.ircState.disableServerListEditor){
-this.shadowRoot.getElementById('serverListDisabledDivId').removeAttribute('hidden')}else{this.shadowRoot.getElementById('serverListDisabledDivId').setAttribute('hidden','')}
-const createNewButtonEl=this.shadowRoot.getElementById('createNewButtonId');const editorOpenWarningDivEl=this.shadowRoot.getElementById('editorOpenWarningDivId')
-;createNewButtonEl.removeAttribute('hidden');editorOpenWarningDivEl.setAttribute('hidden','');if(window.globals.ircState.disableServerListEditor){createNewButtonEl.setAttribute('hidden','')}
-if(window.globals.ircState.ircConnected){createNewButtonEl.setAttribute('hidden','')}if(window.globals.webState.ircServerEditOpen){createNewButtonEl.setAttribute('hidden','')
-;editorOpenWarningDivEl.removeAttribute('hidden')}this.shadowRoot.getElementById('forceUnlockButtonId').setAttribute('hidden','')};_scrollToTop=()=>{this.focus()
-;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
-if(!this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','')
-;if(window.globals.ircState.ircConnected){this.editable=false}if(!window.globals.ircState.ircConnected){this.editable=true}this.fullWidth=false;this.mobileWidth=false
-;if(window.globals.webState.dynamic.panelPxWidth<this.mobileWedthBreakpointPixels){this.mobileWidth=true}}this._updateVisibility()
-;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then((data=>this._buildServerListTable(data))).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}));document.dispatchEvent(new CustomEvent('cancel-zoom'));this._scrollToTop()};hidePanel=()=>{
+let inputEls=Array.from(this.shadowRoot.querySelectorAll('input'));inputEls.forEach(el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)});newTextTheme='server-form-input-group1-dark'
+;oldTextTheme='server-form-input-group1-light';if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='server-form-input-group1-light'
+;oldTextTheme='server-form-input-group1-dark'}inputEls=Array.from(this.shadowRoot.querySelectorAll('.server-form-group1'));inputEls.forEach(el=>{el.classList.remove(oldTextTheme)
+;el.classList.add(newTextTheme)});newTextTheme='server-form-input-group2-dark';oldTextTheme='server-form-input-group2-light';if(document.querySelector('body').getAttribute('theme')==='light'){
+newTextTheme='server-form-input-group2-light';oldTextTheme='server-form-input-group2-dark'}inputEls=Array.from(this.shadowRoot.querySelectorAll('.server-form-group2'));inputEls.forEach(el=>{
+el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)})});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){
+if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}
+}else{this.hidePanel()}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){
+if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}
+}else if(event.detail&&event.detail.debug){this.showPanel()}})}});window.customElements.define('server-list-panel',class extends HTMLElement{constructor(){super()
+;const template=document.getElementById('serverListPanelTemplate');const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))
+;this.mobileWedthBreakpointPixels=500;this.mobileWidth=false;this.fullWidth=false;this.editable=true;this.selectButtonIdList=[];this.connectButtonIdList=[];this.disabledCheckboxIdList=[]
+;this.editButtonIdList=[];this.copyButtonIdList=[];this.deleteButtonIdList=[];this.moveUpButtonIdList=[];this.ircConnectedLast=false}_updateVisibility=()=>{
+if(window.globals.ircState.disableServerListEditor){this.shadowRoot.getElementById('serverListDisabledDivId').removeAttribute('hidden')}else{
+this.shadowRoot.getElementById('serverListDisabledDivId').setAttribute('hidden','')}const createNewButtonEl=this.shadowRoot.getElementById('createNewButtonId')
+;const editorOpenWarningDivEl=this.shadowRoot.getElementById('editorOpenWarningDivId');createNewButtonEl.removeAttribute('hidden');editorOpenWarningDivEl.setAttribute('hidden','')
+;if(window.globals.ircState.disableServerListEditor){createNewButtonEl.setAttribute('hidden','')}if(window.globals.ircState.ircConnected){createNewButtonEl.setAttribute('hidden','')}
+if(window.globals.webState.ircServerEditOpen){createNewButtonEl.setAttribute('hidden','');editorOpenWarningDivEl.removeAttribute('hidden')}
+this.shadowRoot.getElementById('forceUnlockButtonId').setAttribute('hidden','')};_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({
+top:newVertPos,behavior:'smooth'})};showPanel=()=>{if(!this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){
+this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');if(window.globals.ircState.ircConnected){this.editable=false}if(!window.globals.ircState.ircConnected){
+this.editable=true}this.fullWidth=false;this.mobileWidth=false;if(window.globals.webState.dynamic.panelPxWidth<this.mobileWedthBreakpointPixels){this.mobileWidth=true}}this._updateVisibility()
+;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then(data=>this._buildServerListTable(data)).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)});document.dispatchEvent(new CustomEvent('cancel-zoom'));this._scrollToTop()};hidePanel=()=>{
 this._clearServerListTable();this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};collapsePanel=()=>{this.hidePanel()};handleHotKey=()=>{
 if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this.hidePanel()}else{this.showPanel()}};_handleServerListOpenError=err=>{console.log(err)
 ;let message=err.message||err.toString()||'Error attempting edit IRC server';message=message.split('\n')[0];if(err.status===409){
 this.shadowRoot.getElementById('forceUnlockButtonId').removeAttribute('hidden');document.getElementById('errorPanel').showError('Database Locked')}else if(err.status===405){
 document.getElementById('errorPanel').showError('Database Disabled')}else{document.getElementById('errorPanel').showError(message)}};_selectServerButtonHandler=event=>{
 const ircControlsPanelEl=document.getElementById('ircControlsPanel');const index=parseInt(event.target.getAttribute('index'))
-;if(!window.globals.ircState.ircConnected&&!window.globals.ircState.ircConnecting){ircControlsPanelEl.serverSetIndexHandler(index).then((data=>{if('index'in data&&parseInt(data.index)===index){
-return Promise.resolve(index)}else{throw new Error('Unable to set server index')}})).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
-;document.getElementById('errorPanel').showError(message)}))}};_connectToIrcButtonHandler=event=>{const ircControlsPanelEl=document.getElementById('ircControlsPanel')
+;if(!window.globals.ircState.ircConnected&&!window.globals.ircState.ircConnecting){ircControlsPanelEl.serverSetIndexHandler(index).then(data=>{if('index'in data&&parseInt(data.index)===index){
+return Promise.resolve(index)}else{throw new Error('Unable to set server index')}}).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
+;document.getElementById('errorPanel').showError(message)})}};_connectToIrcButtonHandler=event=>{const ircControlsPanelEl=document.getElementById('ircControlsPanel')
 ;const errorPanelEl=document.getElementById('errorPanel');const index=parseInt(event.target.getAttribute('index'));if(window.globals.ircState.ircConnected||window.globals.ircState.ircConnecting){
 document.getElementById('ircControlsPanel').disconnectHandler()}else if(index!==window.globals.ircState.ircServerIndex){
-errorPanelEl.showError('Unable to connect because index number on button does not match selected server.')}else{ircControlsPanelEl.connectHandler().catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];errorPanelEl.showError(message)}))}};_toggleDisabledCheckboxHandler=event=>{
+errorPanelEl.showError('Unable to connect because index number on button does not match selected server.')}else{ircControlsPanelEl.connectHandler().catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];errorPanelEl.showError(message)})}};_toggleDisabledCheckboxHandler=event=>{
 const serverFormPanelEl=document.getElementById('serverFormPanel');const index=parseInt(event.target.getAttribute('index'));serverFormPanelEl.submitServer({index:index,action:'toggle-disabled'
 },'POST',index).then(serverFormPanelEl.checkForApiError).catch(this._handleServerListOpenError)};_editIrcServerButtonHandler=event=>{const serverFormEl=document.getElementById('serverFormPanel')
-;const index=parseInt(event.target.getAttribute('index'));serverFormEl.fetchServerList(index,1).then((()=>{serverFormEl.fetchServerList(index,0)})).then((()=>{serverFormEl.editIrcServerAtIndex(index)
-})).catch(this._handleServerListOpenError)};_copyIrcServerToNewButtonHandler=event=>{const serverFormPanelEl=document.getElementById('serverFormPanel')
+;const index=parseInt(event.target.getAttribute('index'));serverFormEl.fetchServerList(index,1).then(()=>{serverFormEl.fetchServerList(index,0)}).then(()=>{serverFormEl.editIrcServerAtIndex(index)
+}).catch(this._handleServerListOpenError)};_copyIrcServerToNewButtonHandler=event=>{const serverFormPanelEl=document.getElementById('serverFormPanel')
 ;const index=parseInt(event.target.getAttribute('index'));serverFormPanelEl.submitServer({index:index},'COPY',index).then(serverFormPanelEl.checkForApiError).catch(this._handleServerListOpenError)}
 ;_deleteIrcServerButtonHandler=event=>{const serverFormPanelEl=document.getElementById('serverFormPanel');const index=parseInt(event.target.getAttribute('index'));serverFormPanelEl.submitServer({
 index:index},'DELETE',index).then(serverFormPanelEl.checkForApiError).catch(this._handleServerListOpenError)};_moveUpInListButtonHandler=event=>{
 const serverFormPanelEl=document.getElementById('serverFormPanel');const index=parseInt(event.target.getAttribute('index'));serverFormPanelEl.submitServer({index:index,action:'move-up'
 },'POST',index).then(serverFormPanelEl.checkForApiError).catch(this._handleServerListOpenError)};_clearServerListTable=data=>{const tableNode=this.shadowRoot.getElementById('tbodyId')
-;this.selectButtonIdList.forEach((id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._selectServerButtonHandler)}));this.selectButtonIdList=[]
-;this.connectButtonIdList.forEach((id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._connectToIrcButtonHandler)}));this.connectButtonIdList=[]
-;this.disabledCheckboxIdList.forEach((id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._toggleDisabledCheckboxHandler)}));this.disabledCheckboxIdList=[]
-;this.editButtonIdList.forEach((id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._editIrcServerButtonHandler)}));this.editButtonIdList=[];this.copyButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).removeEventListener('click',this._copyIrcServerToNewButtonHandler)}));this.copyButtonIdList=[];this.deleteButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).removeEventListener('click',this._deleteIrcServerButtonHandler)}));this.deleteButtonIdList=[];this.moveUpButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).removeEventListener('click',this._moveUpInListButtonHandler)}));this.moveUpButtonIdList=[];while(tableNode.firstChild){tableNode.removeChild(tableNode.firstChild)}}
-;_buildServerListTable=data=>new Promise(((resolve,reject)=>{this._clearServerListTable();const tableNode=this.shadowRoot.getElementById('tbodyId');if(window.globals.webState.ircServerEditOpen){
+;this.selectButtonIdList.forEach(id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._selectServerButtonHandler)});this.selectButtonIdList=[]
+;this.connectButtonIdList.forEach(id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._connectToIrcButtonHandler)});this.connectButtonIdList=[]
+;this.disabledCheckboxIdList.forEach(id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._toggleDisabledCheckboxHandler)});this.disabledCheckboxIdList=[]
+;this.editButtonIdList.forEach(id=>{this.shadowRoot.getElementById(id).removeEventListener('click',this._editIrcServerButtonHandler)});this.editButtonIdList=[];this.copyButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).removeEventListener('click',this._copyIrcServerToNewButtonHandler)});this.copyButtonIdList=[];this.deleteButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).removeEventListener('click',this._deleteIrcServerButtonHandler)});this.deleteButtonIdList=[];this.moveUpButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).removeEventListener('click',this._moveUpInListButtonHandler)});this.moveUpButtonIdList=[];while(tableNode.firstChild){tableNode.removeChild(tableNode.firstChild)}}
+;_buildServerListTable=data=>new Promise((resolve,reject)=>{this._clearServerListTable();const tableNode=this.shadowRoot.getElementById('tbodyId');if(window.globals.webState.ircServerEditOpen){
 this.editable=false}const full=this.fullWidth;const mobile=this.mobileWidth;const edit=this.editable&&!this.fullWidth&&!this.mobileWidth;if(!full&&!mobile&&!window.globals.ircState.ircConnected){
 this.shadowRoot.getElementById('serverIndexChangeInfoDivId').removeAttribute('hidden')}else{this.shadowRoot.getElementById('serverIndexChangeInfoDivId').setAttribute('hidden','')}const columnTitles=[]
 ;if(!full&&!window.globals.webState.ircServerEditOpen){columnTitles.push('');columnTitles.push('')}if(!mobile){columnTitles.push('Index')}if(mobile){columnTitles.push('Dis');columnTitles.push('G')
@@ -987,8 +983,8 @@ if(full){columnTitles.push('verify')}if(full){columnTitles.push('proxy')}if(full
 columnTitles.push('Nick');if(full){columnTitles.push('Alternate')}if(full){columnTitles.push('Recover')}if(full){columnTitles.push('user')}if(full){columnTitles.push('Real Name')}if(full){
 columnTitles.push('Modes')}if(full){columnTitles.push('Channels')}if(full){columnTitles.push('identifyNick')}if(full){columnTitles.push('command')}if(full){columnTitles.push('reconnect')}if(full){
 columnTitles.push('logging')}if(edit&&!window.globals.ircState.disableServerListEditor){columnTitles.push('');columnTitles.push('');columnTitles.push('');columnTitles.push('')}
-const titleRowEl=document.createElement('tr');columnTitles.forEach((titleName=>{const tdEl=document.createElement('th');tdEl.textContent=titleName;tdEl.classList.add('server-list-th')
-;titleRowEl.appendChild(tdEl)}));tableNode.appendChild(titleRowEl);if(Array.isArray(data)&&data.length>0){this.shadowRoot.getElementById('emptyTableDivId').setAttribute('hidden','')
+const titleRowEl=document.createElement('tr');columnTitles.forEach(titleName=>{const tdEl=document.createElement('th');tdEl.textContent=titleName;tdEl.classList.add('server-list-th')
+;titleRowEl.appendChild(tdEl)});tableNode.appendChild(titleRowEl);if(Array.isArray(data)&&data.length>0){this.shadowRoot.getElementById('emptyTableDivId').setAttribute('hidden','')
 ;let allServersDisabled=true;for(let i=0;i<data.length;i++){const rowEl=document.createElement('tr');rowEl.setAttribute('index',i.toString());if(data[i].disabled){
 if(document.querySelector('body').getAttribute('theme')==='light'){rowEl.classList.add('server-list-disabled-light-tr')}else{rowEl.classList.add('server-list-disabled-dark-tr')}}else{
 allServersDisabled=false}if(!full&&!window.globals.webState.ircServerEditOpen){const td01El=document.createElement('td');const selectButtonEl=document.createElement('button')
@@ -1028,8 +1024,8 @@ const td30El=document.createElement('td');td30El.textContent=data[i].nick;rowEl.
 ;recoverNickIconInnerEl.classList.add('server-list-icon-inner-true')}else{recoverNickIconEl.classList.add('server-list-icon-false');recoverNickIconInnerEl.classList.add('server-list-icon-inner-false')
 }td32El.appendChild(recoverNickIconEl);rowEl.appendChild(td32El);const td33El=document.createElement('td');td33El.textContent=data[i].user;rowEl.appendChild(td33El)
 ;const td34El=document.createElement('td');td34El.textContent=data[i].real;rowEl.appendChild(td34El);const td35El=document.createElement('td');td35El.textContent=data[i].modes
-;rowEl.appendChild(td35El);const td40El=document.createElement('td');data[i].channelList.split(',').forEach((channel=>{const chanDiv=document.createElement('div');chanDiv.textContent=channel
-;td40El.appendChild(chanDiv)}));rowEl.appendChild(td40El);const td50El=document.createElement('td');td50El.textContent=data[i].identifyNick;rowEl.appendChild(td50El)
+;rowEl.appendChild(td35El);const td40El=document.createElement('td');data[i].channelList.split(',').forEach(channel=>{const chanDiv=document.createElement('div');chanDiv.textContent=channel
+;td40El.appendChild(chanDiv)});rowEl.appendChild(td40El);const td50El=document.createElement('td');td50El.textContent=data[i].identifyNick;rowEl.appendChild(td50El)
 ;const td51El=document.createElement('td');if(data[i].identifyCommand===null){td51El.textContent='(hidden)'}else{td51El.textContent='(blank)'}rowEl.appendChild(td51El)
 ;const td60El=document.createElement('td');const reconnectIconEl=document.createElement('div');const reconnectIconInnerEl=document.createElement('div')
 ;reconnectIconEl.appendChild(reconnectIconInnerEl);if(data[i].reconnect){reconnectIconEl.classList.add('server-list-icon-true');reconnectIconInnerEl.classList.add('server-list-icon-inner-true')}else{
@@ -1047,65 +1043,65 @@ const td70El=document.createElement('td');const editButtonEl=document.createElem
 ;td72El.appendChild(deleteButtonEl);rowEl.appendChild(td72El);const td73El=document.createElement('td');if(i>0){const moveUpButtonEl=document.createElement('button')
 ;moveUpButtonEl.setAttribute('index',i.toString());moveUpButtonEl.id='moveUpAtIndex'+i.toString();this.moveUpButtonIdList.push('moveUpAtIndex'+i.toString());moveUpButtonEl.textContent='Up'
 ;moveUpButtonEl.setAttribute('title','Move IRC server up by one row in the server list table.');td73El.appendChild(moveUpButtonEl)}rowEl.appendChild(td73El)}tableNode.appendChild(rowEl)}
-const tdEls=Array.from(this.shadowRoot.querySelectorAll('td'));tdEls.forEach((tdEl=>{tdEl.classList.add('server-list-td')}));this.selectButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).addEventListener('click',this._selectServerButtonHandler)}));this.connectButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).addEventListener('click',this._connectToIrcButtonHandler)}));this.disabledCheckboxIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).addEventListener('click',this._toggleDisabledCheckboxHandler)}));this.editButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).addEventListener('click',this._editIrcServerButtonHandler)}));this.copyButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).addEventListener('click',this._copyIrcServerToNewButtonHandler)}));this.deleteButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).addEventListener('click',this._deleteIrcServerButtonHandler)}));this.moveUpButtonIdList.forEach((id=>{
-this.shadowRoot.getElementById(id).addEventListener('click',this._moveUpInListButtonHandler)}));if(allServersDisabled){
+const tdEls=Array.from(this.shadowRoot.querySelectorAll('td'));tdEls.forEach(tdEl=>{tdEl.classList.add('server-list-td')});this.selectButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).addEventListener('click',this._selectServerButtonHandler)});this.connectButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).addEventListener('click',this._connectToIrcButtonHandler)});this.disabledCheckboxIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).addEventListener('click',this._toggleDisabledCheckboxHandler)});this.editButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).addEventListener('click',this._editIrcServerButtonHandler)});this.copyButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).addEventListener('click',this._copyIrcServerToNewButtonHandler)});this.deleteButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).addEventListener('click',this._deleteIrcServerButtonHandler)});this.moveUpButtonIdList.forEach(id=>{
+this.shadowRoot.getElementById(id).addEventListener('click',this._moveUpInListButtonHandler)});if(allServersDisabled){
 this.shadowRoot.getElementById('allDisabledWarningDivId').removeAttribute('hidden')}else{this.shadowRoot.getElementById('allDisabledWarningDivId').setAttribute('hidden','')}}else{
 this.shadowRoot.getElementById('emptyTableDivId').removeAttribute('hidden')}if(window.globals.ircState.enableSocks5Proxy){
 this.shadowRoot.getElementById('ircProxyDivId').textContent='Socks5 Proxy: Available ('+window.globals.ircState.socks5Host+':'+window.globals.ircState.socks5Port+')'}else{
-this.shadowRoot.getElementById('ircProxyDivId').textContent='Socks5 Proxy: Disabled by server'}resolve(null)}));initializePlugin=()=>{
+this.shadowRoot.getElementById('ircProxyDivId').textContent='Socks5 Proxy: Disabled by server'}resolve(null)});initializePlugin=()=>{
 this.shadowRoot.getElementById('createNewButtonId').setAttribute('title','Opens form to create a new IRC server configuration')
 ;this.shadowRoot.getElementById('showEditButtonId').setAttribute('title','Configures table to default width. (If allowed edit buttons visible)')
 ;this.shadowRoot.getElementById('showFullButtonId').setAttribute('title','Configures table to show all IRC configuration settings (edit button hidden)')
 ;this.shadowRoot.getElementById('showMobileButtonId').setAttribute('title','Set narrow table width to select server from mobile phone screen')
 ;this.shadowRoot.getElementById('disconnectButtonId').setAttribute('title','Disconnect from the IRC network')
 ;this.shadowRoot.getElementById('forceUnlockButtonId').setAttribute('title','Press to unlock database. Refreshing or leaving editor '+'form during edit can leave database locked.')}
-;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}))
-;this.shadowRoot.getElementById('ircProxyInfoBtnId').addEventListener('click',(()=>{const ircProxyInfoEl=this.shadowRoot.getElementById('ircProxyInfoId');if(ircProxyInfoEl.hasAttribute('hidden')){
-ircProxyInfoEl.removeAttribute('hidden')}else{ircProxyInfoEl.setAttribute('hidden','')}}));this.shadowRoot.getElementById('disconnectButtonId').addEventListener('click',(()=>{
-document.getElementById('ircControlsPanel').disconnectHandler()}));this.shadowRoot.getElementById('forceUnlockButtonId').addEventListener('click',(()=>{
-const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,0).then((()=>{console.log('Database: unlock successful');window.globals.webState.ircServerEditOpen=false
-;this.shadowRoot.getElementById('forceUnlockButtonId').setAttribute('hidden','')})).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error attempting to create new IRC server'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}));this.shadowRoot.getElementById('createNewButtonId').addEventListener('click',(()=>{
-const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,1).then((()=>{serverFormEl.fetchServerList(0,0)})).then((()=>{serverFormEl.createNewIrcServer()
-})).catch(this._handleServerListOpenError)}));this.shadowRoot.getElementById('showFullButtonId').addEventListener('click',(()=>{this.fullWidth=true;this.mobileWidth=false
-;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then((data=>this._buildServerListTable(data))).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}));this.shadowRoot.getElementById('showEditButtonId').addEventListener('click',(()=>{this.fullWidth=false
-;this.mobileWidth=false;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then((data=>this._buildServerListTable(data))).catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}))
-;this.shadowRoot.getElementById('showMobileButtonId').addEventListener('click',(()=>{this.fullWidth=false;this.mobileWidth=true
-;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then((data=>this._buildServerListTable(data))).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){
+;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()})
+;this.shadowRoot.getElementById('ircProxyInfoBtnId').addEventListener('click',()=>{const ircProxyInfoEl=this.shadowRoot.getElementById('ircProxyInfoId');if(ircProxyInfoEl.hasAttribute('hidden')){
+ircProxyInfoEl.removeAttribute('hidden')}else{ircProxyInfoEl.setAttribute('hidden','')}});this.shadowRoot.getElementById('disconnectButtonId').addEventListener('click',()=>{
+document.getElementById('ircControlsPanel').disconnectHandler()});this.shadowRoot.getElementById('forceUnlockButtonId').addEventListener('click',()=>{
+const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,0).then(()=>{console.log('Database: unlock successful');window.globals.webState.ircServerEditOpen=false
+;this.shadowRoot.getElementById('forceUnlockButtonId').setAttribute('hidden','')}).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error attempting to create new IRC server'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})});this.shadowRoot.getElementById('createNewButtonId').addEventListener('click',()=>{
+const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,1).then(()=>{serverFormEl.fetchServerList(0,0)}).then(()=>{serverFormEl.createNewIrcServer()
+}).catch(this._handleServerListOpenError)});this.shadowRoot.getElementById('showFullButtonId').addEventListener('click',()=>{this.fullWidth=true;this.mobileWidth=false
+;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then(data=>this._buildServerListTable(data)).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})});this.shadowRoot.getElementById('showEditButtonId').addEventListener('click',()=>{this.fullWidth=false
+;this.mobileWidth=false;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then(data=>this._buildServerListTable(data)).catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})})
+;this.shadowRoot.getElementById('showMobileButtonId').addEventListener('click',()=>{this.fullWidth=false;this.mobileWidth=true
+;document.getElementById('serverFormPanel').fetchServerList(-1,-1).then(data=>this._buildServerListTable(data)).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
-this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
+this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
 ;const tbodyEl=this.shadowRoot.getElementById('tbodyId');if(event.detail.theme==='light'){panelDivEl.classList.remove('server-list-theme-dark');panelDivEl.classList.add('server-list-theme-light')
 ;tbodyEl.classList.remove('server-list-tbody-dark');tbodyEl.classList.add('server-list-tbody-light')}else{panelDivEl.classList.remove('server-list-theme-light')
 ;panelDivEl.classList.add('server-list-theme-dark');tbodyEl.classList.remove('server-list-tbody-light');tbodyEl.classList.add('server-list-tbody-dark')}
-if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this.showPanel()}}));document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){
+if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this.showPanel()}});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}
-}else{this.hidePanel()}}));document.addEventListener('irc-server-edit-open',(()=>{
-document.getElementById('serverFormPanel').fetchServerList(-1,-1).then(this._buildServerListTable).then(this._updateVisibility).catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}));document.addEventListener('irc-state-changed',(()=>{
+}else{this.hidePanel()}});document.addEventListener('irc-server-edit-open',()=>{
+document.getElementById('serverFormPanel').fetchServerList(-1,-1).then(this._buildServerListTable).then(this._updateVisibility).catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})});document.addEventListener('irc-state-changed',()=>{
 let needUpdate=false;if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){if(window.globals.ircState.ircConnected!==this.ircConnectedLast){
 this.ircConnectedLast=window.globals.ircState.ircConnected;if(window.globals.ircState.ircConnected){this.editable=false;needUpdate=true;this.hidePanel()}else{this.editable=true;this.fullWidth=false
 ;this.mobileWidth=false;if(window.globals.webState.dynamic.panelPxWidth<this.mobileWedthBreakpointPixels){this.mobileWidth=true}needUpdate=true}}else{if(window.globals.ircState.ircConnected){
 needUpdate=false}if(!window.globals.ircState.ircConnected){needUpdate=true;if(!window.globals.webState.ircServerEditOpen){this.editable=true}}}if(needUpdate){
-document.getElementById('serverFormPanel').fetchServerList(-1,-1).then((data=>this._buildServerListTable(data))).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}this._updateVisibility()}}));document.addEventListener('show-all-panels',(event=>{
+document.getElementById('serverFormPanel').fetchServerList(-1,-1).then(data=>this._buildServerListTable(data)).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})}this._updateVisibility()}});document.addEventListener('show-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else{this.showPanel()}}))}});window.customElements.define('irc-controls-panel',class extends HTMLElement{
-constructor(){super();const template=document.getElementById('ircControlsPanelTemplate');const templateContent=template.content;this.attachShadow({mode:'open'
-}).appendChild(templateContent.cloneNode(true));this.lastConnectErrorCount=0;this.ircConnectedLast=false;this.ircConnectingLast=false;this.webSocketFirstConnect=true;this.webConnectedLast=false
-;this.updateCacheDebounceActive=false}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})}
-;showPanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this.shadowRoot.getElementById('panelCollapsedDivId').setAttribute('visible','')
-;this._updateVisibility();document.dispatchEvent(new CustomEvent('cancel-zoom'));this._scrollToTop()};collapsePanel=()=>{
-this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible');this._updateVisibility()}
-;hidePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible')};handleHotKey=()=>{
+if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else{this.showPanel()}})}});window.customElements.define('irc-controls-panel',class extends HTMLElement{constructor(){
+super();const template=document.getElementById('ircControlsPanelTemplate');const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))
+;this.lastConnectErrorCount=0;this.ircConnectedLast=false;this.ircConnectingLast=false;this.webSocketFirstConnect=true;this.webConnectedLast=false;this.updateCacheDebounceActive=false}
+_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this.shadowRoot.getElementById('panelCollapsedDivId').setAttribute('visible','');this._updateVisibility()
+;document.dispatchEvent(new CustomEvent('cancel-zoom'));this._scrollToTop()};collapsePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','')
+;this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible');this._updateVisibility()};hidePanel=()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible')};handleHotKey=()=>{
 if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')&&this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.collapsePanel()
 }else if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')&&!this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.hidePanel()}else{
 this.showPanel()}};_updateVisibility=()=>{const editServerButtonEl=this.shadowRoot.getElementById('editServerButtonId');const connectButtonEl=this.shadowRoot.getElementById('connectButtonId')
@@ -1119,119 +1115,119 @@ if(window.globals.ircState.ircConnected){awayHiddenDivEl.removeAttribute('hidden
 if(code>=1&&!window.globals.webState.webConnected){document.getElementById('errorPanel').showError('Error: not connected to web server');return false}
 if(code>=2&&!window.globals.ircState.ircConnected){document.getElementById('errorPanel').showError('Error: Not connected to IRC server.');return false}
 if(code>=3&&!window.globals.ircState.ircRegistered){document.getElementById('errorPanel').showError('Error: Not connected to IRC server.');return false}return true}
-;getIrcState=()=>new Promise(((resolve,reject)=>{window.globals.webState.count.webStateCalls++;const fetchController=new AbortController
+;getIrcState=()=>new Promise((resolve,reject)=>{window.globals.webState.count.webStateCalls++;const fetchController=new AbortController
 ;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const fetchOptions={method:'GET',redirect:'error',
 signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/getircstate';activitySpinnerEl.requestActivitySpinner()
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();window.globals.ircState=responseJson
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{
+return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}
+}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();window.globals.ircState=responseJson
 ;if(window.globals.ircState.ircConnecting!==this.ircConnectingLast){this.ircConnectingLast=window.globals.ircState.ircConnecting;if(window.globals.ircState.ircConnecting){
 activitySpinnerEl.requestActivitySpinner()}else{activitySpinnerEl.cancelActivitySpinner()}}if(this.lastConnectErrorCount!==window.globals.ircState.count.ircConnectError){
 this.lastConnectErrorCount=window.globals.ircState.count.ircConnectError;if(window.globals.ircState.count.ircConnectError>0){if(window.globals.webState.count.webStateCalls>1){
 document.getElementById('errorPanel').showError('An IRC Server connection error occurred')}}window.globals.webState.ircConnecting=false}document.dispatchEvent(new CustomEvent('irc-state-changed'))
-;resolve(window.globals.ircState)})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+;resolve(window.globals.ircState)}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}));sendIrcServerMessageHandler=message=>new Promise(((resolve,reject)=>{if(!this._checkConnect(3)){resolve(null)}const fetchController=new AbortController
+;reject(error)})});sendIrcServerMessageHandler=message=>new Promise((resolve,reject)=>{if(!this._checkConnect(3)){resolve(null)}const fetchController=new AbortController
 ;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const body={message:message};const fetchOptions={
 method:'POST',redirect:'error',signal:fetchController.signal,headers:{'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',Accept:'application/json'},
 body:JSON.stringify(body)};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/message';activitySpinnerEl.requestActivitySpinner()
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(null)}
-})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{
+return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}
+}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(null)}
+}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}));sendIrcServerMessage=message=>{this.sendIrcServerMessageHandler(message).catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}
-;serverSetIndexHandler=index=>{if(window.globals.ircState.ircConnected){return Promise.reject(new Error('Can not change servers while connected'))}return new Promise(((resolve,reject)=>{
-const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner')
-;const fetchOptions={method:'POST',redirect:'error',signal:fetchController.signal,headers:{'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',
-Accept:'application/json'},body:JSON.stringify({index:index})};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/server';activitySpinnerEl.requestActivitySpinner()
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();resolve(responseJson)})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
-activitySpinnerEl.cancelActivitySpinner();let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
+;reject(error)})});sendIrcServerMessage=message=>{this.sendIrcServerMessageHandler(message).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})};serverSetIndexHandler=index=>{if(window.globals.ircState.ircConnected){
+return Promise.reject(new Error('Can not change servers while connected'))}return new Promise((resolve,reject)=>{const fetchController=new AbortController
+;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const fetchOptions={method:'POST',redirect:'error',
+signal:fetchController.signal,headers:{'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',Accept:'application/json'},body:JSON.stringify({index:index})}
+;const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/server';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout)
+;fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error')
+;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+activitySpinnerEl.cancelActivitySpinner();resolve(responseJson)}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}))};connectHandler=()=>{if(window.globals.webState.ircServerEditOpen){return Promise.reject(new Error('Connection not allowed during IRC server edit.'))}
-return new Promise(((resolve,reject)=>{if(!this._checkConnect(1)){return}if(window.globals.ircState.ircConnected||window.globals.ircState.ircConnecting||window.globals.webState.ircConnecting){
+;reject(error)})})};connectHandler=()=>{if(window.globals.webState.ircServerEditOpen){return Promise.reject(new Error('Connection not allowed during IRC server edit.'))}
+return new Promise((resolve,reject)=>{if(!this._checkConnect(1)){return}if(window.globals.ircState.ircConnected||window.globals.ircState.ircConnecting||window.globals.webState.ircConnecting){
 document.getElementById('errorPanel').showError('Error: Already connected to IRC server');return}if(window.globals.ircState.ircServerIndex===-1){
 document.getElementById('errorPanel').showError('Empty Server List');return}window.globals.webState.ircConnecting=true;const connectObject={}
 ;connectObject.nickName=this.shadowRoot.getElementById('nickNameInputId').value;connectObject.realName=window.globals.ircState.realName;connectObject.userMode=window.globals.ircState.userMode
 ;const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner')
 ;const fetchOptions={method:'POST',redirect:'error',signal:fetchController.signal,headers:{'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',
 Accept:'application/json'},body:JSON.stringify(connectObject)};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/connect';activitySpinnerEl.requestActivitySpinner()
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(null)}
-})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{
+return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}
+}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(null)}
+}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}))};disconnectHandler=()=>{
+;reject(error)})})};disconnectHandler=()=>{
 if(window.globals.webState.ircConnecting||window.globals.ircState.webConnecting||window.globals.ircState.ircConnected&&!window.globals.ircState.ircRegistered){
-window.globals.webState.ircConnecting=false;this.forceDisconnectHandler().catch((err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))
+window.globals.webState.ircConnecting=false;this.forceDisconnectHandler().catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})
 }else if(window.globals.ircState.ircAutoReconnect&&window.globals.ircState.ircConnectOn&&!window.globals.ircState.ircConnected&&!window.globals.ircState.ircConnecting){
-this.forceDisconnectHandler().catch((err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0]
-;document.getElementById('errorPanel').showError(message)}))}else{this.sendIrcServerMessage('QUIT :'+window.globals.ircState.progName+' '+window.globals.ircState.progVersion)}}
-;forceDisconnectHandler=()=>new Promise(((resolve,reject)=>{const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
+this.forceDisconnectHandler().catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0]
+;document.getElementById('errorPanel').showError(message)})}else{this.sendIrcServerMessage('QUIT :'+window.globals.ircState.progName+' '+window.globals.ircState.progVersion)}}
+;forceDisconnectHandler=()=>new Promise((resolve,reject)=>{const fetchController=new AbortController;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
 ;const activitySpinnerEl=document.getElementById('activitySpinner');const fetchOptions={method:'POST',redirect:'error',signal:fetchController.signal,headers:{
 'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',Accept:'application/json'},body:JSON.stringify({})}
-;const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/disconnect';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout)
-;fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error')
-;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
-activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(null)}})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+;const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/disconnect';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout)
+;fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error')
+;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(null)}}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
 activitySpinnerEl.cancelActivitySpinner();let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}));updateFromCache=()=>{if(window.globals.webState.cacheReloadInProgress){return Promise.reject(new Error('Attempt cache reload, while previous in progress'))}
-window.globals.webState.cacheReloadInProgress=true;document.dispatchEvent(new CustomEvent('erase-before-reload'));return new Promise(((resolve,reject)=>{
+;reject(error)})});updateFromCache=()=>{if(window.globals.webState.cacheReloadInProgress){return Promise.reject(new Error('Attempt cache reload, while previous in progress'))}
+window.globals.webState.cacheReloadInProgress=true;document.dispatchEvent(new CustomEvent('erase-before-reload'));return new Promise((resolve,reject)=>{
 const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const fetchController=new AbortController
 ;const fetchOptions={method:'GET',redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/cache'
-;activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){
-return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText
-;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseArray=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(Array.isArray(responseArray)){
+;activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){
+return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText
+;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseArray=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(Array.isArray(responseArray)){
 window.globals.webState.lastPMNick='';window.globals.webState.activePrivateMessageNicks=[];const remoteCommandParserEl=document.getElementById('remoteCommandParser');if(responseArray.length>0){
 for(let i=0;i<responseArray.length;i++){if(responseArray[i].length>0){remoteCommandParserEl.parseBufferMessage(responseArray[i])}}}}const timestamp=Math.floor(Date.now()/1000)
-;document.dispatchEvent(new CustomEvent('cache-reload-done',{detail:{timestamp:timestamp}}));resolve(null)})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+;document.dispatchEvent(new CustomEvent('cache-reload-done',{detail:{timestamp:timestamp}}));resolve(null)}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
 activitySpinnerEl.cancelActivitySpinner();let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}
-const timestamp=Math.floor(Date.now()/1000);document.dispatchEvent(new CustomEvent('cache-reload-error',{detail:{timestamp:timestamp}}));const error=new Error(message);reject(error)}))}))}
-;pruneIrcChannel=pruneChannel=>{if(typeof pruneChannel!=='string'||pruneChannel.length<1){return Promise.reject(new Error('Invalid channel name parameter'))}else{
-return new Promise(((resolve,reject)=>{const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner')
-;const fetchController=new AbortController;const fetchOptions={method:'POST',redirect:'error',signal:fetchController.signal,headers:{'CSRF-Token':document.getElementById('globVars').csrfToken,
-'Content-type':'application/json',Accept:'application/json'},body:JSON.stringify({channel:pruneChannel})};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/prune'
-;activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){
-return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText
-;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){
-reject(new Error(responseJson.message))}else{resolve(null)}})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+const timestamp=Math.floor(Date.now()/1000);document.dispatchEvent(new CustomEvent('cache-reload-error',{detail:{timestamp:timestamp}}));const error=new Error(message);reject(error)})})}
+;pruneIrcChannel=pruneChannel=>{if(typeof pruneChannel!=='string'||pruneChannel.length<1){return Promise.reject(new Error('Invalid channel name parameter'))}else{return new Promise((resolve,reject)=>{
+const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const fetchController=new AbortController
+;const fetchOptions={method:'POST',redirect:'error',signal:fetchController.signal,headers:{'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',
+Accept:'application/json'},body:JSON.stringify({channel:pruneChannel})};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/prune';activitySpinnerEl.requestActivitySpinner()
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{
+return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}
+}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(null)}
+}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}))}};eraseIrcCache=cacheType=>{if(typeof cacheType!=='string'||cacheType.length<1){return Promise.reject(new Error('Invalid erase cache parameter'))}else{
-document.dispatchEvent(new CustomEvent('erase-before-reload'));return new Promise(((resolve,reject)=>{const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
+;reject(error)})})}};eraseIrcCache=cacheType=>{if(typeof cacheType!=='string'||cacheType.length<1){return Promise.reject(new Error('Invalid erase cache parameter'))}else{
+document.dispatchEvent(new CustomEvent('erase-before-reload'));return new Promise((resolve,reject)=>{const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
 ;const activitySpinnerEl=document.getElementById('activitySpinner');const fetchController=new AbortController;const fetchOptions={method:'POST',redirect:'error',signal:fetchController.signal,headers:{
 'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',Accept:'application/json'},body:JSON.stringify({erase:cacheType})}
-;const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/erase';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout)
-;fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error')
-;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
-activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(responseJson)}})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+;const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/erase';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout)
+;fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error')
+;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(responseJson)}}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
 activitySpinnerEl.cancelActivitySpinner();let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}))}};webServerTerminate=()=>new Promise(((resolve,reject)=>{const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
+;reject(error)})})}};webServerTerminate=()=>new Promise((resolve,reject)=>{const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout')
 ;const activitySpinnerEl=document.getElementById('activitySpinner');const fetchController=new AbortController;const fetchOptions={method:'POST',redirect:'error',signal:fetchController.signal,headers:{
 'CSRF-Token':document.getElementById('globVars').csrfToken,'Content-type':'application/json',Accept:'application/json'},body:JSON.stringify({terminate:'YES'})}
-;const fetchURL=document.getElementById('globVars').webServerUrl+'/terminate';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout)
-;fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error')
-;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
-activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(responseJson)}})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+;const fetchURL=document.getElementById('globVars').webServerUrl+'/terminate';activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout)
+;fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error')
+;err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
+activitySpinnerEl.cancelActivitySpinner();if(responseJson.error){reject(new Error(responseJson.message))}else{resolve(responseJson)}}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
 activitySpinnerEl.cancelActivitySpinner();let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}const error=new Error(message)
-;reject(error)}))}));ircStatusIconTouchDebounce=false;webConnectHeaderBarIconHandler=()=>{if(this.ircStatusIconTouchDebounce){return}this.ircStatusIconTouchDebounce=true;setTimeout((()=>{
-this.ircStatusIconTouchDebounce=false}),1000);if(window.globals.ircState.ircConnected||window.globals.ircState.ircConnecting||window.globals.webState.ircConnecting){
+;reject(error)})});ircStatusIconTouchDebounce=false;webConnectHeaderBarIconHandler=()=>{if(this.ircStatusIconTouchDebounce){return}this.ircStatusIconTouchDebounce=true;setTimeout(()=>{
+this.ircStatusIconTouchDebounce=false},1000);if(window.globals.ircState.ircConnected||window.globals.ircState.ircConnecting||window.globals.webState.ircConnecting){
 if(window.globals.webState.ircConnecting||window.globals.ircState.webConnecting||window.globals.ircState.ircConnected&&!window.globals.ircState.ircRegistered){
-window.globals.webState.ircConnecting=false;this.forceDisconnectHandler().catch((err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}else{
-document.getElementById('ircControlsPanel').sendIrcServerMessage('QUIT :'+window.globals.ircState.progName+' '+window.globals.ircState.progVersion)}}else{this.connectHandler().catch((err=>{
-console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}}
+window.globals.webState.ircConnecting=false;this.forceDisconnectHandler().catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})}else{
+document.getElementById('ircControlsPanel').sendIrcServerMessage('QUIT :'+window.globals.ircState.progName+' '+window.globals.ircState.progVersion)}}else{this.connectHandler().catch(err=>{
+console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})}}
 ;awayButtonHeaderBarIconHandler=()=>{if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){document.getElementById('ircServerPanel').showPanel()
 ;document.dispatchEvent(new CustomEvent('cancel-zoom'));this.sendIrcServerMessage('AWAY')}};initializePlugin=()=>{
 this.shadowRoot.getElementById('showServerListButtonId').setAttribute('title','Open panel with list of IRC servers')
@@ -1244,46 +1240,46 @@ this.shadowRoot.getElementById('showServerListButtonId').setAttribute('title','O
 ;this.shadowRoot.getElementById('setBackButtonId').setAttribute('title','Cancel your AWAY status on the IRC network.')
 ;this.shadowRoot.getElementById('nickNameInputId').setAttribute('title','Nickname to be used for next IRC connect')
 ;this.shadowRoot.getElementById('userAwayMessageId').setAttribute('title','IRC user AWAY message')};connectedCallback(){
-this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}));this.shadowRoot.getElementById('collapsePanelButtonId').addEventListener('click',(()=>{
-if(this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.collapsePanel()}else{this.showPanel()}}))
-;this.shadowRoot.getElementById('showServerListButtonId').addEventListener('click',(()=>{document.getElementById('serverListPanel').showPanel()}))
-;this.shadowRoot.getElementById('showServerPanelButtonId').addEventListener('click',(()=>{document.getElementById('ircServerPanel').showPanel()}))
-;this.shadowRoot.getElementById('editServerButtonId').addEventListener('click',(()=>{const serverFormEl=document.getElementById('serverFormPanel');const index=window.globals.ircState.ircServerIndex
-;serverFormEl.fetchServerList(index,1).then((()=>{serverFormEl.fetchServerList(index,0)})).then((()=>{serverFormEl.editIrcServerAtIndex(index)})).catch((err=>{console.log(err)
+this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()});this.shadowRoot.getElementById('collapsePanelButtonId').addEventListener('click',()=>{
+if(this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.collapsePanel()}else{this.showPanel()}})
+;this.shadowRoot.getElementById('showServerListButtonId').addEventListener('click',()=>{document.getElementById('serverListPanel').showPanel()})
+;this.shadowRoot.getElementById('showServerPanelButtonId').addEventListener('click',()=>{document.getElementById('ircServerPanel').showPanel()})
+;this.shadowRoot.getElementById('editServerButtonId').addEventListener('click',()=>{const serverFormEl=document.getElementById('serverFormPanel');const index=window.globals.ircState.ircServerIndex
+;serverFormEl.fetchServerList(index,1).then(()=>{serverFormEl.fetchServerList(index,0)}).then(()=>{serverFormEl.editIrcServerAtIndex(index)}).catch(err=>{console.log(err)
 ;let message=err.message||err.toString()||'Error attempting edit IRC server';message=message.split('\n')[0];if(err.status===409){
 this.shadowRoot.getElementById('forceUnlockButtonId').removeAttribute('hidden');document.getElementById('errorPanel').showError('Database Locked')}else if(err.status===405){
-document.getElementById('errorPanel').showError('Database Disabled')}else{document.getElementById('errorPanel').showError(message)}}))}))
-;this.shadowRoot.getElementById('forceUnlockButtonId').addEventListener('click',(()=>{const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,0).then((()=>{
-console.log('Database: unlock successful');window.globals.webState.ircServerEditOpen=false;this._updateVisibility()})).catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error attempting to create new IRC server';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}))
-;this.shadowRoot.getElementById('connectButtonId').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('nickNameInputId').value.length<1){
-document.getElementById('errorPanel').showError('Invalid nick name.');return}this.connectHandler().catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}))
-;this.shadowRoot.getElementById('quitButtonId').addEventListener('click',(()=>{this.disconnectHandler()}));this.shadowRoot.getElementById('setAwayButtonId').addEventListener('click',(()=>{
+document.getElementById('errorPanel').showError('Database Disabled')}else{document.getElementById('errorPanel').showError(message)}})})
+;this.shadowRoot.getElementById('forceUnlockButtonId').addEventListener('click',()=>{const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,0).then(()=>{
+console.log('Database: unlock successful');window.globals.webState.ircServerEditOpen=false;this._updateVisibility()}).catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error attempting to create new IRC server';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})})
+;this.shadowRoot.getElementById('connectButtonId').addEventListener('click',()=>{if(this.shadowRoot.getElementById('nickNameInputId').value.length<1){
+document.getElementById('errorPanel').showError('Invalid nick name.');return}this.connectHandler().catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})})
+;this.shadowRoot.getElementById('quitButtonId').addEventListener('click',()=>{this.disconnectHandler()});this.shadowRoot.getElementById('setAwayButtonId').addEventListener('click',()=>{
 if(window.globals.ircState.ircConnected&&this.shadowRoot.getElementById('userAwayMessageId').value.length>0){document.getElementById('ircServerPanel').showPanel()
-;document.dispatchEvent(new CustomEvent('cancel-zoom'));this.sendIrcServerMessage('AWAY '+this.shadowRoot.getElementById('userAwayMessageId').value)}}))
-;this.shadowRoot.getElementById('setBackButtonId').addEventListener('click',(()=>{if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){
-document.getElementById('ircServerPanel').showPanel();document.dispatchEvent(new CustomEvent('cancel-zoom'));this.sendIrcServerMessage('AWAY')}}))
-;this.shadowRoot.getElementById('setAwayInfoBtnId').addEventListener('click',(()=>{this.shadowRoot.getElementById('setAwayInfoId').removeAttribute('hidden')}))
-;document.addEventListener('cache-reload-done',(event=>{window.globals.webState.cacheReloadInProgress=false}));document.addEventListener('cache-reload-error',(event=>{
-window.globals.webState.cacheReloadInProgress=false}));document.addEventListener('debounced-update-from-cache',(event=>{if(!this.updateCacheDebounceActive){this.updateCacheDebounceActive=true
-;setTimeout((()=>{this.updateCacheDebounceActive=false;if(!window.globals.webState.cacheReloadInProgress){this.updateFromCache().catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}}),1000)}}))
-;document.addEventListener('update-from-cache',(event=>{this.updateFromCache().catch((err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
-;document.getElementById('errorPanel').showError(message)}))}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){
-if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
-this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
-;if(event.detail.theme==='light'){panelDivEl.classList.remove('irc-controls-panel-theme-dark');panelDivEl.classList.add('irc-controls-panel-theme-light')}else{
-panelDivEl.classList.remove('irc-controls-panel-theme-light');panelDivEl.classList.add('irc-controls-panel-theme-dark')}let newTextTheme='global-text-theme-dark'
-;let oldTextTheme='global-text-theme-light';if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='global-text-theme-light';oldTextTheme='global-text-theme-dark'}
-const inputEls=Array.from(this.shadowRoot.querySelectorAll('input'));inputEls.forEach((el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)}))}))
-;document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('irc-server-edit-open',(()=>{
-this._updateVisibility()}));document.addEventListener('irc-state-changed',(()=>{if(this.webSocketFirstConnect){this.webSocketFirstConnect=false;if(window.globals.ircState.ircConnected){
+;document.dispatchEvent(new CustomEvent('cancel-zoom'));this.sendIrcServerMessage('AWAY '+this.shadowRoot.getElementById('userAwayMessageId').value)}})
+;this.shadowRoot.getElementById('setBackButtonId').addEventListener('click',()=>{if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){
+document.getElementById('ircServerPanel').showPanel();document.dispatchEvent(new CustomEvent('cancel-zoom'));this.sendIrcServerMessage('AWAY')}})
+;this.shadowRoot.getElementById('setAwayInfoBtnId').addEventListener('click',()=>{this.shadowRoot.getElementById('setAwayInfoId').removeAttribute('hidden')})
+;document.addEventListener('cache-reload-done',event=>{window.globals.webState.cacheReloadInProgress=false});document.addEventListener('cache-reload-error',event=>{
+window.globals.webState.cacheReloadInProgress=false});document.addEventListener('debounced-update-from-cache',event=>{if(!this.updateCacheDebounceActive){this.updateCacheDebounceActive=true
+;setTimeout(()=>{this.updateCacheDebounceActive=false;if(!window.globals.webState.cacheReloadInProgress){this.updateFromCache().catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})}},1000)}})
+;document.addEventListener('update-from-cache',event=>{this.updateFromCache().catch(err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
+;document.getElementById('errorPanel').showError(message)})});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){
+if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}})
+;document.addEventListener('color-theme-changed',event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId');if(event.detail.theme==='light'){
+panelDivEl.classList.remove('irc-controls-panel-theme-dark');panelDivEl.classList.add('irc-controls-panel-theme-light')}else{panelDivEl.classList.remove('irc-controls-panel-theme-light')
+;panelDivEl.classList.add('irc-controls-panel-theme-dark')}let newTextTheme='global-text-theme-dark';let oldTextTheme='global-text-theme-light'
+;if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='global-text-theme-light';oldTextTheme='global-text-theme-dark'}
+const inputEls=Array.from(this.shadowRoot.querySelectorAll('input'));inputEls.forEach(el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)})})
+;document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('irc-server-edit-open',()=>{
+this._updateVisibility()});document.addEventListener('irc-state-changed',()=>{if(this.webSocketFirstConnect){this.webSocketFirstConnect=false;if(window.globals.ircState.ircConnected){
 this.collapsePanel()}else{this.showPanel();if(window.globals.ircState.ircServerIndex<0){this.shadowRoot.getElementById('editServerButtonId').setAttribute('hidden','')
-;this.shadowRoot.getElementById('connectButtonId').setAttribute('disabled','');const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,1).then((()=>{
-serverFormEl.fetchServerList(0,0)})).then((()=>{serverFormEl.createNewIrcServer()})).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
-;document.getElementById('errorPanel').showError(message)}))}}}if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected
+;this.shadowRoot.getElementById('connectButtonId').setAttribute('disabled','');const serverFormEl=document.getElementById('serverFormPanel');serverFormEl.fetchServerList(0,1).then(()=>{
+serverFormEl.fetchServerList(0,0)}).then(()=>{serverFormEl.createNewIrcServer()}).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error';message=message.split('\n')[0]
+;document.getElementById('errorPanel').showError(message)})}}}if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected
 ;if(window.globals.ircState.ircConnected){this.collapsePanel();if(!window.globals.webState.cacheReloadInProgress){document.dispatchEvent(new CustomEvent('debounced-update-from-cache'))}}else{
 this.showPanel()}}if(window.globals.ircState.ircConnected){this.shadowRoot.getElementById('nickNameInputId').value=window.globals.ircState.nickName}else if(window.globals.ircState.ircServerIndex>=0){
 this.shadowRoot.getElementById('nickNameInputId').value=window.globals.ircState.nickName}if(window.globals.ircState.ircConnected){
@@ -1295,11 +1291,11 @@ infoRotate='Rotate servers:   Group: '+window.globals.ircState.ircServerGroup.to
 infoProxy='Socks5 proxy:     '+window.globals.ircState.socks5Host+':'+window.globals.ircState.socks5Port+'\n'}let selectedServerInfo='Label:\nServer:\nNickname:'
 ;if(window.globals.ircState.ircServerIndex>=0){
 selectedServerInfo='Label:            '+window.globals.ircState.ircServerName+' (Index='+window.globals.ircState.ircServerIndex.toString()+')\n'+'Server:           '+window.globals.ircState.ircServerHost+':'+window.globals.ircState.ircServerPort+'\n'+infoProxy+infoReconnect+infoRotate+'Nickname:         '+window.globals.ircState.nickName
-}this.shadowRoot.getElementById('selectedServerPreId').textContent=selectedServerInfo;this._updateVisibility()}));document.addEventListener('show-all-panels',(event=>{
+}this.shadowRoot.getElementById('selectedServerPreId').textContent=selectedServerInfo;this._updateVisibility()});document.addEventListener('show-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}}));document.addEventListener('web-connect-changed',(()=>{
+if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}});document.addEventListener('web-connect-changed',()=>{
 if(window.globals.webState.webConnected!==this.webConnectedLast){this.webConnectedLast=window.globals.webState.webConnected;if(!window.globals.webState.webConnected){this.webSocketFirstConnect=true}}
-}))}});window.customElements.define('irc-server-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('ircServerPanelTemplate')
+})}});window.customElements.define('irc-server-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('ircServerPanelTemplate')
 ;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.ircConnectedLast=false;this.ircConnectOnLast=false
 ;this.ircConnectingLast=false}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId')
@@ -1377,51 +1373,51 @@ timeStr+='IRC Connected: N/A\n'}if(window.globals.webState.webConnected){timeStr
 timeStr+='IRC Lag: '+window.globals.webState.lag.last.toFixed(3)+' Min: '+window.globals.webState.lag.min.toFixed(3)+' Max: '+window.globals.webState.lag.max.toFixed(3)}else{
 timeStr+='IRC Lag: (Waiting next ping)'}if(!window.globals.ircState.ircConnected){window.globals.webState.lag={last:0,min:9999,max:0}}
 this.shadowRoot.getElementById('elapsedTimeDiv').textContent=timeStr};timerTickHandler=()=>{this._updateElapsedTimeDisplay()};initializePlugin(){this._updateElapsedTimeDisplay()}connectedCallback(){
-this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}));this.shadowRoot.getElementById('clearButtonId').addEventListener('click',(()=>{
-this.shadowRoot.getElementById('panelMessageDisplayId').value='\nPanel cleared, this did not clear the message cache\n\n'}))
-;this.shadowRoot.getElementById('loadFromCacheButtonId').addEventListener('click',(()=>{document.dispatchEvent(new CustomEvent('update-from-cache'))}))
-;this.shadowRoot.getElementById('sendButtonId').addEventListener('click',(()=>{this._parseInputForIRCCommands(document.getElementById('panelMessageInputId'))
-;document.getElementById('panelMessageInputId').focus()}));this.shadowRoot.getElementById('panelMessageInputId').addEventListener('input',(event=>{
+this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()});this.shadowRoot.getElementById('clearButtonId').addEventListener('click',()=>{
+this.shadowRoot.getElementById('panelMessageDisplayId').value='\nPanel cleared, this did not clear the message cache\n\n'})
+;this.shadowRoot.getElementById('loadFromCacheButtonId').addEventListener('click',()=>{document.dispatchEvent(new CustomEvent('update-from-cache'))})
+;this.shadowRoot.getElementById('sendButtonId').addEventListener('click',()=>{this._parseInputForIRCCommands(document.getElementById('panelMessageInputId'))
+;document.getElementById('panelMessageInputId').focus()});this.shadowRoot.getElementById('panelMessageInputId').addEventListener('input',event=>{
 if(event.inputType==='insertText'&&event.data===null||event.inputType==='insertLineBreak'){
 document.getElementById('displayUtils').stripOneCrLfFromElement(this.shadowRoot.getElementById('panelMessageInputId'))
-;this._parseInputForIRCCommands(this.shadowRoot.getElementById('panelMessageInputId'))}}))
-;this.shadowRoot.getElementById('panelMessageInputId').addEventListener('keydown',this._serverAutoComplete,false);this.shadowRoot.getElementById('panelDivId').addEventListener('click',(function(){
-document.getElementById('headerBar').removeAttribute('servericon');document.getElementById('navMenu').handleServerUnreadUpdate(false)}))
-;this.shadowRoot.getElementById('tallerButtonId').addEventListener('click',(()=>{const newRows=parseInt(this.shadowRoot.getElementById('panelMessageDisplayId').getAttribute('rows'))+5
-;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows',newRows.toString())}));this.shadowRoot.getElementById('normalButtonId').addEventListener('click',(()=>{
-this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows','15')}));document.addEventListener('cache-reload-done',(event=>{
+;this._parseInputForIRCCommands(this.shadowRoot.getElementById('panelMessageInputId'))}})
+;this.shadowRoot.getElementById('panelMessageInputId').addEventListener('keydown',this._serverAutoComplete,false);this.shadowRoot.getElementById('panelDivId').addEventListener('click',function(){
+document.getElementById('headerBar').removeAttribute('servericon');document.getElementById('navMenu').handleServerUnreadUpdate(false)})
+;this.shadowRoot.getElementById('tallerButtonId').addEventListener('click',()=>{const newRows=parseInt(this.shadowRoot.getElementById('panelMessageDisplayId').getAttribute('rows'))+5
+;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows',newRows.toString())});this.shadowRoot.getElementById('normalButtonId').addEventListener('click',()=>{
+this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows','15')});document.addEventListener('cache-reload-done',event=>{
 const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');const cacheReloadString=document.getElementById('globVars').constants('cacheReloadString');let markerString=''
 ;let timestampString='';if('detail'in event&&'timestamp'in event.detail){timestampString=document.getElementById('displayUtils').unixTimestampToHMS(event.detail.timestamp)}if(timestampString){
 markerString+=timestampString}markerString+=' '+cacheReloadString+'\n';if(panelMessageDisplayEl.value!==''){panelMessageDisplayEl.value+=markerString
-;panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}}));document.addEventListener('cache-reload-error',(function(event){
+;panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}});document.addEventListener('cache-reload-error',function(event){
 const cacheErrorString=document.getElementById('globVars').constants('cacheErrorString');let errorString='\n';let timestampString='';if('detail'in event&&'timestamp'in event.detail){
 timestampString=document.getElementById('displayUtils').unixTimestampToHMS(event.detail.timestamp)}if(timestampString){errorString+=timestampString}errorString+=' '+cacheErrorString+'\n\n'
-;this.shadowRoot.getElementById('panelMessageDisplayId').value=errorString}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){
+;this.shadowRoot.getElementById('panelMessageDisplayId').value=errorString});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
-this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
+this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
 ;const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId')
 ;const elapsedTimeOuterDivEl=this.shadowRoot.getElementById('elapsedTimeOuterDivId');if(event.detail.theme==='light'){panelDivEl.classList.remove('irc-server-panel-theme-dark')
 ;panelDivEl.classList.add('irc-server-panel-theme-light');panelMessageDisplayEl.classList.remove('global-text-theme-dark');panelMessageDisplayEl.classList.add('global-text-theme-light')
 ;panelMessageInputEl.classList.remove('global-text-theme-dark');panelMessageInputEl.classList.add('global-text-theme-light');elapsedTimeOuterDivEl.classList.remove('global-text-theme-dark')
 ;elapsedTimeOuterDivEl.classList.add('global-text-theme-light')}else{panelDivEl.classList.remove('irc-server-panel-theme-light');panelDivEl.classList.add('irc-server-panel-theme-dark')
 ;panelMessageDisplayEl.classList.remove('global-text-theme-light');panelMessageDisplayEl.classList.add('global-text-theme-dark');panelMessageInputEl.classList.remove('global-text-theme-light')
-;panelMessageInputEl.classList.add('global-text-theme-dark');elapsedTimeOuterDivEl.classList.remove('global-text-theme-light');elapsedTimeOuterDivEl.classList.add('global-text-theme-dark')}}))
-;document.addEventListener('erase-before-reload',(event=>{this.shadowRoot.getElementById('panelMessageDisplayId').value=''
-;this.shadowRoot.getElementById('panelDivId').setAttribute('lastDate','0000-00-00')}));document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){
+;panelMessageInputEl.classList.add('global-text-theme-dark');elapsedTimeOuterDivEl.classList.remove('global-text-theme-light');elapsedTimeOuterDivEl.classList.add('global-text-theme-dark')}})
+;document.addEventListener('erase-before-reload',event=>{this.shadowRoot.getElementById('panelMessageDisplayId').value=''
+;this.shadowRoot.getElementById('panelDivId').setAttribute('lastDate','0000-00-00')});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}
-}else{this.hidePanel()}}));document.addEventListener('irc-state-changed',(()=>{if(window.globals.ircState.ircConnectOn!==this.ircConnectOnLast){
-this.ircConnectOnLast=window.globals.ircState.ircConnectOn;if(!window.globals.ircState.ircConnectOn){this.hidePanel()}}if(window.globals.ircState.ircConnecting!==this.ircConnectingLast){
-this.ircConnectingLast=window.globals.ircState.ircConnecting;if(window.globals.ircState.ircConnecting){this.showPanel()}}if(window.globals.ircState.ircConnected!==this.ircConnectedLast){
-this.ircConnectedLast=window.globals.ircState.ircConnected;this.shadowRoot.getElementById('programVersionDiv').textContent=' version-'+window.globals.ircState.progVersion
-;document.getElementById('headerBar').removeAttribute('servericon');document.getElementById('navMenu').handleServerUnreadUpdate(false);setTimeout((()=>{
-document.getElementById('headerBar').removeAttribute('servericon');document.getElementById('navMenu').handleServerUnreadUpdate(false)}),2000)
-;if(window.globals.ircState.ircConnected&&!window.globals.ircState.ircConnecting){this.hidePanel()}}}));document.addEventListener('resize-custom-elements',(()=>{
-if(window.globals.webState.dynamic.testAreaColumnPxWidth){const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize
-;const mar1=window.globals.webState.dynamic.commonMarginRightPx;const mar2=window.globals.webState.dynamic.commonMarginRightPx+5+window.globals.webState.dynamic.sendButtonWidthPx
+}else{this.hidePanel()}});document.addEventListener('irc-state-changed',()=>{if(window.globals.ircState.ircConnectOn!==this.ircConnectOnLast){this.ircConnectOnLast=window.globals.ircState.ircConnectOn
+;if(!window.globals.ircState.ircConnectOn){this.hidePanel()}}if(window.globals.ircState.ircConnecting!==this.ircConnectingLast){this.ircConnectingLast=window.globals.ircState.ircConnecting
+;if(window.globals.ircState.ircConnecting){this.showPanel()}}if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected
+;this.shadowRoot.getElementById('programVersionDiv').textContent=' version-'+window.globals.ircState.progVersion;document.getElementById('headerBar').removeAttribute('servericon')
+;document.getElementById('navMenu').handleServerUnreadUpdate(false);setTimeout(()=>{document.getElementById('headerBar').removeAttribute('servericon')
+;document.getElementById('navMenu').handleServerUnreadUpdate(false)},2000);if(window.globals.ircState.ircConnected&&!window.globals.ircState.ircConnecting){this.hidePanel()}}})
+;document.addEventListener('resize-custom-elements',()=>{if(window.globals.webState.dynamic.testAreaColumnPxWidth){
+const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize;const mar1=window.globals.webState.dynamic.commonMarginRightPx
+;const mar2=window.globals.webState.dynamic.commonMarginRightPx+5+window.globals.webState.dynamic.sendButtonWidthPx
 ;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))
-;this.shadowRoot.getElementById('panelMessageInputId').setAttribute('cols',calcInputAreaColSize(mar2))}}));document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){
+;this.shadowRoot.getElementById('panelMessageInputId').setAttribute('cols',calcInputAreaColSize(mar2))}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}
-}else{this.showPanel()}}))}});window.customElements.define('wallops-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('wallopsPanelTemplate')
+}else{this.showPanel()}})}});window.customElements.define('wallops-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('wallopsPanelTemplate')
 ;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_scrollToTop=()=>{this.focus()
 ;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId')
@@ -1437,42 +1433,41 @@ this.showPanel()}if(panelDivEl.getAttribute('lastDate')!==parsedMessage.datestam
 _addText(parsedMessage.timestamp+' '+parsedMessage.nick+document.getElementById('globVars').constants('nickChannelSpacer')+parsedMessage.params[0])}else{
 _addText(parsedMessage.timestamp+' '+parsedMessage.prefix+document.getElementById('globVars').constants('nickChannelSpacer')+parsedMessage.params[0])}
 if(!window.globals.webState.cacheReloadInProgress){document.getElementById('headerBar').setAttribute('wallopsicon','');document.getElementById('navMenu').handleWallopsUnreadUpdate(true)}}}
-;initializePlugin=()=>{};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{
-this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}));this.shadowRoot.getElementById('eraseButtonId').addEventListener('click',(()=>{
-document.getElementById('ircControlsPanel').eraseIrcCache('WALLOPS').catch((err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}));this.shadowRoot.getElementById('tallerButtonId').addEventListener('click',(()=>{
-const newRows=parseInt(this.shadowRoot.getElementById('panelMessageDisplayId').getAttribute('rows'))+5;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows',newRows.toString())
-}));this.shadowRoot.getElementById('normalButtonId').addEventListener('click',(()=>{this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows','10')}))
-;this.shadowRoot.getElementById('panelDivId').addEventListener('click',(function(){document.getElementById('headerBar').removeAttribute('wallopsicon')
-;document.getElementById('navMenu').handleWallopsUnreadUpdate(false)}));document.addEventListener('cache-reload-done',(event=>{
+;initializePlugin=()=>{};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')});this.shadowRoot.getElementById('eraseButtonId').addEventListener('click',()=>{
+document.getElementById('ircControlsPanel').eraseIrcCache('WALLOPS').catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})});this.shadowRoot.getElementById('tallerButtonId').addEventListener('click',()=>{
+const newRows=parseInt(this.shadowRoot.getElementById('panelMessageDisplayId').getAttribute('rows'))+5;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows',newRows.toString())})
+;this.shadowRoot.getElementById('normalButtonId').addEventListener('click',()=>{this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows','10')})
+;this.shadowRoot.getElementById('panelDivId').addEventListener('click',function(){document.getElementById('headerBar').removeAttribute('wallopsicon')
+;document.getElementById('navMenu').handleWallopsUnreadUpdate(false)});document.addEventListener('cache-reload-done',event=>{
 const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');const cacheReloadString=document.getElementById('globVars').constants('cacheReloadString');let markerString=''
 ;let timestampString='';if('detail'in event&&'timestamp'in event.detail){timestampString=document.getElementById('displayUtils').unixTimestampToHMS(event.detail.timestamp)}if(timestampString){
 markerString+=timestampString}markerString+=' '+cacheReloadString+'\n';if(panelMessageDisplayEl.value!==''){panelMessageDisplayEl.value+=markerString
-;panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}}));document.addEventListener('cache-reload-error',(function(event){
+;panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}});document.addEventListener('cache-reload-error',function(event){
 const cacheErrorString=document.getElementById('globVars').constants('cacheErrorString');let errorString='\n';let timestampString='';if('detail'in event&&'timestamp'in event.detail){
 timestampString=document.getElementById('displayUtils').unixTimestampToHMS(event.detail.timestamp)}if(timestampString){errorString+=timestampString}errorString+=' '+cacheErrorString+'\n\n'
-;this.shadowRoot.getElementById('panelMessageDisplayId').value=errorString}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){
+;this.shadowRoot.getElementById('panelMessageDisplayId').value=errorString});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
-this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
+this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
 ;const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');if(event.detail.theme==='light'){panelDivEl.classList.remove('wallops-panel-theme-dark')
 ;panelDivEl.classList.add('wallops-panel-theme-light');panelMessageDisplayEl.classList.remove('global-text-theme-dark');panelMessageDisplayEl.classList.add('global-text-theme-light')}else{
 panelDivEl.classList.remove('wallops-panel-theme-light');panelDivEl.classList.add('wallops-panel-theme-dark');panelMessageDisplayEl.classList.remove('global-text-theme-light')
-;panelMessageDisplayEl.classList.add('global-text-theme-dark')}}));document.addEventListener('erase-before-reload',(event=>{this.shadowRoot.getElementById('panelMessageDisplayId').value=''
-;this.shadowRoot.getElementById('panelDivId').setAttribute('lastDate','0000-00-00')}));document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){
+;panelMessageDisplayEl.classList.add('global-text-theme-dark')}});document.addEventListener('erase-before-reload',event=>{this.shadowRoot.getElementById('panelMessageDisplayId').value=''
+;this.shadowRoot.getElementById('panelDivId').setAttribute('lastDate','0000-00-00')});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}
-}else{this.hidePanel()}}));document.addEventListener('irc-state-changed',(()=>{if(window.globals.ircState.ircConnected!==this.ircConnectedLast){
-this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()}}}));document.addEventListener('resize-custom-elements',(()=>{
-if(window.globals.webState.dynamic.testAreaColumnPxWidth){const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize
-;const mar1=window.globals.webState.dynamic.commonMarginRightPx;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))}}))
-;document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}}))}})
-;window.customElements.define('notice-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('noticePanelTemplate');const templateContent=template.content
-;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({
-top:newVertPos,behavior:'smooth'})};showPanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','')
-;const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight
-;document.dispatchEvent(new CustomEvent('cancel-zoom'));document.getElementById('headerBar').removeAttribute('noticeicon');document.getElementById('navMenu').handleNoticeUnreadUpdate(false)
-;this._scrollToTop()};collapsePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};hidePanel=()=>{
-this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};displayCtcpNoticeMessage=ctcpMessage=>{
+}else{this.hidePanel()}});document.addEventListener('irc-state-changed',()=>{if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected
+;if(!window.globals.ircState.ircConnected){this.hidePanel()}}});document.addEventListener('resize-custom-elements',()=>{if(window.globals.webState.dynamic.testAreaColumnPxWidth){
+const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize;const mar1=window.globals.webState.dynamic.commonMarginRightPx
+;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){
+if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}
+}else{this.showPanel()}})}});window.customElements.define('notice-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('noticePanelTemplate')
+;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_scrollToTop=()=>{this.focus()
+;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId')
+;panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight;document.dispatchEvent(new CustomEvent('cancel-zoom'));document.getElementById('headerBar').removeAttribute('noticeicon')
+;document.getElementById('navMenu').handleNoticeUnreadUpdate(false);this._scrollToTop()};collapsePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}
+;hidePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};displayCtcpNoticeMessage=ctcpMessage=>{
 const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');panelMessageDisplayEl.value+=document.getElementById('displayUtils').cleanFormatting(ctcpMessage)+'\n'
 ;if(!window.globals.webState.cacheReloadInProgress&&!this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')&&!document.querySelector('body').hasAttribute('zoomId')){
 this.showPanel()}if(!window.globals.webState.cacheReloadInProgress){document.getElementById('headerBar').setAttribute('noticeicon','');document.getElementById('navMenu').handleNoticeUnreadUpdate(true)
@@ -1491,57 +1486,56 @@ if(!window.globals.webState.cacheReloadInProgress){document.getElementById('head
 }else if(parsedMessage.nick===window.globals.ircState.nickName){
 _addText(parsedMessage.timestamp+' [to] '+parsedMessage.params[0]+document.getElementById('globVars').constants('nickChannelSpacer')+parsedMessage.params[1])
 ;if(!window.globals.webState.cacheReloadInProgress){document.getElementById('headerBar').setAttribute('noticeicon','');document.getElementById('navMenu').handleNoticeUnreadUpdate(true)}}}
-;initializePlugin=()=>{};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{
-this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}));this.shadowRoot.getElementById('eraseButtonId').addEventListener('click',(()=>{
-document.getElementById('ircControlsPanel').eraseIrcCache('NOTICE').catch((err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}));this.shadowRoot.getElementById('tallerButtonId').addEventListener('click',(()=>{
-const newRows=parseInt(this.shadowRoot.getElementById('panelMessageDisplayId').getAttribute('rows'))+5;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows',newRows.toString())
-}));this.shadowRoot.getElementById('normalButtonId').addEventListener('click',(()=>{this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows','10')}))
-;this.shadowRoot.getElementById('panelDivId').addEventListener('click',(function(){document.getElementById('headerBar').removeAttribute('noticeicon')
-;document.getElementById('navMenu').handleNoticeUnreadUpdate(false)}));document.addEventListener('cache-reload-done',(event=>{
+;initializePlugin=()=>{};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{
+this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')});this.shadowRoot.getElementById('eraseButtonId').addEventListener('click',()=>{
+document.getElementById('ircControlsPanel').eraseIrcCache('NOTICE').catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})});this.shadowRoot.getElementById('tallerButtonId').addEventListener('click',()=>{
+const newRows=parseInt(this.shadowRoot.getElementById('panelMessageDisplayId').getAttribute('rows'))+5;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows',newRows.toString())})
+;this.shadowRoot.getElementById('normalButtonId').addEventListener('click',()=>{this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('rows','10')})
+;this.shadowRoot.getElementById('panelDivId').addEventListener('click',function(){document.getElementById('headerBar').removeAttribute('noticeicon')
+;document.getElementById('navMenu').handleNoticeUnreadUpdate(false)});document.addEventListener('cache-reload-done',event=>{
 const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');const cacheReloadString=document.getElementById('globVars').constants('cacheReloadString');let markerString=''
 ;let timestampString='';if('detail'in event&&'timestamp'in event.detail){timestampString=document.getElementById('displayUtils').unixTimestampToHMS(event.detail.timestamp)}if(timestampString){
 markerString+=timestampString}markerString+=' '+cacheReloadString+'\n';if(panelMessageDisplayEl.value!==''){panelMessageDisplayEl.value+=markerString
-;panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}}));document.addEventListener('cache-reload-error',(function(event){
+;panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}});document.addEventListener('cache-reload-error',function(event){
 const cacheErrorString=document.getElementById('globVars').constants('cacheErrorString');let errorString='\n';let timestampString='';if('detail'in event&&'timestamp'in event.detail){
 timestampString=document.getElementById('displayUtils').unixTimestampToHMS(event.detail.timestamp)}if(timestampString){errorString+=timestampString}errorString+=' '+cacheErrorString+'\n\n'
-;this.shadowRoot.getElementById('panelMessageDisplayId').value=errorString}));document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){
+;this.shadowRoot.getElementById('panelMessageDisplayId').value=errorString});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
-this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
+this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
 ;const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');if(event.detail.theme==='light'){panelDivEl.classList.remove('notice-panel-theme-dark')
 ;panelDivEl.classList.add('notice-panel-theme-light');panelMessageDisplayEl.classList.remove('global-text-theme-dark');panelMessageDisplayEl.classList.add('global-text-theme-light')}else{
 panelDivEl.classList.remove('notice-panel-theme-light');panelDivEl.classList.add('notice-panel-theme-dark');panelMessageDisplayEl.classList.remove('global-text-theme-light')
-;panelMessageDisplayEl.classList.add('global-text-theme-dark')}}));document.addEventListener('erase-before-reload',(event=>{this.shadowRoot.getElementById('panelMessageDisplayId').value=''
-;this.shadowRoot.getElementById('panelDivId').setAttribute('lastDate','0000-00-00')}));document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){
+;panelMessageDisplayEl.classList.add('global-text-theme-dark')}});document.addEventListener('erase-before-reload',event=>{this.shadowRoot.getElementById('panelMessageDisplayId').value=''
+;this.shadowRoot.getElementById('panelDivId').setAttribute('lastDate','0000-00-00')});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}
-}else{this.hidePanel()}}));document.addEventListener('irc-state-changed',(()=>{if(window.globals.ircState.ircConnected!==this.ircConnectedLast){
-this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()}}}));document.addEventListener('resize-custom-elements',(()=>{
-if(window.globals.webState.dynamic.testAreaColumnPxWidth){const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize
-;const mar1=window.globals.webState.dynamic.commonMarginRightPx;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))}}))
-;document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}}))}})
-;window.customElements.define('manage-pm-panels',class extends HTMLElement{constructor(){super();const template=document.getElementById('managePmPanelsTemplate');const templateContent=template.content
-;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.privmsgPanelCount=0;this.ircConnectedLast=false;this.listOfOpenedPmPanels=[];this.listOfCollapsedPmPanels=[]
-;this.listOfClosedPmPanels=[]}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
-this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this.shadowRoot.getElementById('panelCollapsedDivId').setAttribute('visible','')
+}else{this.hidePanel()}});document.addEventListener('irc-state-changed',()=>{if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected
+;if(!window.globals.ircState.ircConnected){this.hidePanel()}}});document.addEventListener('resize-custom-elements',()=>{if(window.globals.webState.dynamic.testAreaColumnPxWidth){
+const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize;const mar1=window.globals.webState.dynamic.commonMarginRightPx
+;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){
+if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}
+}else{this.showPanel()}})}});window.customElements.define('manage-pm-panels',class extends HTMLElement{constructor(){super();const template=document.getElementById('managePmPanelsTemplate')
+;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.privmsgPanelCount=0;this.ircConnectedLast=false;this.listOfOpenedPmPanels=[]
+;this.listOfCollapsedPmPanels=[];this.listOfClosedPmPanels=[]}_scrollToTop=()=>{this.focus();const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,
+behavior:'smooth'})};showPanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this.shadowRoot.getElementById('panelCollapsedDivId').setAttribute('visible','')
 ;document.dispatchEvent(new CustomEvent('cancel-zoom'));this._scrollToTop()};collapsePanel=()=>{if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){
 this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible')}};hidePanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible')}
-;handleHeaderBarActivityIconClick=()=>{const panelEls=Array.from(document.getElementById('pmContainerId').children);let once=true;panelEls.forEach((panelEl=>{if(once&&panelEl.unreadMessageCount>0){
-once=false;panelEl.showAndScrollPanel()}}))};handleHotKey=()=>{if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){
-const panelEls=Array.from(document.getElementById('pmContainerId').children);panelEls.forEach((panelEl=>{panelEl.hidePanel()}));this.hidePanel()}else{
-const panelEls=Array.from(document.getElementById('pmContainerId').children);panelEls.forEach((panelEl=>{panelEl.collapsePanel()}));this.showPanel()}};setLastPmPanel=(pmPanelName,state)=>{
+;handleHeaderBarActivityIconClick=()=>{const panelEls=Array.from(document.getElementById('pmContainerId').children);let once=true;panelEls.forEach(panelEl=>{if(once&&panelEl.unreadMessageCount>0){
+once=false;panelEl.showAndScrollPanel()}})};handleHotKey=()=>{if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){
+const panelEls=Array.from(document.getElementById('pmContainerId').children);panelEls.forEach(panelEl=>{panelEl.hidePanel()});this.hidePanel()}else{
+const panelEls=Array.from(document.getElementById('pmContainerId').children);panelEls.forEach(panelEl=>{panelEl.collapsePanel()});this.showPanel()}};setLastPmPanel=(pmPanelName,state)=>{
 const openedIndex=this.listOfOpenedPmPanels.indexOf(pmPanelName.toLowerCase());const collapsedIndex=this.listOfCollapsedPmPanels.indexOf(pmPanelName.toLowerCase())
 ;const closedIndex=this.listOfClosedPmPanels.indexOf(pmPanelName.toLowerCase());if(openedIndex>=0){this.listOfOpenedPmPanels.splice(openedIndex,1)}if(collapsedIndex>=0){
 this.listOfCollapsedPmPanels.splice(collapsedIndex,1)}if(closedIndex>=0){this.listOfClosedPmPanels.splice(openedIndex,1)}if(state==='opened'){this.listOfOpenedPmPanels.push(pmPanelName.toLowerCase())
 }else if(state==='collapsed'){this.listOfCollapsedPmPanels.push(pmPanelName.toLowerCase())}else if(state==='closed'){this.listOfClosedPmPanels.push(pmPanelName.toLowerCase())}else{
 console.log('Error, invalid panel state in setLastPmPanel()')}};_cleanLastPmPanelStates=()=>{let needPrune;let pruneIndexList
 ;const panelEls=Array.from(document.getElementById('pmContainerId').children);if(this.listOfOpenedPmPanels.length>0){pruneIndexList=[];for(let i=0;i<this.listOfOpenedPmPanels.length;i++){
-needPrune=true;panelEls.forEach((panelEl=>{if(panelEl.privmsgName.toLowerCase()===this.listOfOpenedPmPanels[i].toLowerCase()){needPrune=false}}));if(needPrune){pruneIndexList.push(i)}}
+needPrune=true;panelEls.forEach(panelEl=>{if(panelEl.privmsgName.toLowerCase()===this.listOfOpenedPmPanels[i].toLowerCase()){needPrune=false}});if(needPrune){pruneIndexList.push(i)}}
 while(pruneIndexList.length>0){this.listOfOpenedPmPanels.splice(pruneIndexList.pop(),1)}}if(this.listOfCollapsedPmPanels.length>0){pruneIndexList=[]
-;for(let i=0;i<this.listOfCollapsedPmPanels.length;i++){needPrune=true;panelEls.forEach((panelEl=>{if(panelEl.privmsgName.toLowerCase()===this.listOfCollapsedPmPanels[i].toLowerCase()){needPrune=false
-}}));if(needPrune){pruneIndexList.push(i)}}while(pruneIndexList.length>0){this.listOfCollapsedPmPanels.splice(pruneIndexList.pop(),1)}}if(this.listOfClosedPmPanels.length>0){pruneIndexList=[]
-;for(let i=0;i<this.listOfClosedPmPanels.length;i++){needPrune=true;panelEls.forEach((panelEl=>{if(panelEl.privmsgName.toLowerCase()===this.listOfClosedPmPanels[i].toLowerCase()){needPrune=false}}))
+;for(let i=0;i<this.listOfCollapsedPmPanels.length;i++){needPrune=true;panelEls.forEach(panelEl=>{if(panelEl.privmsgName.toLowerCase()===this.listOfCollapsedPmPanels[i].toLowerCase()){needPrune=false}
+});if(needPrune){pruneIndexList.push(i)}}while(pruneIndexList.length>0){this.listOfCollapsedPmPanels.splice(pruneIndexList.pop(),1)}}if(this.listOfClosedPmPanels.length>0){pruneIndexList=[]
+;for(let i=0;i<this.listOfClosedPmPanels.length;i++){needPrune=true;panelEls.forEach(panelEl=>{if(panelEl.privmsgName.toLowerCase()===this.listOfClosedPmPanels[i].toLowerCase()){needPrune=false}})
 ;if(needPrune){pruneIndexList.push(i)}}while(pruneIndexList.length>0){this.listOfClosedPmPanels.splice(pruneIndexList.pop(),1)}}};_createPmElement=(pmNick,parsedMessage)=>{
 if(window.globals.webState.activePrivateMessageNicks.indexOf(pmNick.toLowerCase())<0){const pmContainerEl=document.getElementById('pmContainerId');const newPmPanelEl=document.createElement('pm-panel')
 ;newPmPanelEl.id='privmsg:'+pmNick.toLowerCase();newPmPanelEl.privmsgName=pmNick.toLowerCase();newPmPanelEl.privmsgCsName=pmNick;newPmPanelEl.setAttribute('privmsg-name',pmNick.toLowerCase())
@@ -1550,8 +1544,8 @@ newPmPanelEl.initializePlugin(parsedMessage);this.privmsgPanelCount++;this.shado
 throw new Error('Attempt to create channel that already exists')}};displayPrivateMessage=parsedMessage=>{if(!window.globals.ircState.ircConnected){return}if(!Object.hasOwn(parsedMessage,'params')){
 return}let pmName=parsedMessage.nick;if(pmName.toLowerCase()===window.globals.ircState.nickName.toLowerCase()){pmName=parsedMessage.params[0]}
 if(window.globals.webState.activePrivateMessageNicks.indexOf(pmName.toLowerCase())<0){this._createPmElement(pmName,parsedMessage)}else{
-const pmPanelElements=Array.from(document.getElementById('pmContainerId').children);pmPanelElements.forEach((el=>{if(Object.hasOwn(el,'privmsgName')){
-if(el.privmsgCsName.toLowerCase()===pmName.toLowerCase()){el.displayPmMessage(parsedMessage)}}}))}};_buildPrivateMessageText=()=>{
+const pmPanelElements=Array.from(document.getElementById('pmContainerId').children);pmPanelElements.forEach(el=>{if(Object.hasOwn(el,'privmsgName')){
+if(el.privmsgCsName.toLowerCase()===pmName.toLowerCase()){el.displayPmMessage(parsedMessage)}}})}};_buildPrivateMessageText=()=>{
 const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId');const pmNickNameInputEl=this.shadowRoot.getElementById('pmNickNameInputId')
 ;const displayUtilsEl=document.getElementById('displayUtils');const ircControlsPanelEl=document.getElementById('ircControlsPanel');const errorPanelEl=document.getElementById('errorPanel')
 ;const localCommandParserEl=document.getElementById('localCommandParser');if(panelMessageInputEl.value.length===0){return}const text=displayUtilsEl.stripTrailingCrLf(panelMessageInputEl.value)
@@ -1570,44 +1564,44 @@ this.shadowRoot.getElementById('openPmWithBeepCheckBoxId').checked=true;this.set
 ;this.shadowRoot.getElementById('whoisButtonId').title='Perform irc /WHOIS query on entered nickname, results in server panel'
 ;this.shadowRoot.getElementById('panelMessageInputId').title='Private message input area';this.shadowRoot.getElementById('sendButtonId').title='Send private message (PM)'
 ;this.shadowRoot.getElementById('openPmWithBeepCheckBoxId').title='If checked, open new PM panels with audio beep enabled'};timerTickHandler=()=>{
-const privmsgElements=document.getElementById('pmContainerId');const privmsgEls=Array.from(privmsgElements.children);privmsgEls.forEach((pmEl=>{pmEl.timerTickHandler()}))};initializePlugin=()=>{
-this._loadBeepEnable();this._setFixedElementTitles()};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}))
-;this.shadowRoot.getElementById('collapsePanelButtonId').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.collapsePanel()}else{
-this.showPanel()}}));this.shadowRoot.getElementById('panelMessageInputId').addEventListener('input',(event=>{const displayUtilsEl=document.getElementById('displayUtils')
+const privmsgElements=document.getElementById('pmContainerId');const privmsgEls=Array.from(privmsgElements.children);privmsgEls.forEach(pmEl=>{pmEl.timerTickHandler()})};initializePlugin=()=>{
+this._loadBeepEnable();this._setFixedElementTitles()};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()})
+;this.shadowRoot.getElementById('collapsePanelButtonId').addEventListener('click',()=>{if(this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.collapsePanel()}else{
+this.showPanel()}});this.shadowRoot.getElementById('panelMessageInputId').addEventListener('input',event=>{const displayUtilsEl=document.getElementById('displayUtils')
 ;if(event.inputType==='insertText'&&event.data===null){displayUtilsEl.stripOneCrLfFromElement(this.shadowRoot.getElementById('panelMessageInputId'));this._buildPrivateMessageText()}
-if(event.inputType==='insertLineBreak'){displayUtilsEl.stripOneCrLfFromElement(this.shadowRoot.getElementById('panelMessageInputId'));this._buildPrivateMessageText()}}))
-;this.shadowRoot.getElementById('sendButtonId').addEventListener('click',(()=>{this._buildPrivateMessageText()}))
-;this.shadowRoot.getElementById('openPmWithBeepCheckBoxId').addEventListener('click',(event=>{const now=Math.floor(Date.now()/1000)
+if(event.inputType==='insertLineBreak'){displayUtilsEl.stripOneCrLfFromElement(this.shadowRoot.getElementById('panelMessageInputId'));this._buildPrivateMessageText()}})
+;this.shadowRoot.getElementById('sendButtonId').addEventListener('click',()=>{this._buildPrivateMessageText()})
+;this.shadowRoot.getElementById('openPmWithBeepCheckBoxId').addEventListener('click',event=>{const now=Math.floor(Date.now()/1000)
 ;if(this.shadowRoot.getElementById('openPmWithBeepCheckBoxId').checked){this.setAttribute('beep-enabled','');window.localStorage.setItem('privMsgBeep',JSON.stringify({timestamp:now,beep:true}))
-;document.getElementById('beepSounds').playBeep3Sound()}else{this.removeAttribute('beep-enabled');window.localStorage.setItem('privMsgBeep',JSON.stringify({timestamp:now,beep:false}))}}))
-;this.shadowRoot.getElementById('eraseButtonId').addEventListener('click',(()=>{document.getElementById('ircControlsPanel').eraseIrcCache('PRIVMSG').then((()=>{
-if(!window.globals.webState.cacheReloadInProgress){document.dispatchEvent(new CustomEvent('update-from-cache'))}})).catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}))
-;this.shadowRoot.getElementById('whoisButtonId').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('pmNickNameInputId').value.length>0){
+;document.getElementById('beepSounds').playBeep3Sound()}else{this.removeAttribute('beep-enabled');window.localStorage.setItem('privMsgBeep',JSON.stringify({timestamp:now,beep:false}))}})
+;this.shadowRoot.getElementById('eraseButtonId').addEventListener('click',()=>{document.getElementById('ircControlsPanel').eraseIrcCache('PRIVMSG').then(()=>{
+if(!window.globals.webState.cacheReloadInProgress){document.dispatchEvent(new CustomEvent('update-from-cache'))}}).catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})})
+;this.shadowRoot.getElementById('whoisButtonId').addEventListener('click',()=>{if(this.shadowRoot.getElementById('pmNickNameInputId').value.length>0){
 if(this.shadowRoot.getElementById('pmNickNameInputId').value.split('\n').length===1){const message='WHOIS '+this.shadowRoot.getElementById('pmNickNameInputId').value
 ;document.getElementById('ircControlsPanel').sendIrcServerMessage(message);document.getElementById('ircServerPanel').showPanel();document.dispatchEvent(new CustomEvent('cancel-zoom'))}else{
-document.getElementById('errorPanel').showError('Multi-line input not allowed')}}else{document.getElementById('errorPanel').showError('Input required')}}))
-;document.addEventListener('cache-reload-done',(event=>{this._cleanLastPmPanelStates()}));document.addEventListener('cancel-beep-sounds',(()=>{
-this.shadowRoot.getElementById('openPmWithBeepCheckBoxId').checked=false;this.removeAttribute('beep-enabled')}));document.addEventListener('collapse-all-panels',(event=>{
+document.getElementById('errorPanel').showError('Multi-line input not allowed')}}else{document.getElementById('errorPanel').showError('Input required')}})
+;document.addEventListener('cache-reload-done',event=>{this._cleanLastPmPanelStates()});document.addEventListener('cancel-beep-sounds',()=>{
+this.shadowRoot.getElementById('openPmWithBeepCheckBoxId').checked=false;this.removeAttribute('beep-enabled')});document.addEventListener('collapse-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.hidePanel()}}));document.addEventListener('color-theme-changed',(event=>{
+if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.hidePanel()}});document.addEventListener('color-theme-changed',event=>{
 const panelDivEl=this.shadowRoot.getElementById('panelDivId');if(event.detail.theme==='light'){panelDivEl.classList.remove('pm-panel-theme-dark');panelDivEl.classList.add('pm-panel-theme-light')}else{
 panelDivEl.classList.remove('pm-panel-theme-light');panelDivEl.classList.add('pm-panel-theme-dark')}let newTextTheme='global-text-theme-dark';let oldTextTheme='global-text-theme-light'
 ;if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='global-text-theme-light';oldTextTheme='global-text-theme-dark'}
-const textareaEls=Array.from(this.shadowRoot.querySelectorAll('textarea'));textareaEls.forEach((el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)}))}))
-;document.addEventListener('erase-before-reload',(()=>{this.shadowRoot.getElementById('pmNickNameInputId').value='';this.shadowRoot.getElementById('pmUnreadCountIconId').textContent='0'
-;this.shadowRoot.getElementById('pmUnreadCountIconId').setAttribute('hidden','');this.privmsgPanelCount=0;this.shadowRoot.getElementById('activePmCountIconId').textContent='0'}))
-;document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('resize-custom-elements',(()=>{
+const textareaEls=Array.from(this.shadowRoot.querySelectorAll('textarea'));textareaEls.forEach(el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)})})
+;document.addEventListener('erase-before-reload',()=>{this.shadowRoot.getElementById('pmNickNameInputId').value='';this.shadowRoot.getElementById('pmUnreadCountIconId').textContent='0'
+;this.shadowRoot.getElementById('pmUnreadCountIconId').setAttribute('hidden','');this.privmsgPanelCount=0;this.shadowRoot.getElementById('activePmCountIconId').textContent='0'})
+;document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('resize-custom-elements',()=>{
 if(window.globals.webState.dynamic.testAreaColumnPxWidth){const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize
 ;const margin=window.globals.webState.dynamic.commonMarginRightPx+5+window.globals.webState.dynamic.sendButtonWidthPx
-;this.shadowRoot.getElementById('panelMessageInputId').setAttribute('cols',calcInputAreaColSize(margin))}}));document.addEventListener('irc-state-changed',(()=>{
-if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()}}}))
-;document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}}));document.addEventListener('update-privmsg-count',(event=>{
-let totalCount=0;const privmsgElements=document.getElementById('pmContainerId');const privmsgEls=Array.from(privmsgElements.children);privmsgEls.forEach((pmEl=>{totalCount+=pmEl.unreadMessageCount}))
+;this.shadowRoot.getElementById('panelMessageInputId').setAttribute('cols',calcInputAreaColSize(margin))}});document.addEventListener('irc-state-changed',()=>{
+if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()}}})
+;document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}});document.addEventListener('update-privmsg-count',event=>{
+let totalCount=0;const privmsgElements=document.getElementById('pmContainerId');const privmsgEls=Array.from(privmsgElements.children);privmsgEls.forEach(pmEl=>{totalCount+=pmEl.unreadMessageCount})
 ;this.shadowRoot.getElementById('pmUnreadCountIconId').textContent=totalCount.toString();if(totalCount>0){this.shadowRoot.getElementById('pmUnreadCountIconId').removeAttribute('hidden')}else{
-this.shadowRoot.getElementById('pmUnreadCountIconId').setAttribute('hidden','')}}))}});window.customElements.define('pm-panel',class extends HTMLElement{constructor(){super()
+this.shadowRoot.getElementById('pmUnreadCountIconId').setAttribute('hidden','')}})}});window.customElements.define('pm-panel',class extends HTMLElement{constructor(){super()
 ;const template=document.getElementById('pmPanelTemplate');const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))
 ;this.elementExistsInDom=true;this.privmsgName='';this.privmsgCsName='';this.defaultHeightInRows=10;this.unreadMessageCount=0;this.activityIconInhibitTimer=0}
 _sendPrivMessageToUser=(targetNickname,textAreaEl)=>{const displayUtilsEl=document.getElementById('displayUtils');const errorPanelEl=document.getElementById('errorPanel')
@@ -1615,8 +1609,8 @@ _sendPrivMessageToUser=(targetNickname,textAreaEl)=>{const displayUtilsEl=docume
 ;textAreaEl.setAttribute('rows','1');errorPanelEl.showError('Multi-line input is not supported.')}else if(text.length>0){if(text.charAt(0)==='/'){
 const commandAction=document.getElementById('localCommandParser').textCommandParser({inputString:text,originType:'private',originName:targetNickname});textAreaEl.value='';if(commandAction.error){
 errorPanelEl.showError(commandAction.message);return}else{if(commandAction.ircMessage&&commandAction.ircMessage.length>0){ircControlsPanelEl.sendIrcServerMessage(commandAction.ircMessage)}return}}
-if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){setTimeout((()=>{if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){
-ircControlsPanelEl.sendIrcServerMessage('AWAY')}}),1000)}const message='PRIVMSG '+targetNickname+' :'+text;ircControlsPanelEl.sendIrcServerMessage(message);textAreaEl.value=''}textAreaEl.value=''}
+if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){setTimeout(()=>{if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){
+ircControlsPanelEl.sendIrcServerMessage('AWAY')}},1000)}const message='PRIVMSG '+targetNickname+' :'+text;ircControlsPanelEl.sendIrcServerMessage(message);textAreaEl.value=''}textAreaEl.value=''}
 ;_splitMultiLinePaste=multiLineContent=>{if(typeof multiLineContent!=='string'){return[]}if(multiLineContent.length===0){return[]}const outArray=[];const inArray=multiLineContent.split('\n')
 ;if(inArray.length>0){for(let i=0;i<inArray.length;i++){let nextLine=inArray[i];if(nextLine.length>0){if(nextLine.charCodeAt(nextLine.length-1)===13){nextLine=nextLine.slice(0,nextLine.length-1)}
 if(nextLine.length>0){outArray.push(nextLine)}}}}return outArray};_handleHotKeyPressed=e=>{if(e.altKey&&!e.ctrlKey&&!e.shiftKey){if(e.code==='KeyV'){this._handleBottomCollapseButton()}}}
@@ -1649,13 +1643,12 @@ const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId');
 ;const errorPanelEl=document.getElementById('errorPanel');const multiLineArray=this._splitMultiLinePaste(panelMessageInputEl.value);if(multiLineArray.length>100){
 multiLineActionDivEl.setAttribute('hidden','');panelMessageInputEl.value='';errorPanelEl.showError('Maximum multi-line clipboard paste 100 Lines')}else{
 const lastIrcConnect=window.globals.ircState.times.ircConnect;const lastWebConnect=window.globals.webState.times.webConnect;let abortedFlag=false;const delayIntervalMs=2000;let delayMs=0
-;if(multiLineArray.length>0){panelMessageInputEl.setAttribute('rows','1');panelMessageInputEl.value=multiLineArray[0];for(let i=0;i<multiLineArray.length;i++){delayMs+=delayIntervalMs
-;setTimeout((()=>{let okToSend=false
-;if(window.globals.ircState.ircConnected&&lastIrcConnect===window.globals.ircState.times.ircConnect&&lastWebConnect===window.globals.webState.times.webConnect&&!abortedFlag){okToSend=true}
-if(okToSend){if(window.globals.webState.activePrivateMessageNicks.indexOf(this.privmsgName.toLowerCase())<0){okToSend=false}
+;if(multiLineArray.length>0){panelMessageInputEl.setAttribute('rows','1');panelMessageInputEl.value=multiLineArray[0];for(let i=0;i<multiLineArray.length;i++){delayMs+=delayIntervalMs;setTimeout(()=>{
+let okToSend=false;if(window.globals.ircState.ircConnected&&lastIrcConnect===window.globals.ircState.times.ircConnect&&lastWebConnect===window.globals.webState.times.webConnect&&!abortedFlag){
+okToSend=true}if(okToSend){if(window.globals.webState.activePrivateMessageNicks.indexOf(this.privmsgName.toLowerCase())<0){okToSend=false}
 if(!this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){okToSend=false}if(!this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){okToSend=false}}
 if(!okToSend){abortedFlag=true}else{const message='PRIVMSG '+this.privmsgCsName+' :'+multiLineArray[i];document.getElementById('ircControlsPanel').sendIrcServerMessage(message)
-;if(i!==multiLineArray.length-1){panelMessageInputEl.value=multiLineArray[i+1]}else{panelMessageInputEl.value=''}}}),delayMs)}multiLineActionDivEl.setAttribute('hidden','')}else{
+;if(i!==multiLineArray.length-1){panelMessageInputEl.value=multiLineArray[i+1]}else{panelMessageInputEl.value=''}}},delayMs)}multiLineActionDivEl.setAttribute('hidden','')}else{
 multiLineActionDivEl.setAttribute('hidden','')}}};_handlePrivMsgSendButtonElClick=()=>{const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId')
 ;this._sendPrivMessageToUser(this.privmsgCsName,panelMessageInputEl);panelMessageInputEl.focus();this._resetMessageCount()
 ;this.activityIconInhibitTimer=document.getElementById('globVars').constants('activityIconInhibitTimerValue');this.shadowRoot.getElementById('multiLineActionDivId').setAttribute('hidden','')}
@@ -1687,7 +1680,7 @@ const calcInputAreaColSize=document.getElementById('displayUtils').calcInputArea
 const panelDivEl=this.shadowRoot.getElementById('panelDivId');if(event.detail.theme==='light'){panelDivEl.classList.remove('pm-panel-theme-dark');panelDivEl.classList.add('pm-panel-theme-light')}else{
 panelDivEl.classList.remove('pm-panel-theme-light');panelDivEl.classList.add('pm-panel-theme-dark')}let newTextTheme='global-text-theme-dark';let oldTextTheme='global-text-theme-light'
 ;if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='global-text-theme-light';oldTextTheme='global-text-theme-dark'}
-const textareaEls=Array.from(this.shadowRoot.querySelectorAll('textarea'));textareaEls.forEach((el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)}))}
+const textareaEls=Array.from(this.shadowRoot.querySelectorAll('textarea'));textareaEls.forEach(el=>{el.classList.remove(oldTextTheme);el.classList.add(newTextTheme)})}
 ;_handleCollapseAllPanels=event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
 }else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}};_handleHideAllPanels=event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){
@@ -1727,9 +1720,9 @@ markerString+=' '+document.getElementById('globVars').constants('cacheReloadStri
 ;_handelCacheReloadError=event=>{let errorString='\n';let timestampString='';if('detail'in event&&'timestamp'in event.detail){
 timestampString=document.getElementById('displayUtils').unixTimestampToHMS(event.detail.timestamp)}if(timestampString){errorString+=timestampString}
 errorString+=' '+document.getElementById('globVars').constants('cacheErrorString')+'\n\n';this.shadowRoot.getElementById('panelMessageDisplayId').value=errorString};_handleEraseBeforeReload=()=>{
-this._removeSelfFromDOM()};_handleEraseAllButton=()=>{document.getElementById('ircControlsPanel').eraseIrcCache('PRIVMSG').then((()=>{if(!window.globals.webState.cacheReloadInProgress){
-document.dispatchEvent(new CustomEvent('update-from-cache'))}})).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))};_setFixedElementTitles=()=>{
+this._removeSelfFromDOM()};_handleEraseAllButton=()=>{document.getElementById('ircControlsPanel').eraseIrcCache('PRIVMSG').then(()=>{if(!window.globals.webState.cacheReloadInProgress){
+document.dispatchEvent(new CustomEvent('update-from-cache'))}}).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})};_setFixedElementTitles=()=>{
 this.shadowRoot.getElementById('messageCountIconId').title='Unread Message Count'
 ;this.shadowRoot.getElementById('panelMessageInputId').title='Private message input area. IRC commands starting with / are accepted'
 ;this.shadowRoot.getElementById('sendButtonId').title='Send primate message or IRC command to IRC server'
@@ -1775,25 +1768,25 @@ behavior:'smooth'})};_scrollToBottom=()=>{this.focus();const newVertPos=this.get
 this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible')}else{
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible')}};hidePanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible');this.shadowRoot.getElementById('panelCollapsedDivId').removeAttribute('visible')};handleHotKey=()=>{
-if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){const panelEls=Array.from(document.getElementById('channelsContainerId').children);panelEls.forEach((panelEl=>{
-panelEl.hidePanel()}));this.hidePanel()}else{const panelEls=Array.from(document.getElementById('channelsContainerId').children);panelEls.forEach((panelEl=>{panelEl.collapsePanel()}));this.showPanel()}
-};handleHotKeyNextChannel=()=>{if(!window.globals.ircState.ircConnected){return}if(!window.globals.webState.webConnected){return}if(window.globals.ircState.channels.length===0){return}
+if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){const panelEls=Array.from(document.getElementById('channelsContainerId').children);panelEls.forEach(panelEl=>{
+panelEl.hidePanel()});this.hidePanel()}else{const panelEls=Array.from(document.getElementById('channelsContainerId').children);panelEls.forEach(panelEl=>{panelEl.collapsePanel()});this.showPanel()}}
+;handleHotKeyNextChannel=()=>{if(!window.globals.ircState.ircConnected){return}if(!window.globals.webState.webConnected){return}if(window.globals.ircState.channels.length===0){return}
 this.hotKeyCycleIndex+=1;if(this.hotKeyCycleIndex>=window.globals.ircState.channels.length){this.hotKeyCycleIndex=0}
-const channelPanelId='channel:'+window.globals.ircState.channels[this.hotKeyCycleIndex];const panelEls=Array.from(document.getElementById('channelsContainerId').children);panelEls.forEach((panelEl=>{
-if(panelEl.id.toLowerCase()===channelPanelId){panelEl.showPanel();panelEl._scrollToTop()}else{panelEl.hidePanel()}}));this.hidePanel()};handleHeaderBarActivityIconClick=()=>{
-const panelEls=Array.from(document.getElementById('channelsContainerId').children);let once=true;panelEls.forEach((panelEl=>{if(once&&panelEl.unreadMessageCount>0){once=false
-;panelEl.showAndScrollPanel()}}))};displayChannelMessage=parsedMessage=>{if(!('command'in parsedMessage)){console.log('Expected command property not found in manage-channels-panel');return}
+const channelPanelId='channel:'+window.globals.ircState.channels[this.hotKeyCycleIndex];const panelEls=Array.from(document.getElementById('channelsContainerId').children);panelEls.forEach(panelEl=>{
+if(panelEl.id.toLowerCase()===channelPanelId){panelEl.showPanel();panelEl._scrollToTop()}else{panelEl.hidePanel()}});this.hidePanel()};handleHeaderBarActivityIconClick=()=>{
+const panelEls=Array.from(document.getElementById('channelsContainerId').children);let once=true;panelEls.forEach(panelEl=>{if(once&&panelEl.unreadMessageCount>0){once=false
+;panelEl.showAndScrollPanel()}})};displayChannelMessage=parsedMessage=>{if(!('command'in parsedMessage)){console.log('Expected command property not found in manage-channels-panel');return}
 const channelElements=Array.from(document.getElementById('channelsContainerId').children);const channelNone=['NICK','QUIT']
 ;const channelFirst=['KICK','JOIN','MODE','cachedNICK','NOTICE','PART','PRIVMSG','TOPIC','cachedQUIT'];const channelSecond=['324','329','367','368'];if(channelNone.indexOf(parsedMessage.command)>=0){
-channelElements.forEach((el=>{el.displayChannelMessage(parsedMessage)}))}else if(channelFirst.indexOf(parsedMessage.command)>=0){channelElements.forEach((el=>{
-if('params'in parsedMessage&&parsedMessage.params.length>0&&'channelName'in el&&parsedMessage.params[0].toLowerCase()===el.channelName.toLowerCase()){el.displayChannelMessage(parsedMessage)}}))
-}else if(channelSecond.indexOf(parsedMessage.command)>=0){channelElements.forEach((el=>{
-if('params'in parsedMessage&&parsedMessage.params.length>1&&'channelName'in el&&parsedMessage.params[1].toLowerCase()===el.channelName.toLowerCase()){el.displayChannelMessage(parsedMessage)}}))}else{
+channelElements.forEach(el=>{el.displayChannelMessage(parsedMessage)})}else if(channelFirst.indexOf(parsedMessage.command)>=0){channelElements.forEach(el=>{
+if('params'in parsedMessage&&parsedMessage.params.length>0&&'channelName'in el&&parsedMessage.params[0].toLowerCase()===el.channelName.toLowerCase()){el.displayChannelMessage(parsedMessage)}})
+}else if(channelSecond.indexOf(parsedMessage.command)>=0){channelElements.forEach(el=>{
+if('params'in parsedMessage&&parsedMessage.params.length>1&&'channelName'in el&&parsedMessage.params[1].toLowerCase()===el.channelName.toLowerCase()){el.displayChannelMessage(parsedMessage)}})}else{
 console.log('Error, manage-channels-panel can not route unmatched message\n',JSON.stringify(parsedMessage,null,2))}};displayChannelNoticeMessage=parsedMessage=>{if(parsedMessage.command!=='NOTICE'){
 return}const ctcpDelim=1;if(parsedMessage.params.length===2&&parsedMessage.params[1].charCodeAt(0)===ctcpDelim||parsedMessage.params.length===3&&parsedMessage.params[2].charCodeAt(0)===ctcpDelim){
 return}if(parsedMessage.params[0]!==window.globals.ircState.nickName&&window.globals.ircState.channels.indexOf(parsedMessage.params[0].toLowerCase())>=0){
-const channelElements=Array.from(document.getElementById('channelsContainerId').children);channelElements.forEach((el=>{
-if('params'in parsedMessage&&'channelName'in el&&parsedMessage.params[0].toLowerCase()===el.channelName.toLowerCase()){el.displayChannelMessage(parsedMessage)}}))}};_joinNewChannel=()=>{
+const channelElements=Array.from(document.getElementById('channelsContainerId').children);channelElements.forEach(el=>{
+if('params'in parsedMessage&&'channelName'in el&&parsedMessage.params[0].toLowerCase()===el.channelName.toLowerCase()){el.displayChannelMessage(parsedMessage)}})}};_joinNewChannel=()=>{
 const newChannel=this.shadowRoot.getElementById('newChannelNameInputId').value;this.shadowRoot.getElementById('newChannelNameInputId').value=''
 ;if(newChannel.length>1&&document.getElementById('globVars').constants('channelPrefixChars').indexOf(newChannel.charAt(0))>=0){const message='JOIN '+newChannel
 ;document.getElementById('ircControlsPanel').sendIrcServerMessage(message);this.ircChannelsPendingJoin.push(newChannel.toLowerCase())}else{
@@ -1831,41 +1824,39 @@ this._updateVisibility()};_setFixedElementTitles=()=>{this.shadowRoot.getElement
 ;this.shadowRoot.getElementById('autoOpenOnJoinCheckBoxId').title='Enable auto-open of hidden channel panel when new nickname enters'
 ;this.shadowRoot.getElementById('autoOpenOnModeCheckBoxId').title='Enable auto-open of hidden channel panel for channel mode changes'
 ;this.shadowRoot.getElementById('autoOpenOnMessageCheckBoxId').title='Enable auto-open of hidden channel panel for channel messages'};timerTickHandler=()=>{
-const channelsElements=document.getElementById('channelsContainerId');const channelEls=Array.from(channelsElements.children);channelEls.forEach((chanEl=>{chanEl.timerTickHandler()}))}
+const channelsElements=document.getElementById('channelsContainerId');const channelEls=Array.from(channelsElements.children);channelEls.forEach(chanEl=>{chanEl.timerTickHandler()})}
 ;initializePlugin=()=>{this._loadBeepEnableFromLocalStorage();this._loadAutoOpenFromLocalStorage();this._setFixedElementTitles()};connectedCallback(){
-this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}));this.shadowRoot.getElementById('collapsePanelButtonId').addEventListener('click',(()=>{
-if(this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.collapsePanel()}else{this.showPanel()}}))
-;this.shadowRoot.getElementById('newChannelButtonId').addEventListener('click',(()=>{this._joinNewChannel()}))
-;this.shadowRoot.getElementById('newChannelNameInputId').addEventListener('input',(event=>{if(event.inputType==='insertText'&&event.data===null||event.inputType==='insertLineBreak'){
-this._joinNewChannel()}}));this.shadowRoot.getElementById('beep1CheckBoxId').addEventListener('click',(()=>{if(this.hasAttribute('beep1-enabled')){this.removeAttribute('beep1-enabled')}else{
-this.setAttribute('beep1-enabled','');document.getElementById('beepSounds').playBeep1Sound()}this._saveBeepEnableToLocalStorage();this._updateVisibility()}))
-;this.shadowRoot.getElementById('beep2CheckBoxId').addEventListener('click',(()=>{if(this.hasAttribute('beep2-enabled')){this.removeAttribute('beep2-enabled')}else{
-this.setAttribute('beep2-enabled','');document.getElementById('beepSounds').playBeep2Sound()}this._saveBeepEnableToLocalStorage();this._updateVisibility()}))
-;this.shadowRoot.getElementById('beep3CheckBoxId').addEventListener('click',(()=>{if(this.hasAttribute('beep3-enabled')){this.removeAttribute('beep3-enabled')}else{
-this.setAttribute('beep3-enabled','');document.getElementById('beepSounds').playBeep3Sound()}this._saveBeepEnableToLocalStorage();this._updateVisibility()}))
-;this.shadowRoot.getElementById('autoOpenOnMessageCheckBoxId').addEventListener('click',(()=>{if(this.hasAttribute('disable-open-on-message')){this.removeAttribute('disable-open-on-message')}else{
-this.setAttribute('disable-open-on-message','')}this._saveAutoOpenToLocalStorage();this._updateVisibility()}))
-;this.shadowRoot.getElementById('autoOpenOnJoinCheckBoxId').addEventListener('click',(()=>{if(this.hasAttribute('disable-open-on-join')){this.removeAttribute('disable-open-on-join')}else{
-this.setAttribute('disable-open-on-join','')}this._saveAutoOpenToLocalStorage();this._updateVisibility()}));this.shadowRoot.getElementById('autoOpenOnModeCheckBoxId').addEventListener('click',(()=>{
-if(this.hasAttribute('disable-open-on-mode')){this.removeAttribute('disable-open-on-mode')}else{this.setAttribute('disable-open-on-mode','')}this._saveAutoOpenToLocalStorage();this._updateVisibility()
-}));document.addEventListener('cancel-beep-sounds',(()=>{this.removeAttribute('beep1-enabled');this.removeAttribute('beep2-enabled');this.removeAttribute('beep3-enabled')}))
-;document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{
-const panelDivEl=this.shadowRoot.getElementById('panelDivId');const activeChannelCountIconEl=this.shadowRoot.getElementById('activeChannelCountIconId')
-;const channelUnreadCountIconEl=this.shadowRoot.getElementById('channelUnreadCountIconId');const newChannelNameInputEl=this.shadowRoot.getElementById('newChannelNameInputId')
-;if(event.detail.theme==='light'){panelDivEl.classList.remove('channel-panel-theme-dark');panelDivEl.classList.add('channel-panel-theme-light')
-;activeChannelCountIconEl.classList.remove('global-border-theme-dark');activeChannelCountIconEl.classList.add('global-border-theme-light')
+this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()});this.shadowRoot.getElementById('collapsePanelButtonId').addEventListener('click',()=>{
+if(this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){this.collapsePanel()}else{this.showPanel()}})
+;this.shadowRoot.getElementById('newChannelButtonId').addEventListener('click',()=>{this._joinNewChannel()});this.shadowRoot.getElementById('newChannelNameInputId').addEventListener('input',event=>{
+if(event.inputType==='insertText'&&event.data===null||event.inputType==='insertLineBreak'){this._joinNewChannel()}});this.shadowRoot.getElementById('beep1CheckBoxId').addEventListener('click',()=>{
+if(this.hasAttribute('beep1-enabled')){this.removeAttribute('beep1-enabled')}else{this.setAttribute('beep1-enabled','');document.getElementById('beepSounds').playBeep1Sound()}
+this._saveBeepEnableToLocalStorage();this._updateVisibility()});this.shadowRoot.getElementById('beep2CheckBoxId').addEventListener('click',()=>{if(this.hasAttribute('beep2-enabled')){
+this.removeAttribute('beep2-enabled')}else{this.setAttribute('beep2-enabled','');document.getElementById('beepSounds').playBeep2Sound()}this._saveBeepEnableToLocalStorage();this._updateVisibility()})
+;this.shadowRoot.getElementById('beep3CheckBoxId').addEventListener('click',()=>{if(this.hasAttribute('beep3-enabled')){this.removeAttribute('beep3-enabled')}else{this.setAttribute('beep3-enabled','')
+;document.getElementById('beepSounds').playBeep3Sound()}this._saveBeepEnableToLocalStorage();this._updateVisibility()})
+;this.shadowRoot.getElementById('autoOpenOnMessageCheckBoxId').addEventListener('click',()=>{if(this.hasAttribute('disable-open-on-message')){this.removeAttribute('disable-open-on-message')}else{
+this.setAttribute('disable-open-on-message','')}this._saveAutoOpenToLocalStorage();this._updateVisibility()});this.shadowRoot.getElementById('autoOpenOnJoinCheckBoxId').addEventListener('click',()=>{
+if(this.hasAttribute('disable-open-on-join')){this.removeAttribute('disable-open-on-join')}else{this.setAttribute('disable-open-on-join','')}this._saveAutoOpenToLocalStorage();this._updateVisibility()
+});this.shadowRoot.getElementById('autoOpenOnModeCheckBoxId').addEventListener('click',()=>{if(this.hasAttribute('disable-open-on-mode')){this.removeAttribute('disable-open-on-mode')}else{
+this.setAttribute('disable-open-on-mode','')}this._saveAutoOpenToLocalStorage();this._updateVisibility()});document.addEventListener('cancel-beep-sounds',()=>{this.removeAttribute('beep1-enabled')
+;this.removeAttribute('beep2-enabled');this.removeAttribute('beep3-enabled')});document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){
+if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){
+this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{const panelDivEl=this.shadowRoot.getElementById('panelDivId')
+;const activeChannelCountIconEl=this.shadowRoot.getElementById('activeChannelCountIconId');const channelUnreadCountIconEl=this.shadowRoot.getElementById('channelUnreadCountIconId')
+;const newChannelNameInputEl=this.shadowRoot.getElementById('newChannelNameInputId');if(event.detail.theme==='light'){panelDivEl.classList.remove('channel-panel-theme-dark')
+;panelDivEl.classList.add('channel-panel-theme-light');activeChannelCountIconEl.classList.remove('global-border-theme-dark');activeChannelCountIconEl.classList.add('global-border-theme-light')
 ;channelUnreadCountIconEl.classList.remove('global-border-theme-dark');channelUnreadCountIconEl.classList.add('global-border-theme-light')
 ;newChannelNameInputEl.classList.remove('global-text-theme-dark');newChannelNameInputEl.classList.add('global-text-theme-light')}else{panelDivEl.classList.remove('channel-panel-theme-light')
 ;panelDivEl.classList.add('channel-panel-theme-dark');activeChannelCountIconEl.classList.remove('global-border-theme-light');activeChannelCountIconEl.classList.add('global-border-theme-dark')
 ;channelUnreadCountIconEl.classList.remove('global-border-theme-light');channelUnreadCountIconEl.classList.add('global-border-theme-dark')
-;newChannelNameInputEl.classList.remove('global-text-theme-light');newChannelNameInputEl.classList.add('global-text-theme-dark')}}));document.addEventListener('erase-before-reload',(()=>{
+;newChannelNameInputEl.classList.remove('global-text-theme-light');newChannelNameInputEl.classList.add('global-text-theme-dark')}});document.addEventListener('erase-before-reload',()=>{
 this.shadowRoot.getElementById('newChannelNameInputId').value='';this.shadowRoot.getElementById('channelUnreadCountIconId').textContent='0'
-;this.shadowRoot.getElementById('channelUnreadCountIconId').setAttribute('hidden','')}));document.addEventListener('hide-all-panels',(event=>{if(event.detail&&event.detail.except){
+;this.shadowRoot.getElementById('channelUnreadCountIconId').setAttribute('hidden','')});document.addEventListener('hide-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}
-}else{this.hidePanel()}}));document.addEventListener('irc-state-changed',(()=>{if(window.globals.ircState.ircConnected){if(this.ircFirstConnect){this.ircFirstConnect=false
-;if(window.globals.ircState.channels.length===0){if(this.ircReconnectActivatedFlag){this.ircReconnectActivatedFlag=false;setTimeout((()=>{}),5000)}else{this.showPanel();setTimeout((()=>{
-this._scrollToTop()}),750)}}}
+}else{this.hidePanel()}});document.addEventListener('irc-state-changed',()=>{if(window.globals.ircState.ircConnected){if(this.ircFirstConnect){this.ircFirstConnect=false
+;if(window.globals.ircState.channels.length===0){if(this.ircReconnectActivatedFlag){this.ircReconnectActivatedFlag=false;setTimeout(()=>{},5000)}else{this.showPanel();setTimeout(()=>{
+this._scrollToTop()},750)}}}
 if(window.globals.ircState.ircAutoReconnect&&window.globals.ircState.ircConnectOn&&window.globals.ircState.ircConnected&&!window.globals.ircState.ircConnecting&&window.globals.ircState.channels.length>0){
 this.ircReconnectActivatedFlag=true}}else{this.ircFirstConnect=true}if(!window.globals.ircState.ircAutoReconnect||!window.globals.ircState.ircConnectOn){this.ircReconnectActivatedFlag=false}
 if(window.globals.ircState.ircConnected!==this.ircConnectedLast){this.ircConnectedLast=window.globals.ircState.ircConnected;if(!window.globals.ircState.ircConnected){this.hidePanel()
@@ -1883,14 +1874,14 @@ const channelIndex=window.globals.ircState.channels.indexOf(window.globals.ircSt
 const joinButtonEl=document.createElement('button');joinButtonEl.textContent=window.globals.ircState.channelList[i];joinButtonEl.setAttribute('title','/JOIN this preset IRC Channel')
 ;joinButtonEl.classList.add('mr7');joinButtonEl.id='joinButton'+i.toString();channelJoinButtonContainerEl.appendChild(joinButtonEl)
 ;joinButtonEl.addEventListener('click',this._handleChannelButtonClick)}}}else{const noPresetsWarningDivEl=document.createElement('div')
-;noPresetsWarningDivEl.textContent='(No IRC channel presets defined)';channelJoinButtonContainerEl.appendChild(noPresetsWarningDivEl)}}}));document.addEventListener('show-all-panels',(event=>{
+;noPresetsWarningDivEl.textContent='(No IRC channel presets defined)';channelJoinButtonContainerEl.appendChild(noPresetsWarningDivEl)}}});document.addEventListener('show-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}}));document.addEventListener('update-channel-count',(event=>{let totalCount=0
-;const channelsElements=document.getElementById('channelsContainerId');const channelEls=Array.from(channelsElements.children);channelEls.forEach((chanEl=>{totalCount+=chanEl.unreadMessageCount}))
+if(event.detail.except.indexOf(this.id)<0){this.showPanel()}}}else{this.showPanel()}});document.addEventListener('update-channel-count',event=>{let totalCount=0
+;const channelsElements=document.getElementById('channelsContainerId');const channelEls=Array.from(channelsElements.children);channelEls.forEach(chanEl=>{totalCount+=chanEl.unreadMessageCount})
 ;this.shadowRoot.getElementById('channelUnreadCountIconId').textContent=totalCount.toString();if(totalCount>0){this.shadowRoot.getElementById('channelUnreadCountIconId').removeAttribute('hidden')
-}else{this.shadowRoot.getElementById('channelUnreadCountIconId').setAttribute('hidden','')}}));document.addEventListener('web-connect-changed',(()=>{
+}else{this.shadowRoot.getElementById('channelUnreadCountIconId').setAttribute('hidden','')}});document.addEventListener('web-connect-changed',()=>{
 if(window.globals.webState.webConnected!==this.webConnectedLast){this.webConnectedLast=window.globals.webState.webConnected;if(!window.globals.webState.webConnected){this.ircFirstConnect=true
-;this.ircChannelsPendingJoin=[]}}}))}});window.customElements.define('channel-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('channelPanelTemplate')
+;this.ircChannelsPendingJoin=[]}}})}});window.customElements.define('channel-panel',class extends HTMLElement{constructor(){super();const template=document.getElementById('channelPanelTemplate')
 ;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.elementExistsInDom=true;this.channelName='';this.channelCsName=''
 ;this.maxNickLength=0;this.activityIconInhibitTimer=0;this.channelIndex=null;this.initIrcStateIndex=null;this.unreadMessageCount=0;this.lastAutoCompleteMatch='';this.webConnectedLast=true
 ;this.webSocketFirstConnect=false;this.inhibitDynamicResize=false;this.mobileBreakpointPx=600;this.textareaHeightInRows='15';this.verticalZoomMarginPixels=137;this.channelNamesCharWidth=20}
@@ -1899,8 +1890,8 @@ _sendTextToChannel=(channelIndex,textAreaEl)=>{const displayUtilsEl=document.get
 ;textAreaEl.setAttribute('rows','1');errorPanelEl.showError('Multi-line input is not supported.')}else if(text.length>0){if(text.charAt(0)==='/'){
 const commandAction=document.getElementById('localCommandParser').textCommandParser({inputString:text,originType:'channel',originName:window.globals.ircState.channelStates[channelIndex].name})
 ;textAreaEl.value='';if(commandAction.error){errorPanelEl.showError(commandAction.message);return}else{if(commandAction.ircMessage&&commandAction.ircMessage.length>0){
-ircControlsPanelEl.sendIrcServerMessage(commandAction.ircMessage)}return}}if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){setTimeout((()=>{
-if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){ircControlsPanelEl.sendIrcServerMessage('AWAY')}}),1000)}
+ircControlsPanelEl.sendIrcServerMessage(commandAction.ircMessage)}return}}if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){setTimeout(()=>{
+if(window.globals.ircState.ircConnected&&window.globals.ircState.ircIsAway){ircControlsPanelEl.sendIrcServerMessage('AWAY')}},1000)}
 const message='PRIVMSG '+window.globals.ircState.channelStates[channelIndex].name+' :'+text;ircControlsPanelEl.sendIrcServerMessage(message);textAreaEl.value=''}textAreaEl.value=''}
 ;_splitMultiLinePaste=multiLineContent=>{if(typeof multiLineContent!=='string'){return[]}if(multiLineContent.length===0){return[]}const outArray=[];const inArray=multiLineContent.split('\n')
 ;if(inArray.length>0){for(let i=0;i<inArray.length;i++){let nextLine=inArray[i];if(nextLine.length>0){if(nextLine.charCodeAt(nextLine.length-1)===13){nextLine=nextLine.slice(0,nextLine.length-1)}
@@ -1959,8 +1950,8 @@ this.shadowRoot.getElementById('panelNickListId').setAttribute('rows',this.texta
 ;document.getElementById('ircControlsPanel').sendIrcServerMessage(message)};_handleChannelPartButtonElClick=()=>{
 const message='PART '+this.channelName+' :'+window.globals.ircState.progName+' '+window.globals.ircState.progVersion;document.getElementById('ircControlsPanel').sendIrcServerMessage(message)}
 ;_handleChannelPruneButtonElClick=()=>{const index=window.globals.ircState.channels.indexOf(this.channelName.toLowerCase());if(index>=0){if(!window.globals.ircState.channelStates[index].joined){
-document.getElementById('ircControlsPanel').pruneIrcChannel(this.channelName).catch((err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}}};_handleRefreshButton=()=>{if(!window.globals.webState.cacheReloadInProgress){
+document.getElementById('ircControlsPanel').pruneIrcChannel(this.channelName).catch(err=>{console.log(err);let message=err.message||err.toString()||'Error occurred calling /irc/connect'
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})}}};_handleRefreshButton=()=>{if(!window.globals.webState.cacheReloadInProgress){
 document.dispatchEvent(new CustomEvent('update-from-cache'))}};_handleChannelInputAreaElPaste=event=>{if(this._splitMultiLinePaste(event.clipboardData.getData('text')).length>1){
 this._handleCancelZoomEvent();this.shadowRoot.getElementById('multiLineSendSpanId').textContent='Clipboard ('+this._splitMultiLinePaste(event.clipboardData.getData('text')).length+' lines)'
 ;this.shadowRoot.getElementById('multiLineActionDivId').removeAttribute('hidden');this.shadowRoot.getElementById('panelMessageInputId').setAttribute('rows','3')}};_handleMultiLineSendButtonClick=()=>{
@@ -1968,13 +1959,12 @@ const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId');
 ;const errorPanelEl=document.getElementById('errorPanel');const multiLineArray=this._splitMultiLinePaste(panelMessageInputEl.value);if(multiLineArray.length>100){
 multiLineActionDivEl.setAttribute('hidden','');panelMessageInputEl.value='';errorPanelEl.showError('Maximum multi-line clipboard paste 100 Lines')}else{
 const lastIrcConnect=window.globals.ircState.times.ircConnect;const lastWebConnect=window.globals.webState.times.webConnect;let abortedFlag=false;const delayIntervalMs=2000;let delayMs=0
-;if(multiLineArray.length>0){panelMessageInputEl.setAttribute('rows','1');panelMessageInputEl.value=multiLineArray[0];for(let i=0;i<multiLineArray.length;i++){delayMs+=delayIntervalMs
-;setTimeout((()=>{let okToSend=false
-;if(window.globals.ircState.ircConnected&&lastIrcConnect===window.globals.ircState.times.ircConnect&&lastWebConnect===window.globals.webState.times.webConnect&&!abortedFlag){okToSend=true}
-if(okToSend){const index=window.globals.ircState.channels.indexOf(this.channelName.toLowerCase());if(index>=0){if(!window.globals.ircState.channelStates[index].joined){okToSend=false}}
+;if(multiLineArray.length>0){panelMessageInputEl.setAttribute('rows','1');panelMessageInputEl.value=multiLineArray[0];for(let i=0;i<multiLineArray.length;i++){delayMs+=delayIntervalMs;setTimeout(()=>{
+let okToSend=false;if(window.globals.ircState.ircConnected&&lastIrcConnect===window.globals.ircState.times.ircConnect&&lastWebConnect===window.globals.webState.times.webConnect&&!abortedFlag){
+okToSend=true}if(okToSend){const index=window.globals.ircState.channels.indexOf(this.channelName.toLowerCase());if(index>=0){if(!window.globals.ircState.channelStates[index].joined){okToSend=false}}
 if(!this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){okToSend=false}if(!this.shadowRoot.getElementById('panelCollapsedDivId').hasAttribute('visible')){okToSend=false}}
 if(!okToSend){abortedFlag=true}else{const message='PRIVMSG '+window.globals.ircState.channelStates[this.channelIndex].name+' :'+multiLineArray[i]
-;document.getElementById('ircControlsPanel').sendIrcServerMessage(message);if(i!==multiLineArray.length-1){panelMessageInputEl.value=multiLineArray[i+1]}else{panelMessageInputEl.value=''}}}),delayMs)}
+;document.getElementById('ircControlsPanel').sendIrcServerMessage(message);if(i!==multiLineArray.length-1){panelMessageInputEl.value=multiLineArray[i+1]}else{panelMessageInputEl.value=''}}},delayMs)}
 multiLineActionDivEl.setAttribute('hidden','')}else{multiLineActionDivEl.setAttribute('hidden','')}}};_handleChannelSendButtonElClick=()=>{
 const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId');this._sendTextToChannel(this.channelIndex,panelMessageInputEl);panelMessageInputEl.focus();this._resetMessageCount()
 ;this.activityIconInhibitTimer=document.getElementById('globVars').constants('activityIconInhibitTimerValue');this.shadowRoot.getElementById('multiLineActionDivId').setAttribute('hidden','')}
@@ -2206,8 +2196,8 @@ panelDivEl.classList.remove('channel-panel-theme-dark');panelDivEl.classList.add
 panelDivEl.classList.remove('channel-panel-theme-light');panelDivEl.classList.add('channel-panel-theme-dark');nickCountIconEl.classList.remove('global-border-theme-light')
 ;nickCountIconEl.classList.add('global-border-theme-dark');messageCountIconIdEl.classList.remove('global-border-theme-light');messageCountIconIdEl.classList.add('global-border-theme-dark')}
 let newTextTheme='global-text-theme-dark';let oldTextTheme='global-text-theme-light';if(document.querySelector('body').getAttribute('theme')==='light'){newTextTheme='global-text-theme-light'
-;oldTextTheme='global-text-theme-dark'}const textareaEls=Array.from(this.shadowRoot.querySelectorAll('textarea'));textareaEls.forEach((el=>{el.classList.remove(oldTextTheme)
-;el.classList.add(newTextTheme)}))};_removeSelfFromDOM=()=>{if(!this.elementExistsInDom){throw new Error('Error, Request to remove self from DOM after already removed.')}this.elementExistsInDom=false
+;oldTextTheme='global-text-theme-dark'}const textareaEls=Array.from(this.shadowRoot.querySelectorAll('textarea'));textareaEls.forEach(el=>{el.classList.remove(oldTextTheme)
+;el.classList.add(newTextTheme)})};_removeSelfFromDOM=()=>{if(!this.elementExistsInDom){throw new Error('Error, Request to remove self from DOM after already removed.')}this.elementExistsInDom=false
 ;const webStateChannelIndex=window.globals.webState.channels.indexOf(this.channelName.toLowerCase());if(webStateChannelIndex>=0){window.globals.webState.channels.splice(webStateChannelIndex,1)
 ;window.globals.webState.channelStates.splice(webStateChannelIndex,1)}this.shadowRoot.getElementById('autocompleteCheckboxId').removeEventListener('click',this._handleAutoCompleteCheckboxClick)
 ;this.shadowRoot.getElementById('beep1CheckBoxId').removeEventListener('click',this._handleChannelBeep1CBInputElClick)
@@ -2340,65 +2330,63 @@ this.shadowRoot.getElementById('debugResponseSectionId').removeAttribute('hidden
 this.shadowRoot.getElementById('debugResponseSectionId').setAttribute('hidden','');this.shadowRoot.getElementById('debugResponsePreId').textContent=''};_test1ButtonHandler=()=>{
 console.log('Test1 button pressed.');this.appendDebugResult('Memory Usage\nNodeJs garbage collect response\n');const fetchController=new AbortController;const fetchOptions={method:'GET',
 redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/test1'
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),5000);fetch(fetchURL,fetchOptions).then((response=>{if(response.ok){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{this.appendDebugResult(JSON.stringify(responseJson,null,2));console.log(JSON.stringify(responseJson,null,2));if(fetchTimerId){clearTimeout(fetchTimerId)}
-if(responseJson.error){throw new Error(responseJson.error)}})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}
-let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
-message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}console.error(message)
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))};_test2ButtonHandler=()=>{console.log('Test1 button pressed.');const fetchController=new AbortController
-;const fetchOptions={method:'GET',redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/test2'
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),5000);fetch(fetchURL,fetchOptions).then((response=>{if(response.ok){return response.json()}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).then((responseJson=>{console.log(JSON.stringify(responseJson,null,2));if(fetchTimerId){clearTimeout(fetchTimerId)}if(responseJson.error){throw new Error(responseJson.error)}})).catch((err=>{
-if(fetchTimerId){clearTimeout(fetchTimerId)}let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
-message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}console.error(message)
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))};_test3ButtonHandler=()=>{this.clearDebugResult();console.log('Test3 button pressed.')
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),5000);fetch(fetchURL,fetchOptions).then(response=>{if(response.ok){return response.json()}else{return response.text().then(remoteErrorText=>{
+const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{
+this.appendDebugResult(JSON.stringify(responseJson,null,2));console.log(JSON.stringify(responseJson,null,2));if(fetchTimerId){clearTimeout(fetchTimerId)}if(responseJson.error){
+throw new Error(responseJson.error)}}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error')
+;if(err.status){message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}
+console.error(message);message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})};_test2ButtonHandler=()=>{console.log('Test1 button pressed.')
+;const fetchController=new AbortController;const fetchOptions={method:'GET',redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}}
+;const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/test2';const fetchTimerId=setTimeout(()=>fetchController.abort(),5000);fetch(fetchURL,fetchOptions).then(response=>{
+if(response.ok){return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText
+;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseJson=>{console.log(JSON.stringify(responseJson,null,2));if(fetchTimerId){clearTimeout(fetchTimerId)}if(responseJson.error){
+throw new Error(responseJson.error)}}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error')
+;if(err.status){message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}
+console.error(message);message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})};_test3ButtonHandler=()=>{this.clearDebugResult();console.log('Test3 button pressed.')
 ;this.appendDebugResult('Websocket Ping\n');console.log('Echo request GET /irc/test3');window.globals.startTimeMsTest3=Date.now();const fetchController=new AbortController;const fetchOptions={
 method:'GET',redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/test3'
-;const fetchTimerId=setTimeout((()=>fetchController.abort()),5000);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===201){const pong1=Date.now()-window.globals.startTimeMsTest3
+;const fetchTimerId=setTimeout(()=>fetchController.abort(),5000);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===201){const pong1=Date.now()-window.globals.startTimeMsTest3
 ;this.appendDebugResult('Fetch response:     '+pong1.toString()+' ms\n');console.log('Fetch response:  '+pong1.toString()+' ms');if(fetchTimerId){clearTimeout(fetchTimerId)}}else{
-return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err}))}
-})).catch((err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
+return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText;err.remoteErrorText=remoteErrorText;throw err})}
+}).catch(err=>{if(fetchTimerId){clearTimeout(fetchTimerId)}let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}console.error(message)
-;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))};_test4ButtonHandler=()=>{console.log('Test 3 button: expire heart beat timer');setTimeout((()=>{
-const websocketPanelEl=document.getElementById('websocketPanel');websocketPanelEl.heartbeatUpCounter=websocketPanelEl.heartbeatExpirationTimeSeconds-1}),2000)};connectedCallback(){
+;message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})};_test4ButtonHandler=()=>{console.log('Test 3 button: expire heart beat timer');setTimeout(()=>{
+const websocketPanelEl=document.getElementById('websocketPanel');websocketPanelEl.heartbeatUpCounter=websocketPanelEl.heartbeatExpirationTimeSeconds-1},2000)};connectedCallback(){
 if(document.location.hash==='#DEBUG'){this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');console.log('Debug: Detected URL hash=#DEBUG. Opened Debug panel at page load.')
-}this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}))
-;this.shadowRoot.getElementById('forceDisconnectButtonId').addEventListener('click',(()=>{document.getElementById('ircControlsPanel').forceDisconnectHandler().catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}))
-;this.shadowRoot.getElementById('eraseCacheButtonId').addEventListener('click',(()=>{document.getElementById('ircControlsPanel').eraseIrcCache('CACHE').catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}))
-;this.shadowRoot.getElementById('serverTerminateButtonId').addEventListener('click',(()=>{document.getElementById('ircControlsPanel').webServerTerminate().catch((err=>{console.log(err)
-;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)}))}))
-;document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('hide-all-panels',(event=>{
+}this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')})
+;this.shadowRoot.getElementById('forceDisconnectButtonId').addEventListener('click',()=>{document.getElementById('ircControlsPanel').forceDisconnectHandler().catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})})
+;this.shadowRoot.getElementById('eraseCacheButtonId').addEventListener('click',()=>{document.getElementById('ircControlsPanel').eraseIrcCache('CACHE').catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})})
+;this.shadowRoot.getElementById('serverTerminateButtonId').addEventListener('click',()=>{document.getElementById('ircControlsPanel').webServerTerminate().catch(err=>{console.log(err)
+;let message=err.message||err.toString()||'Error occurred calling /irc/connect';message=message.split('\n')[0];document.getElementById('errorPanel').showError(message)})})
+;document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('hide-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){
+if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}))
-;this.shadowRoot.getElementById('button_1_1').addEventListener('click',(()=>{this._test2ButtonHandler()}));this.shadowRoot.getElementById('button_1_2').addEventListener('click',(()=>{
-this._test4ButtonHandler()}));this.shadowRoot.getElementById('button_1_3').addEventListener('click',(()=>{this._test1ButtonHandler()}))
-;this.shadowRoot.getElementById('button_1_4').addEventListener('click',(()=>{this._test3ButtonHandler()}));this.shadowRoot.getElementById('button_2_1').addEventListener('click',(()=>{
-document.dispatchEvent(new CustomEvent('show-all-panels',{detail:{except:[],debug:true}}))}));this.shadowRoot.getElementById('button_2_2').addEventListener('click',(()=>{
+if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}})
+;this.shadowRoot.getElementById('button_1_1').addEventListener('click',()=>{this._test2ButtonHandler()});this.shadowRoot.getElementById('button_1_2').addEventListener('click',()=>{
+this._test4ButtonHandler()});this.shadowRoot.getElementById('button_1_3').addEventListener('click',()=>{this._test1ButtonHandler()})
+;this.shadowRoot.getElementById('button_1_4').addEventListener('click',()=>{this._test3ButtonHandler()});this.shadowRoot.getElementById('button_2_1').addEventListener('click',()=>{
+document.dispatchEvent(new CustomEvent('show-all-panels',{detail:{except:[],debug:true}}))});this.shadowRoot.getElementById('button_2_2').addEventListener('click',()=>{
 document.getElementById('activitySpinner').requestActivitySpinner();document.getElementById('headerBar').setHeaderBarIcons({hideNavMenu:false,webConnect:'connected',ircConnect:'connected',wait:true,
 zoom:true,away:true,serverUnread:true,channelUnread:true,privMsgUnread:true,noticeUnread:true,wallopsUnread:true,nickRecovery:true,enableAudio:true})
-;document.getElementById('headerBar')._updateDynamicElementTitles()}));this.shadowRoot.getElementById('button_2_3').addEventListener('click',(()=>{
-document.getElementById('displayUtils').toggleColorTheme()}));this.shadowRoot.getElementById('button_2_4').addEventListener('click',(()=>{
-document.getElementById('displayUtils').manualRecalcPageWidth()}));this.shadowRoot.getElementById('button_2_5').addEventListener('click',(()=>{setTimeout((()=>{
-document.getElementById('errorPanel').showError('This is an example error message')}),100)}));this.shadowRoot.getElementById('button_3_1').addEventListener('click',(()=>{
-document.getElementById('showIrcState').showPanel()}));this.shadowRoot.getElementById('button_3_2').addEventListener('click',(()=>{document.getElementById('showWebState').showPanel()}))
-;this.shadowRoot.getElementById('button_3_3').addEventListener('click',(()=>{document.getElementById('showRaw').showPanel()}))
-;this.shadowRoot.getElementById('button_3_4').addEventListener('click',(()=>{document.getElementById('showEvents').showPanel()}))
-;this.shadowRoot.getElementById('button_4_1').addEventListener('click',(()=>{document.getElementById('ircControlsPanel').getIrcState().catch((()=>{}))}))
-;this.shadowRoot.getElementById('button_4_2').addEventListener('click',(()=>{document.dispatchEvent(new CustomEvent('update-from-cache'))}))
-;this.shadowRoot.getElementById('button_4_3').addEventListener('click',(()=>{document.dispatchEvent(new CustomEvent('irc-state-changed'))}))
-;this.shadowRoot.getElementById('button_4_4').addEventListener('click',(()=>{document.dispatchEvent(new CustomEvent('web-connect-changed'))}))
-;this.shadowRoot.getElementById('button_5_1').addEventListener('click',(()=>{document.getElementById('beepSounds').testPlayBeepSound1()}))
-;this.shadowRoot.getElementById('button_5_2').addEventListener('click',(()=>{document.getElementById('beepSounds').testPlayBeepSound2()}))
-;this.shadowRoot.getElementById('button_5_3').addEventListener('click',(()=>{document.getElementById('beepSounds').testPlayBeepSound3()}))
-;this.shadowRoot.getElementById('button_6_1').addEventListener('click',(()=>{console.log('Adhoc Function is not defined (debug-panel)');this.clearDebugResult()
-;this.appendDebugResult('Adhoc function not defined\n')}))}});window.customElements.define('show-raw',class extends HTMLElement{constructor(){super()
+;document.getElementById('headerBar')._updateDynamicElementTitles()});this.shadowRoot.getElementById('button_2_3').addEventListener('click',()=>{
+document.getElementById('displayUtils').toggleColorTheme()});this.shadowRoot.getElementById('button_2_4').addEventListener('click',()=>{document.getElementById('displayUtils').manualRecalcPageWidth()
+});this.shadowRoot.getElementById('button_2_5').addEventListener('click',()=>{setTimeout(()=>{document.getElementById('errorPanel').showError('This is an example error message')},100)})
+;this.shadowRoot.getElementById('button_3_1').addEventListener('click',()=>{document.getElementById('showIrcState').showPanel()})
+;this.shadowRoot.getElementById('button_3_2').addEventListener('click',()=>{document.getElementById('showWebState').showPanel()})
+;this.shadowRoot.getElementById('button_3_3').addEventListener('click',()=>{document.getElementById('showRaw').showPanel()});this.shadowRoot.getElementById('button_3_4').addEventListener('click',()=>{
+document.getElementById('showEvents').showPanel()});this.shadowRoot.getElementById('button_4_1').addEventListener('click',()=>{document.getElementById('ircControlsPanel').getIrcState().catch(()=>{})})
+;this.shadowRoot.getElementById('button_4_2').addEventListener('click',()=>{document.dispatchEvent(new CustomEvent('update-from-cache'))})
+;this.shadowRoot.getElementById('button_4_3').addEventListener('click',()=>{document.dispatchEvent(new CustomEvent('irc-state-changed'))})
+;this.shadowRoot.getElementById('button_4_4').addEventListener('click',()=>{document.dispatchEvent(new CustomEvent('web-connect-changed'))})
+;this.shadowRoot.getElementById('button_5_1').addEventListener('click',()=>{document.getElementById('beepSounds').testPlayBeepSound1()})
+;this.shadowRoot.getElementById('button_5_2').addEventListener('click',()=>{document.getElementById('beepSounds').testPlayBeepSound2()})
+;this.shadowRoot.getElementById('button_5_3').addEventListener('click',()=>{document.getElementById('beepSounds').testPlayBeepSound3()})
+;this.shadowRoot.getElementById('button_6_1').addEventListener('click',()=>{console.log('Adhoc Function is not defined (debug-panel)');this.clearDebugResult()
+;this.appendDebugResult('Adhoc function not defined\n')})}});window.customElements.define('show-raw',class extends HTMLElement{constructor(){super()
 ;const template=document.getElementById('showRawTemplate');const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}
 _startCollectingRawMessages=()=>{this.shadowRoot.getElementById('pauseButtonId').textContent='Pause';this.shadowRoot.getElementById('titleDivId').textContent='Raw Server Messages'
 ;this.shadowRoot.getElementById('panelDivId').setAttribute('collecting','');this.shadowRoot.getElementById('panelMessageDisplayId').value+='----- Active -----\n'};_pauseCollectingRawMessages=()=>{
@@ -2416,60 +2404,60 @@ if(!window.globals.webState.cacheReloadInProgress&&this.shadowRoot.getElementByI
 this.shadowRoot.getElementById('panelMessageDisplayId').value+=JSON.stringify(parsedMessage,null,2)+'\n'
 ;this.shadowRoot.getElementById('panelMessageDisplayId').scrollTop=this.shadowRoot.getElementById('panelMessageDisplayId').scrollHeight}};connectedCallback(){if(document.location.hash==='#LOG_RAW'){
 this._startCollectingRawMessages();this.showPanel();document.getElementById('debugPanel').showPanel();console.log('Debug: Detected URL hash=#LOG_RAW. Enabled raw log before page initialization.')}
-this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}));this.shadowRoot.getElementById('clearButtonId').addEventListener('click',(()=>{
-this.shadowRoot.getElementById('panelMessageDisplayId').value=''}));this.shadowRoot.getElementById('bottomCollapseButtonId').addEventListener('click',(()=>{
+this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()});this.shadowRoot.getElementById('clearButtonId').addEventListener('click',()=>{
+this.shadowRoot.getElementById('panelMessageDisplayId').value=''});this.shadowRoot.getElementById('bottomCollapseButtonId').addEventListener('click',()=>{
 const bottomCollapseDivEl=this.shadowRoot.getElementById('bottomCollapseDivId');if(bottomCollapseDivEl.hasAttribute('hidden')){bottomCollapseDivEl.removeAttribute('hidden');this._scrollToTop()}else{
-bottomCollapseDivEl.setAttribute('hidden','')}}));this.shadowRoot.getElementById('showHelpButtonId').addEventListener('click',(()=>{
+bottomCollapseDivEl.setAttribute('hidden','')}});this.shadowRoot.getElementById('showHelpButtonId').addEventListener('click',()=>{
 const bottomCollapseDivEl=this.shadowRoot.getElementById('bottomCollapseDivId');const helpPanelEl=this.shadowRoot.getElementById('helpPanelId')
 ;const helpPanel2El=this.shadowRoot.getElementById('helpPanel2Id');if(helpPanelEl.hasAttribute('hidden')){bottomCollapseDivEl.removeAttribute('hidden');helpPanelEl.removeAttribute('hidden')
-;helpPanel2El.removeAttribute('hidden');this._scrollToTop()}else{helpPanelEl.setAttribute('hidden','');helpPanel2El.setAttribute('hidden','')}}))
-;this.shadowRoot.getElementById('showHelpButton2Id').addEventListener('click',(()=>{const bottomCollapseDivEl=this.shadowRoot.getElementById('bottomCollapseDivId')
+;helpPanel2El.removeAttribute('hidden');this._scrollToTop()}else{helpPanelEl.setAttribute('hidden','');helpPanel2El.setAttribute('hidden','')}})
+;this.shadowRoot.getElementById('showHelpButton2Id').addEventListener('click',()=>{const bottomCollapseDivEl=this.shadowRoot.getElementById('bottomCollapseDivId')
 ;const helpPanelEl=this.shadowRoot.getElementById('helpPanelId');const helpPanel2El=this.shadowRoot.getElementById('helpPanel2Id');if(helpPanelEl.hasAttribute('hidden')){
 bottomCollapseDivEl.removeAttribute('hidden');helpPanelEl.removeAttribute('hidden');helpPanel2El.removeAttribute('hidden');this._scrollToTop()}else{helpPanelEl.setAttribute('hidden','')
-;helpPanel2El.setAttribute('hidden','')}}));this.shadowRoot.getElementById('pauseButtonId').addEventListener('click',(()=>{if(this.shadowRoot.getElementById('panelDivId').hasAttribute('collecting')){
-this._pauseCollectingRawMessages()}else{this._startCollectingRawMessages()}}));this.shadowRoot.getElementById('cacheButtonId').addEventListener('click',(()=>{
+;helpPanel2El.setAttribute('hidden','')}});this.shadowRoot.getElementById('pauseButtonId').addEventListener('click',()=>{if(this.shadowRoot.getElementById('panelDivId').hasAttribute('collecting')){
+this._pauseCollectingRawMessages()}else{this._startCollectingRawMessages()}});this.shadowRoot.getElementById('cacheButtonId').addEventListener('click',()=>{
 const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');this._pauseCollectingRawMessages();panelMessageDisplayEl.value=''
 ;const fetchTimeout=document.getElementById('globVars').constants('fetchTimeout');const activitySpinnerEl=document.getElementById('activitySpinner');const fetchController=new AbortController
 ;const fetchOptions={method:'GET',redirect:'error',signal:fetchController.signal,headers:{Accept:'application/json'}};const fetchURL=document.getElementById('globVars').webServerUrl+'/irc/cache'
-;activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout((()=>fetchController.abort()),fetchTimeout);fetch(fetchURL,fetchOptions).then((response=>{if(response.status===200){
-return response.json()}else{return response.text().then((remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText
-;err.remoteErrorText=remoteErrorText;throw err}))}})).then((responseArray=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(Array.isArray(responseArray)){
+;activitySpinnerEl.requestActivitySpinner();const fetchTimerId=setTimeout(()=>fetchController.abort(),fetchTimeout);fetch(fetchURL,fetchOptions).then(response=>{if(response.status===200){
+return response.json()}else{return response.text().then(remoteErrorText=>{const err=new Error('HTTP status error');err.status=response.status;err.statusText=response.statusText
+;err.remoteErrorText=remoteErrorText;throw err})}}).then(responseArray=>{if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner();if(Array.isArray(responseArray)){
 let lineCount=0;let charCount=0;if(responseArray.length>1){const index=[];for(let i=0;i<responseArray.length;i++){index.push(i)}for(let i=0;i<responseArray.length;i++){let inOrder=true
 ;for(let j=0;j<responseArray.length-1;j++){const date1=new Date(responseArray[index[j]].split(' ')[0].replace('@time=',''))
 ;const date2=new Date(responseArray[index[j+1]].split(' ')[0].replace('@time=',''));if(date1>date2){inOrder=false;const tempIndex=index[j+1];index[j+1]=index[j];index[j]=tempIndex}}if(inOrder){break}}
 for(let i=0;i<responseArray.length;i++){panelMessageDisplayEl.value+=responseArray[index[i]].toString()+'\n';lineCount++;charCount+=responseArray[index[i]].toString().length}
 const statsStr='----------------------------\n'+charCount.toString()+' characters, '+lineCount.toString()+' lines\n'+'----------------------------\n'
 ;this.shadowRoot.getElementById('panelMessageDisplayId').value+=statsStr}else if(responseArray.length===1){panelMessageDisplayEl.value=responseArray[0]}
-panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}})).catch((err=>{console.log(err);if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
+panelMessageDisplayEl.scrollTop=panelMessageDisplayEl.scrollHeight}}).catch(err=>{console.log(err);if(fetchTimerId){clearTimeout(fetchTimerId)}activitySpinnerEl.cancelActivitySpinner()
 ;let message='Fetch error, '+fetchOptions.method+' '+fetchURL+', '+(err.message||err.toString()||'Error');if(err.status){
 message='HTTP status error, '+err.status.toString()+' '+err.statusText+', '+fetchOptions.method+' '+fetchURL}if(err.remoteErrorText){message+=', '+err.remoteErrorText}message=message.split('\n')[0]
-;document.getElementById('errorPanel').showError(message)}))}));this.shadowRoot.getElementById('exampleSampleMessageButtonId').addEventListener('click',(()=>{
-this.shadowRoot.getElementById('panelMessageInputId').value='@time=2023-09-08T14:53:41.504Z ERROR :This is example RFC-2812 formatted IRC '+'error message for display in IRC Server panel'}))
-;this.shadowRoot.getElementById('parseSampleMessageButtonId').addEventListener('click',(()=>{const errorPanelEl=document.getElementById('errorPanel')
+;document.getElementById('errorPanel').showError(message)})});this.shadowRoot.getElementById('exampleSampleMessageButtonId').addEventListener('click',()=>{
+this.shadowRoot.getElementById('panelMessageInputId').value='@time=2023-09-08T14:53:41.504Z ERROR :This is example RFC-2812 formatted IRC '+'error message for display in IRC Server panel'})
+;this.shadowRoot.getElementById('parseSampleMessageButtonId').addEventListener('click',()=>{const errorPanelEl=document.getElementById('errorPanel')
 ;const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId');if(!window.globals.ircState.ircConnected){
 errorPanelEl.showError('Sample message parsing requires connection to IRC server');return}if(!panelMessageInputEl.value||panelMessageInputEl.value.length<1){
 errorPanelEl.showError('Sample IRC message was empty string');return}if(panelMessageInputEl.value.split('\n').length!==1){
 errorPanelEl.showError('Multi-line input not allowed. Omit end-of-line characters');return}if(this.shadowRoot.getElementById('panelDivId').hasAttribute('collecting')){
 this.shadowRoot.getElementById('panelMessageDisplayId').value+=panelMessageInputEl.value+'\n'
 ;this.shadowRoot.getElementById('panelMessageDisplayId').scrollTop=this.shadowRoot.getElementById('panelMessageDisplayId').scrollHeight}
-document.getElementById('remoteCommandParser').parseBufferMessage(panelMessageInputEl.value)}));this.shadowRoot.getElementById('saveSampleMessageButtonId').addEventListener('click',(()=>{
+document.getElementById('remoteCommandParser').parseBufferMessage(panelMessageInputEl.value)});this.shadowRoot.getElementById('saveSampleMessageButtonId').addEventListener('click',()=>{
 const panelMessageInputEl=this.shadowRoot.getElementById('panelMessageInputId');if(!panelMessageInputEl||panelMessageInputEl.value.length<1){window.localStorage.removeItem('savedExampleIrcMessage')
-}else{const message=panelMessageInputEl.value;window.localStorage.setItem('savedExampleIrcMessage',JSON.stringify({message:message}))}}))
-;this.shadowRoot.getElementById('loadSampleMessageButtonId').addEventListener('click',(()=>{let savedMessage=null;try{const savedObject=window.localStorage.getItem('savedExampleIrcMessage')
-;if(savedObject){savedMessage=JSON.parse(savedObject).message}}catch(error){console.log(error)}if(savedMessage){this.shadowRoot.getElementById('panelMessageInputId').value=savedMessage}}))
-;document.addEventListener('collapse-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
-}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{
+}else{const message=panelMessageInputEl.value;window.localStorage.setItem('savedExampleIrcMessage',JSON.stringify({message:message}))}})
+;this.shadowRoot.getElementById('loadSampleMessageButtonId').addEventListener('click',()=>{let savedMessage=null;try{const savedObject=window.localStorage.getItem('savedExampleIrcMessage')
+;if(savedObject){savedMessage=JSON.parse(savedObject).message}}catch(error){console.log(error)}if(savedMessage){this.shadowRoot.getElementById('panelMessageInputId').value=savedMessage}})
+;document.addEventListener('collapse-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}
+}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{
 const panelDivEl=this.shadowRoot.getElementById('panelDivId');const panelMessageDisplayEd=this.shadowRoot.getElementById('panelMessageDisplayId');if(event.detail.theme==='light'){
 panelDivEl.classList.remove('show-raw-theme-dark');panelDivEl.classList.add('show-raw-theme-light');panelMessageDisplayEd.classList.remove('global-text-theme-dark')
 ;panelMessageDisplayEd.classList.add('global-text-theme-light')}else{panelDivEl.classList.remove('show-raw-theme-light');panelDivEl.classList.add('show-raw-theme-dark')
-;panelMessageDisplayEd.classList.remove('global-text-theme-light');panelMessageDisplayEd.classList.add('global-text-theme-dark')}}));document.addEventListener('hide-all-panels',(event=>{
+;panelMessageDisplayEd.classList.remove('global-text-theme-light');panelMessageDisplayEd.classList.add('global-text-theme-dark')}});document.addEventListener('hide-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('resize-custom-elements',(()=>{
+if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('resize-custom-elements',()=>{
 if(window.globals.webState.dynamic.testAreaColumnPxWidth){const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize
 ;const mar1=window.globals.webState.dynamic.commonMarginRightPx;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))
-;this.shadowRoot.getElementById('panelMessageInputId').setAttribute('cols',calcInputAreaColSize(mar1))}}));document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){
+;this.shadowRoot.getElementById('panelMessageInputId').setAttribute('cols',calcInputAreaColSize(mar1))}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}))}})
+if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}})}})
 ;window.customElements.define('show-events',class extends HTMLElement{constructor(){super();const template=document.getElementById('showEventsTemplate');const templateContent=template.content
 ;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true));this.loggingGlobalEvents=false}_scrollToTop=()=>{this.focus()
 ;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
@@ -2477,72 +2465,72 @@ this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible',''
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};hidePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}
 ;_startLogGlobalEvents=()=>{const panelMessageDisplayEl=this.shadowRoot.getElementById('panelMessageDisplayId');if(!this.loggingGlobalEvents){this.loggingGlobalEvents=true
 ;const eventList=['cache-reload-done','cache-reload-error','cancel-beep-sounds','cancel-zoom','collapse-all-panels','color-theme-changed','debounced-update-from-cache','erase-before-reload','global-scroll-to-top','hide-all-panels','irc-state-changed','irc-server-edit-open','resize-custom-elements','show-all-panels','update-channel-count','update-from-cache','web-connect-changed']
-;panelMessageDisplayEl.textContent='Monitoring for the following events:\n';eventList.forEach((eventTag=>{panelMessageDisplayEl.textContent+='    '+eventTag+'\n'}))
-;panelMessageDisplayEl.textContent+='----------------------------------\n';eventList.forEach((eventTag=>{document.addEventListener(eventTag,(event=>{const now=new Date
+;panelMessageDisplayEl.textContent='Monitoring for the following events:\n';eventList.forEach(eventTag=>{panelMessageDisplayEl.textContent+='    '+eventTag+'\n'})
+;panelMessageDisplayEl.textContent+='----------------------------------\n';eventList.forEach(eventTag=>{document.addEventListener(eventTag,event=>{const now=new Date
 ;panelMessageDisplayEl.textContent+=now.toISOString()+' ';if(event.detail&&typeof event.detail==='string'){panelMessageDisplayEl.textContent+='Event: '+eventTag+' '+event.detail+'\n'
 }else if(event.detail&&typeof event.detail==='object'){panelMessageDisplayEl.textContent+='Event: '+eventTag+' '+JSON.stringify(event.detail)+'\n'}else{
-panelMessageDisplayEl.textContent+='Event: '+eventTag+'\n'}this.shadowRoot.getElementById('panelMessageDisplayId').scrollTop=this.shadowRoot.getElementById('panelMessageDisplayId').scrollHeight}))}))}
-};connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}))
-;this.shadowRoot.getElementById('startButtonId').addEventListener('click',(()=>{this._startLogGlobalEvents()}));document.addEventListener('collapse-all-panels',(event=>{
+panelMessageDisplayEl.textContent+='Event: '+eventTag+'\n'}this.shadowRoot.getElementById('panelMessageDisplayId').scrollTop=this.shadowRoot.getElementById('panelMessageDisplayId').scrollHeight})})}}
+;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()})
+;this.shadowRoot.getElementById('startButtonId').addEventListener('click',()=>{this._startLogGlobalEvents()});document.addEventListener('collapse-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{
+if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{
 const panelDivEl=this.shadowRoot.getElementById('panelDivId');const panelMessageDisplayEd=this.shadowRoot.getElementById('panelMessageDisplayId');if(event.detail.theme==='light'){
 panelDivEl.classList.remove('show-events-theme-dark');panelDivEl.classList.add('show-events-theme-light');panelMessageDisplayEd.classList.remove('global-text-theme-dark')
 ;panelMessageDisplayEd.classList.add('global-text-theme-light')}else{panelDivEl.classList.remove('show-events-theme-light');panelDivEl.classList.add('show-events-theme-dark')
-;panelMessageDisplayEd.classList.remove('global-text-theme-light');panelMessageDisplayEd.classList.add('global-text-theme-dark')}}));document.addEventListener('hide-all-panels',(event=>{
+;panelMessageDisplayEd.classList.remove('global-text-theme-light');panelMessageDisplayEd.classList.add('global-text-theme-dark')}});document.addEventListener('hide-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('resize-custom-elements',(()=>{
+if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('resize-custom-elements',()=>{
 if(window.globals.webState.dynamic.testAreaColumnPxWidth){const calcInputAreaColSize=document.getElementById('displayUtils').calcInputAreaColSize
-;const mar1=window.globals.webState.dynamic.commonMarginRightPx;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))}}))
-;document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){
+;const mar1=window.globals.webState.dynamic.commonMarginRightPx;this.shadowRoot.getElementById('panelMessageDisplayId').setAttribute('cols',calcInputAreaColSize(mar1))}})
+;document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){
 this.showPanel()}}else if(Array.isArray(event.detail.except)){if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){
-this.showPanel()}}))}});window.customElements.define('show-ircstate',class extends HTMLElement{constructor(){super();const template=document.getElementById('showIrcStateTemplate')
+this.showPanel()}})}});window.customElements.define('show-ircstate',class extends HTMLElement{constructor(){super();const template=document.getElementById('showIrcStateTemplate')
 ;const templateContent=template.content;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_populateJsonData=()=>{
 this.shadowRoot.getElementById('jsonDisplayPreId').textContent=JSON.stringify(window.globals.ircState,null,2)};_scrollToTop=()=>{this.focus()
 ;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this._populateJsonData();this._scrollToTop()};collapsePanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};hidePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}
-;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}))
-;this.shadowRoot.getElementById('refreshButtonId').addEventListener('click',(()=>{this._populateJsonData()}));document.addEventListener('collapse-all-panels',(event=>{
+;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()})
+;this.shadowRoot.getElementById('refreshButtonId').addEventListener('click',()=>{this._populateJsonData()});document.addEventListener('collapse-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('irc-state-changed',(()=>{
-if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this._populateJsonData()}}));document.addEventListener('color-theme-changed',(event=>{
+if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('irc-state-changed',()=>{
+if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this._populateJsonData()}});document.addEventListener('color-theme-changed',event=>{
 const panelDivEl=this.shadowRoot.getElementById('panelDivId');const jsonDisplayDivEl=this.shadowRoot.getElementById('jsonDisplayDivId');if(event.detail.theme==='light'){
 panelDivEl.classList.remove('show-ircstate-theme-dark');panelDivEl.classList.add('show-ircstate-theme-light');jsonDisplayDivEl.classList.remove('global-text-theme-dark')
 ;jsonDisplayDivEl.classList.add('global-text-theme-light')}else{panelDivEl.classList.remove('show-ircstate-theme-light');panelDivEl.classList.add('show-ircstate-theme-dark')
-;jsonDisplayDivEl.classList.remove('global-text-theme-light');jsonDisplayDivEl.classList.add('global-text-theme-dark')}}));document.addEventListener('hide-all-panels',(event=>{
+;jsonDisplayDivEl.classList.remove('global-text-theme-light');jsonDisplayDivEl.classList.add('global-text-theme-dark')}});document.addEventListener('hide-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){
+if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}))}})
+if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}})}})
 ;window.customElements.define('show-webstate',class extends HTMLElement{constructor(){super();const template=document.getElementById('showWebStateTemplate');const templateContent=template.content
 ;this.attachShadow({mode:'open'}).appendChild(templateContent.cloneNode(true))}_populateJsonData=()=>{
 this.shadowRoot.getElementById('jsonDisplayPreId').textContent=JSON.stringify(window.globals.webState,null,2)};_scrollToTop=()=>{this.focus()
 ;const newVertPos=window.scrollY+this.getBoundingClientRect().top-50;window.scrollTo({top:newVertPos,behavior:'smooth'})};showPanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').setAttribute('visible','');this._populateJsonData();this._scrollToTop()};collapsePanel=()=>{
 this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')};hidePanel=()=>{this.shadowRoot.getElementById('panelVisibilityDivId').removeAttribute('visible')}
-;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',(()=>{this.hidePanel()}))
-;this.shadowRoot.getElementById('refreshButtonId').addEventListener('click',(()=>{this._populateJsonData()}));document.addEventListener('collapse-all-panels',(event=>{
+;connectedCallback(){this.shadowRoot.getElementById('closePanelButtonId').addEventListener('click',()=>{this.hidePanel()})
+;this.shadowRoot.getElementById('refreshButtonId').addEventListener('click',()=>{this._populateJsonData()});document.addEventListener('collapse-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.collapsePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}}));document.addEventListener('color-theme-changed',(event=>{
+if(event.detail.except.indexOf(this.id)<0){this.collapsePanel()}}}else{this.collapsePanel()}});document.addEventListener('color-theme-changed',event=>{
 const panelDivEl=this.shadowRoot.getElementById('panelDivId');const jsonDisplayDivEl=this.shadowRoot.getElementById('jsonDisplayDivId');if(event.detail.theme==='light'){
 panelDivEl.classList.remove('show-webstate-theme-dark');panelDivEl.classList.add('show-webstate-theme-light');jsonDisplayDivEl.classList.remove('global-text-theme-dark')
 ;jsonDisplayDivEl.classList.add('global-text-theme-light')}else{panelDivEl.classList.remove('show-webstate-theme-light');panelDivEl.classList.add('show-webstate-theme-dark')
-;jsonDisplayDivEl.classList.remove('global-text-theme-light');jsonDisplayDivEl.classList.add('global-text-theme-dark')}}));document.addEventListener('irc-state-changed',(()=>{
-if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this._populateJsonData()}}));document.addEventListener('hide-all-panels',(event=>{
+;jsonDisplayDivEl.classList.remove('global-text-theme-light');jsonDisplayDivEl.classList.add('global-text-theme-dark')}});document.addEventListener('irc-state-changed',()=>{
+if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this._populateJsonData()}});document.addEventListener('hide-all-panels',event=>{
 if(event.detail&&event.detail.except){if(typeof event.detail.except==='string'){if(event.detail.except!==this.id){this.hidePanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}}));document.addEventListener('show-all-panels',(event=>{if(event.detail&&event.detail.except){
+if(event.detail.except.indexOf(this.id)<0){this.hidePanel()}}}else{this.hidePanel()}});document.addEventListener('show-all-panels',event=>{if(event.detail&&event.detail.except){
 if(typeof event.detail.except==='string'){if(event.detail.except!==this.id&&event.detail.debug){this.showPanel()}}else if(Array.isArray(event.detail.except)){
-if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}}));document.addEventListener('web-connect-changed',(()=>{
-if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this._populateJsonData()}}))}});if(!(window.customElements&&document.body.attachShadow)){
+if(event.detail.except.indexOf(this.id)<0&&event.detail.debug){this.showPanel()}}}else if(event.detail&&event.detail.debug){this.showPanel()}});document.addEventListener('web-connect-changed',()=>{
+if(this.shadowRoot.getElementById('panelVisibilityDivId').hasAttribute('visible')){this._populateJsonData()}})}});if(!(window.customElements&&document.body.attachShadow)){
 const bodyElement=document.querySelector('body');bodyElement.id='broken';bodyElement.innerHTML='<b>Your browser does not support Shadow DOM and Custom Elements v1.</b>'}else{
 document.getElementById('globVars').initializePlugin();document.getElementById('displayUtils').initializePlugin();document.getElementById('beepSounds').initializePlugin()
 ;document.getElementById('websocketPanel').initializePlugin();document.getElementById('navMenu').initializePlugin();document.getElementById('headerBar').initializePlugin()
 ;document.getElementById('serverFormPanel').initializePlugin();document.getElementById('serverListPanel').initializePlugin();document.getElementById('ircControlsPanel').initializePlugin()
 ;document.getElementById('ircServerPanel').initializePlugin();document.getElementById('wallopsPanel').initializePlugin();document.getElementById('noticePanel').initializePlugin()
-;document.getElementById('manageChannelsPanel').initializePlugin();document.getElementById('managePmPanels').initializePlugin();document.addEventListener('global-scroll-to-top',(function(e){
-window.scrollTo(0,0)}));window.addEventListener('resize',(event=>{document.getElementById('displayUtils').handleExternalWindowResizeEvent(event)
-;document.dispatchEvent(new CustomEvent('resize-custom-elements'))}));setInterval((()=>{document.getElementById('errorPanel').timerTickHandler()
+;document.getElementById('manageChannelsPanel').initializePlugin();document.getElementById('managePmPanels').initializePlugin();document.addEventListener('global-scroll-to-top',function(e){
+window.scrollTo(0,0)});window.addEventListener('resize',event=>{document.getElementById('displayUtils').handleExternalWindowResizeEvent(event)
+;document.dispatchEvent(new CustomEvent('resize-custom-elements'))});setInterval(()=>{document.getElementById('errorPanel').timerTickHandler()
 ;document.getElementById('displayUtils').timerTickHandler();document.getElementById('beepSounds').timerTickHandler();document.getElementById('headerBar').timerTickHandler()
 ;document.getElementById('websocketPanel').timerTickHandler();document.getElementById('ircServerPanel').timerTickHandler();document.getElementById('managePmPanels').timerTickHandler()
-;document.getElementById('manageChannelsPanel').timerTickHandler()}),1000);document.getElementById('websocketPanel').firstWebSocketConnectOnPageLoad()}
+;document.getElementById('manageChannelsPanel').timerTickHandler()},1000);document.getElementById('websocketPanel').firstWebSocketConnectOnPageLoad()}
