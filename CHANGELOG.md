@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Next
+## [v2.3.4](https://github.com/cotarr/irc-hybrid-client/releases/tag/v2.3.4) 2026-12-19
 
 - Upgrade major version connect-redis@11.0.0
 - Upgrade major version helmet@9.0.0
