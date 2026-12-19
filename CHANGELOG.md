@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## Next
+
+Over 2026 there have been frequent and tedious updates to irc-hybrid-client to address updates in the development tools, in particular eslint and cspell. Removal of these development tools from the main repository should reduce the number of GitHub dependabot notifications and `npm audit` notifications for the core application itself. I plan to continue using eslint both within vscode and cli. My currently installed eslint is version 10.
+
+- Removed eslint and cspell as irc-hybrid-client development dependencies.
+- Updated eslint.config.js to operate using eslint installation external to the repository.
+- Update package.json to call eslint using `npm run lint`.
+
 ## [v2.3.3](https://github.com/cotarr/irc-hybrid-client/releases/tag/v2.3.3) 2026-12-05
 
 Security patches have changed the way the production build image is minimized.

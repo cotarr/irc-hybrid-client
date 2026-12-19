@@ -223,6 +223,8 @@ irc-hybrid-client git repository back to version 2.0.24 (commit hash 40d37dd).
 
 ### eslint
 
+Irc-hybrid-client uses eslint installed external to the irc-hybrid-client repository. This assumes the `eslint` command is available in the $PATH. The current version is eslint v10.
+
 ```bash
 # Run eslint as npm script defined package.json
 npm run lint
