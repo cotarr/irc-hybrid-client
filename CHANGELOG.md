@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## Next
 
+- Upgrade major version connect-redis@11.0.0
+- Upgrade major version helmet@9.0.0
+- Upgrade major version rotating-file-stream@4.0.0
+- Upgrade utf-8-validate@6.1.0 and bump related package.json installScripts version.
+- Upgrade to current: cookie@2.0.2, express-rate-limit@8.7.6, redis@6.4.0, ws@8.23.4
+
 Over 2026 there have been frequent and tedious updates to irc-hybrid-client to address updates in the development tools, in particular eslint and cspell. Removal of these development tools from the main repository should reduce the number of GitHub dependabot notifications and `npm audit` notifications for the core application itself. I plan to continue using eslint both within vscode and cli. My currently installed eslint is version 10.
 
 - Removed eslint and cspell as irc-hybrid-client development dependencies.
